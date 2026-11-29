@@ -134,6 +134,12 @@ on every refresh; a second refresher would break the live proxy.
   from "Sync now" on the portal (`POST /api/portal/{a}/sync`) or from the webhook handler when Strava can't be
   fetched; `notifyd.garmin_requests()` answers them (log: `garmin sync (button|strava)`).
 
+- Local altitude map (2026-11-29, trainer_max d6d74b2, `elevmap.py`): ~22 m cells with the median altitude from
+  reference watches (fenix / Forerunner 9xx / epix / enduro; 3+ runs per cell), table `elev_cells`, rebuilt in the
+  background when a new reference run arrives. Runs from weak altimeters (vivoactive, Strava phone app) that are 30 %+
+  on the map get the map's altitude drift removed and grade recomputed in `runmodel._load`; the coach's climb for
+  them comes from the corrected altitude with Strava's figure in `elevationNote`. Nothing leaves the house.
+
 ## Who rides, who runs (per-athlete setting)
 
 **Deployed 2026-11-20** (trainer_max b1c6deb). Each athlete has cycling and running on or off:
