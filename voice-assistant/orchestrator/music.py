@@ -90,7 +90,27 @@ async def _run() -> None:
             await client.connect()
             ready = asyncio.Event()
             listen = asyncio.create_task(client.start_listening(ready))
-            await ready.wait()
+            # The handshake must not be able to hang. If the socket dies
+            # between connect() and the ready signal, start_listening ends
+            # without ever setting the event and a bare ready.wait() waits
+            # forever: on 2026-11-29 a host stall did exactly that at 02:33 and
+            # music stayed "not connected" for eight hours with MA healthy.
+            waiter = asyncio.create_task(ready.wait())
+            try:
+                await asyncio.wait({waiter, listen}, timeout=30,
+                                   return_when=asyncio.FIRST_COMPLETED)
+            finally:
+                waiter.cancel()
+            if not ready.is_set():
+                listen.cancel()
+                try:
+                    await listen
+                except asyncio.CancelledError:
+                    # Ours (we just cancelled listen) unless the runner itself
+                    # is being shut down — then let the cancel through.
+                    if asyncio.current_task().cancelling():
+                        raise
+                raise ConnectionError("MA handshake did not complete")
             _client = client
             log.info("Music Assistant connected (%s, server %s)",
                      config.MA_URL, client.server_info.server_version)
