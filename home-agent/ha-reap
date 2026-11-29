@@ -1,0 +1,89 @@
+#!/usr/bin/env python3
+"""Close idle `ha-*` tmux sessions left behind by ha-resume.
+
+ha-resume opens each phone conversation in a detached tmux session running an
+interactive Claude/Codex that never exits on its own (~0.4 GB each; 20 of them
+filled swap on the beelink by 2026-11). This closes ha-* sessions that are:
+  - not attached by any tmux client, and
+  - without keyboard input (tmux session_activity) for IDLE_DAYS, and
+  - whose agent transcript (the --resume id's .jsonl, if found) is also older.
+window_activity is NOT used: the Claude TUI repaints and keeps it fresh.
+Only sessions named ha-* are touched. Transcripts stay on disk; resume again
+with `ha-resume`. Runs daily from the ha-reap.timer user unit.
+
+    ha-reap            close idle sessions
+    ha-reap -n         dry run
+    ha-reap --days 7   different threshold
+"""
+
+import argparse
+import glob
+import os
+import re
+import subprocess
+import time
+
+IDLE_DAYS = float(os.environ.get("HA_REAP_IDLE_DAYS", "3"))
+
+
+def tmux(*args: str) -> str:
+    r = subprocess.run(["tmux", *args], capture_output=True, text=True)
+    return r.stdout if r.returncode == 0 else ""
+
+
+def descendants(pid: int) -> list[int]:
+    out = subprocess.run(["ps", "-eo", "pid=,ppid="], capture_output=True, text=True).stdout
+    kids: dict[int, list[int]] = {}
+    for row in out.strip().splitlines():
+        p, pp = map(int, row.split())
+        kids.setdefault(pp, []).append(p)
+    seen, todo = [], [pid]
+    while todo:
+        p = todo.pop()
+        seen.append(p)
+        todo.extend(kids.get(p, []))
+    return seen
+
+
+def transcript_mtime(pane_pid: int) -> float:
+    """Newest mtime of a transcript named after any --resume / resume id in the pane's process tree."""
+    newest = 0.0
+    for p in descendants(pane_pid):
+        try:
+            args = open(f"/proc/{p}/cmdline", "rb").read().decode(errors="replace").split("\0")
+        except OSError:
+            continue
+        for a in args:
+            if re.fullmatch(r"[0-9a-f]{8}-[0-9a-f-]{27}", a):
+                for f in glob.glob(os.path.expanduser(f"~/.claude/projects/*/{a}.jsonl")) + \
+                         glob.glob(os.path.expanduser(f"~/.codex*/sessions/**/*{a}*.jsonl"), recursive=True):
+                    newest = max(newest, os.path.getmtime(f))
+    return newest
+
+
+def main() -> None:
+    ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
+    ap.add_argument("-n", "--dry-run", action="store_true")
+    ap.add_argument("--days", type=float, default=IDLE_DAYS)
+    args = ap.parse_args()
+
+    now, limit = time.time(), args.days * 86400
+    rows = tmux("list-sessions", "-F", "#{session_name}\t#{session_attached}\t#{session_activity}")
+    for row in rows.strip().splitlines():
+        name, attached, activity = row.split("\t")
+        if not name.startswith("ha-"):
+            continue
+        last = float(activity)
+        for pane in tmux("list-panes", "-s", "-t", f"={name}", "-F", "#{pane_pid}").split():
+            last = max(last, transcript_mtime(int(pane)))
+        idle_d = (now - last) / 86400
+        if attached != "0" or now - last < limit:
+            print(f"keep  {name} (attached={attached}, idle {idle_d:.1f} d)")
+            continue
+        print(f"close {name} (idle {idle_d:.1f} d){' [dry run]' if args.dry_run else ''}", flush=True)
+        if not args.dry_run:
+            tmux("kill-session", "-t", f"={name}")
+
+
+if __name__ == "__main__":
+    main()

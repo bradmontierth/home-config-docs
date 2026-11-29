@@ -1,0 +1,8 @@
+# Close idle ha-* tmux sessions left by ha-resume (see ../ha-reap). Install:
+#   cp systemd/ha-reap.* ~/.config/systemd/user/ && systemctl --user daemon-reload && systemctl --user enable --now ha-reap.timer
+[Unit]
+Description=Close ha-* tmux sessions idle for 3+ days (Home Agent ha-resume leftovers)
+
+[Service]
+Type=oneshot
+ExecStart=/home/pi/home_config/home-agent/ha-reap

@@ -1,0 +1,9 @@
+[Unit]
+Description=Daily ha-reap (idle ha-resume tmux sessions)
+
+[Timer]
+OnCalendar=*-*-* 05:15
+Persistent=true
+
+[Install]
+WantedBy=timers.target
