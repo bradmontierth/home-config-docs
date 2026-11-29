@@ -15,6 +15,12 @@ this runs as the pi user (systemd user unit) and listens on 127.0.0.1 only
            {"t": "delta", "text": "..."}            (answer text as it arrives)
            {"t": "done",  "model": ..., "searches": n, "ms": ..., ...}
            {"t": "error", "error": "..."}           (nothing usable was produced)
+    POST /vision {"system": "<static system prompt>", "prompt": "<text>",
+                  "image_b64": "<base64>", "media_type": "image/jpeg"}
+        -> one JSON object: {"ok": true, "text": ..., "model": ..., "ms": ...}
+           or {"ok": false, "error": ...}. No tools. Own warm spare, so the
+           doorbell (Node-RED Doorbell tab, 2026-11-29) never evicts the ask
+           spare. Models: VISION_MODELS (Fable 5.2 low -> Haiku 5.5 low).
     GET  /health
 
 Speed: one process per request, but pre-spawned. A SPARE process sits idle
@@ -59,6 +65,12 @@ STATE_DIR = Path(os.getenv("KNOWLEDGE_STATE_DIR",
 SPARE_MAX_AGE_S = float(os.getenv("KNOWLEDGE_SPARE_MAX_AGE_S", "1200"))
 FIRST_TEXT_TIMEOUT_S = float(os.getenv("KNOWLEDGE_FIRST_TEXT_TIMEOUT_S", "45"))
 TOTAL_TIMEOUT_S = float(os.getenv("KNOWLEDGE_TOTAL_TIMEOUT_S", "120"))
+# Vision lane (doorbell): no tools, short timeouts (Node-RED gives up at 6.5 s
+# and uses its local VLM, so a slow answer is worthless).
+VISION_MODELS = [tuple(m.split(":")) for m in os.getenv(
+    "VISION_MODELS", "claude-fable-5-2:low,claude-haiku-5-5:low").split(",")]
+VISION_FIRST_TEXT_TIMEOUT_S = float(os.getenv("VISION_FIRST_TEXT_TIMEOUT_S", "5"))
+VISION_TOTAL_TIMEOUT_S = float(os.getenv("VISION_TOTAL_TIMEOUT_S", "10"))
 
 CWD = STATE_DIR / "cwd"
 PROMPT_FILE = STATE_DIR / "system-prompt.txt"
@@ -67,15 +79,20 @@ PROMPT_FILE = STATE_DIR / "system-prompt.txt"
 class Proc:
     """One `claude -p` stream-json process, good for exactly one question."""
 
-    def __init__(self, model: str, effort: str, system: str):
+    def __init__(self, model: str, effort: str, system: str, tools: str = "WebSearch",
+                 first_timeout: float = FIRST_TEXT_TIMEOUT_S,
+                 total_timeout: float = TOTAL_TIMEOUT_S):
         self.model, self.effort, self.system = model, effort, system
+        self.first_timeout, self.total_timeout = first_timeout, total_timeout
         self.born = time.monotonic()
         cmd = [CLAUDE, "-p", "--input-format", "stream-json",
                "--output-format", "stream-json", "--verbose",
                "--include-partial-messages", "--model", model, "--effort", effort,
                "--system-prompt", system, "--setting-sources", "",
-               "--strict-mcp-config", "--tools", "WebSearch",
-               "--allowedTools", "WebSearch", "--no-session-persistence"]
+               "--strict-mcp-config", "--tools", tools]
+        if tools:
+            cmd += ["--allowedTools", tools]
+        cmd += ["--no-session-persistence"]
         self.proc = subprocess.Popen(cmd, cwd=str(CWD), stdin=subprocess.PIPE,
                                      stdout=subprocess.PIPE, stderr=subprocess.PIPE,
                                      text=True, bufsize=1)
@@ -106,7 +123,8 @@ class Proc:
         except Exception:  # noqa: BLE001
             pass
 
-    def run(self, prompt: str):
+    def run(self, prompt):
+        """prompt: a string, or a list of content blocks (text/image)."""
         """Yield ("delta", text) ... then one ("done", stats) or ("error", msg)."""
         t0 = time.monotonic()
         try:
@@ -119,7 +137,7 @@ class Proc:
         searches, got_text, first_ms = 0, False, None
         while True:
             waited = time.monotonic() - t0
-            limit = TOTAL_TIMEOUT_S if got_text else FIRST_TEXT_TIMEOUT_S
+            limit = self.total_timeout if got_text else self.first_timeout
             if waited >= limit:
                 yield "error", f"timeout after {round(waited)}s (text={got_text})"
                 return
@@ -175,10 +193,13 @@ class Proc:
 class Pool:
     """One warm spare of the primary model, re-armed after every take."""
 
-    def __init__(self):
+    def __init__(self, models=None, prompt_file: Path = PROMPT_FILE, **proc_kw):
+        self.models = models or MODELS
+        self.prompt_file = prompt_file
+        self.proc_kw = proc_kw          # tools / timeouts passed to every Proc
         self.lock = threading.Lock()
         self.spare: Proc | None = None
-        self.system = PROMPT_FILE.read_text() if PROMPT_FILE.exists() else None
+        self.system = prompt_file.read_text() if prompt_file.exists() else None
         self.stats = {"requests": 0, "warm_hits": 0, "fallbacks": 0, "errors": 0,
                       "last": None}
         if self.system:
@@ -188,9 +209,9 @@ class Pool:
     def _arm(self):
         """Start a fresh spare (lock held or startup). Never raises."""
         try:
-            model, effort = MODELS[0]
-            self.spare = Proc(model, effort, self.system)
-            log.info("spare armed: %s %s", model, effort)
+            model, effort = self.models[0]
+            self.spare = Proc(model, effort, self.system, **self.proc_kw)
+            log.info("spare armed: %s %s (%s)", model, effort, self.prompt_file.name)
         except Exception as exc:  # noqa: BLE001
             self.spare = None
             log.warning("spare spawn failed: %s", exc)
@@ -213,7 +234,7 @@ class Pool:
         with self.lock:
             if system != self.system:
                 self.system = system
-                PROMPT_FILE.write_text(system)
+                self.prompt_file.write_text(system)
                 if self.spare is not None:
                     self.spare.kill()
                     self.spare = None
@@ -224,27 +245,40 @@ class Pool:
             else:
                 if s is not None:
                     s.kill()
-                s = Proc(MODELS[0][0], MODELS[0][1], system)
+                s = self.new_proc(0, system)
             self.spare = None
             self._arm()
             return s, warm
 
+    def new_proc(self, i: int, system: str) -> Proc:
+        model, effort = self.models[i]
+        return Proc(model, effort, system, **self.proc_kw)
+
+    def health(self) -> dict:
+        s = self.spare
+        return {"models": [":".join(m) for m in self.models],
+                "spare": None if s is None else {
+                    "model": s.model, "alive": s.alive(), "age_s": round(s.age())},
+                "system_prompt_chars": len(self.system or ""), **self.stats}
+
 
 POOL: Pool | None = None
+VISION: Pool | None = None
 
 
-def answer(system: str, prompt: str):
-    """Yield wire events for one question, walking MODELS on early failure."""
-    POOL.stats["requests"] += 1
+def answer(system: str, prompt, pool: Pool | None = None):
+    """Yield wire events for one question, walking the pool's models on early failure."""
+    pool = pool or POOL
+    pool.stats["requests"] += 1
     t0 = time.monotonic()
     last_err = "no model configured"
-    for i, (model, effort) in enumerate(MODELS):
+    for i, (model, effort) in enumerate(pool.models):
         if i == 0:
-            proc, warm = POOL.take(system)
-            POOL.stats["warm_hits"] += int(warm)
+            proc, warm = pool.take(system)
+            pool.stats["warm_hits"] += int(warm)
         else:
-            proc, warm = Proc(model, effort, system), False
-            POOL.stats["fallbacks"] += 1
+            proc, warm = pool.new_proc(i, system), False
+            pool.stats["fallbacks"] += 1
         yielded = False
         try:
             for kind, val in proc.run(prompt):
@@ -257,7 +291,7 @@ def answer(system: str, prompt: str):
                 elif kind == "done":
                     val.update(warm=warm, fallback=i > 0,
                                total_ms=round((time.monotonic() - t0) * 1000))
-                    POOL.stats["last"] = {**val, "at": time.time()}
+                    pool.stats["last"] = {**val, "at": time.time()}
                     log.info("answered: %s", val)
                     yield {"t": "done", **val}
                     return
@@ -269,8 +303,23 @@ def answer(system: str, prompt: str):
             proc.kill()
         if yielded:
             break                   # text already went out: no second model
-    POOL.stats["errors"] += 1
+    pool.stats["errors"] += 1
     yield {"t": "error", "error": last_err}
+
+
+def vision_answer(system: str, prompt: str, image_b64: str, media_type: str) -> dict:
+    content = [{"type": "image", "source": {"type": "base64", "media_type": media_type,
+                                           "data": image_b64}},
+               {"type": "text", "text": prompt}]
+    text, meta = [], {}
+    for ev in answer(system, content, VISION):
+        if ev["t"] == "delta":
+            text.append(ev["text"])
+        elif ev["t"] == "done":
+            meta = {k: v for k, v in ev.items() if k != "t"}
+        elif ev["t"] == "error":
+            return {"ok": False, "error": ev["error"]}
+    return {"ok": True, "text": "".join(text).strip(), **meta}
 
 
 class Handler(BaseHTTPRequestHandler):
@@ -290,14 +339,11 @@ class Handler(BaseHTTPRequestHandler):
     def do_GET(self):
         if self.path != "/health":
             return self._json(404, {"error": "not found"})
-        s = POOL.spare
-        self._json(200, {
-            "ok": True, "models": [":".join(m) for m in MODELS],
-            "spare": None if s is None else {
-                "model": s.model, "alive": s.alive(), "age_s": round(s.age())},
-            "system_prompt_chars": len(POOL.system or ""), **POOL.stats})
+        self._json(200, {"ok": True, **POOL.health(), "vision": VISION.health()})
 
     def do_POST(self):
+        if self.path == "/vision":
+            return self._vision()
         if self.path != "/ask":
             return self._json(404, {"error": "not found"})
         try:
@@ -323,19 +369,38 @@ class Handler(BaseHTTPRequestHandler):
             gen.close()                 # kills the process if we stopped early
 
 
+    def _vision(self):
+        try:
+            n = int(self.headers.get("Content-Length") or 0)
+            req = json.loads(self.rfile.read(n) or b"{}")
+            system = str(req["system"]).strip()
+            prompt = str(req.get("prompt") or "Describe the image.").strip()
+            image_b64 = str(req["image_b64"]).strip()
+            media_type = str(req.get("media_type") or "image/jpeg")
+            if not system or not image_b64:
+                raise ValueError("empty system or image")
+        except Exception as exc:  # noqa: BLE001
+            return self._json(400, {"ok": False, "error": f"bad request: {exc}"})
+        res = vision_answer(system, prompt, image_b64, media_type)
+        self._json(200 if res["ok"] else 502, res)
+
+
 def main():
-    global POOL
+    global POOL, VISION
     logging.basicConfig(level=logging.INFO,
                         format="%(asctime)s %(levelname)s %(name)s %(message)s")
     CWD.mkdir(parents=True, exist_ok=True)
     POOL = Pool()
+    VISION = Pool(VISION_MODELS, STATE_DIR / "vision-system-prompt.txt", tools="",
+                  first_timeout=VISION_FIRST_TEXT_TIMEOUT_S,
+                  total_timeout=VISION_TOTAL_TIMEOUT_S)
 
     def stop(*_):
         # Don't leave the idle spare behind (systemd would reap it with the
         # cgroup; a hand-started copy would not).
-        s = POOL.spare
-        if s is not None:
-            s.kill()
+        for pool in (POOL, VISION):
+            if pool is not None and pool.spare is not None:
+                pool.spare.kill()
         raise SystemExit(0)
 
     signal.signal(signal.SIGTERM, stop)

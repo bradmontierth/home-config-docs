@@ -389,6 +389,17 @@ to vanish silently. Over 2026-08-13..10-06 Frigate failed once and the retry
 succeeded. Pre-change tab copy:
 `/home/pi/nodered/data/projects/nodered_n100_mini/doorbell-tab-before-frigate-fallback-20261006.json`.
 
+### Doorbell LLM (2026-11-29)
+
+Visitor descriptions come from Claude (Fable 5.2 low) via the beelink
+`claude-knowledge` service `POST 127.0.0.1:8816/vision`
+(`voice-assistant/knowledge-service/README.md`), racing the GX10 local VLM
+(`192.168.10.187:8095`, qwen3-next) which wins only after 3 s; generic "Someone is
+at the door!" after 6.5 s. Before 2026-11-29 the primary was OpenRouter
+`google/gemini-3-flash-preview`. Step labels in MariaDB `flow_steps`:
+`Claude Response` / `Claude Error` (older runs: `OpenRouter ...`). Note
+`flow_runs` epoch times are UTC.
+
 ### Doorbell alert mute ("Disable doorbell alerts?")
 
 The phone-notification "Disable" action turns on `input_boolean.disable_doorbell_alerts` (auto-off after 1 hour, Blue Iris tab). Turning it on also sets BI profile 3 / global `cameraProfile=3`, but `cameraProfile` is NOT a reliable mute: the Day/Evening mode change, Away Presence, Bedtime Routine, the front-door 5-min revert and the 60-s BI profile poll all rewrite it. On 2026-10-01 the 19:00 Day→Evening change reset it to 1 mid-mute and three visitor alerts leaked. Since then the Doorbell tab (`44288ef567552e5a`) checks the boolean itself (`doorbell_alert_disable_flag_state_v1` → `doorbell_alert_disable_flag_switch_v1`, passes unless state is `on`, so HA-unavailable fails open) before the `cameraProfile` "1 and 2" switch. The package-at-door branch is not gated by it.

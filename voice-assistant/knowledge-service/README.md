@@ -43,6 +43,21 @@ Install or update the unit:
 Rollback to OpenRouter: set `ASK_BACKEND=openrouter` in the compose file and
 `docker compose up -d` (compose backup: `docker-compose.yml.bak-20261120-claude-ask`).
 
+## Doorbell vision lane (2026-11-29)
+
+`POST /vision {system, prompt, image_b64, media_type}` returns one JSON object
+(`{"ok": true, "text", "model", "ms", ...}` or `{"ok": false, "error"}`, HTTP 502).
+It has its own warm spare (`~/.cache/claude-knowledge/vision-system-prompt.txt`),
+so doorbell rings never evict the `ask` spare. No tools. Models `VISION_MODELS`
+(default `claude-fable-5-2:low,claude-haiku-5-5:low`); 5 s first-text / 10 s total
+timeouts, because Node-RED gives up at 6.5 s anyway. `/health` shows it under `vision`.
+
+Caller: Node-RED Doorbell tab (`44288ef567552e5a`), node `claude + local request`
+(output 1; the prompt lives there). It replaced OpenRouter Gemini; the GX10 local
+VLM still races it (wins only after 3 s, hard deadline 6.5 s). Test 2026-11-29 on 8
+archived rings: ~1.0-1.2 s warm, ~1.5-2 s cold (Gemini was 2-4 s). Pre-change tab:
+`/home/pi/nodered/data/projects/nodered_n100_mini/doorbell-tab-before-claude-vision-20261129.json`.
+
 ## Why these models
 
 `llm-benchmarks/knowledge/claude_run.py`, 2026-11-20, same six questions as the
