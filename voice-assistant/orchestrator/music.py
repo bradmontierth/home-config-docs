@@ -562,7 +562,11 @@ def _has_local(item) -> bool:
 # Providers whose content is ours. "builtin" earns its place because its
 # playlists ("500 Random tracks", "Random Album") are drawn from the library
 # itself — no local file mapping of their own, but nothing foreign either.
-_OWNED_PROVIDERS = frozenset({"filesystem_local", "builtin"})
+# "opensubsonic" is our own Navidrome serving the same /music files; a
+# playlist made in Navidrome exists in MA ONLY under that provider, so leaving
+# it out made every Navidrome-only playlist invisible to voice ("play the
+# playlist christmas" refused 2026-11-28 while MA played it from the app).
+_OWNED_PROVIDERS = frozenset({"filesystem_local", "builtin", "opensubsonic"})
 
 
 def _is_owned(item) -> bool:
