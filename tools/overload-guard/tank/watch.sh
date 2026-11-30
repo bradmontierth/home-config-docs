@@ -63,6 +63,8 @@ Problem: $problem
 Beelink load (1/5/15): ${load:-ssh failed}
 Guard status: $(echo "$status" | tail -1)
 Write your report to: $D/reports/$ts.md"
-cd "$D" && timeout 45m "$HOME/.local/bin/claude" -p "$prompt" --dangerously-skip-permissions --model opus \
-  > "$D/reports/$ts.log" 2>&1
+# Claude runs as user brad: that's the logged-in Claude account on tank (pi's
+# login expired). brad has its own copy of the beelink key in /home/brad/.ssh.
+cd "$D" && timeout 45m sudo -n -u brad -H /home/brad/.local/bin/claude -p "$prompt" \
+  --dangerously-skip-permissions --model opus > "$D/reports/$ts.log" 2>&1
 log "claude exit $? ($ts)"

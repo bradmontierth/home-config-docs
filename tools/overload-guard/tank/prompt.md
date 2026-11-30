@@ -20,7 +20,8 @@ again with the smallest reversible action, find the cause, and report.**
   - `journalctl -u overload-guard`
   - `atop -r /var/log/atop/atop_$(date +%Y%m%d) -b HH:MM -e HH:MM`: per-process history, 10-min samples
   - `docker stats --no-stream` (slow under load), `ps -eo pid,pcpu,etime,args --sort=-pcpu | head -30`
-- Pushover: `~/overload-watch/notify.sh "title" "message"`
+- Pushover (runs here on tank, not on the beelink): `/home/pi/overload-watch/notify.sh "title" "message"`
+- Voice bridge health URLs are `/health` (`/` returns 404 by design).
 
 ## Critical services (the reason you exist)
 AdGuard DNS (`adguardhome`, :53), Home Assistant (`homeassistant`, :8123),
@@ -60,5 +61,5 @@ zigbee2mqtt, zwave-js-ui, voice bridges (`simon-voice-bridge` :8793,
 2. Write the report (path given below) in this order: what was down, the cause
    (or best evidence), each action taken with its exact undo command, current
    state, and recommendations.
-3. Send ONE Pushover: `notify.sh "Beelink: <fixed|still down|no action>" "<3-5 short lines: cause, action, undo, state>"`.
+3. Send ONE Pushover: `/home/pi/overload-watch/notify.sh "Beelink: <fixed|still down|no action>" "<3-5 short lines: cause, action, undo, state>"`.
    Plain words, no jargon. Brad reads it on his phone.
