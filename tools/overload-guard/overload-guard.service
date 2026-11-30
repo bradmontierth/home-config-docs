@@ -1,0 +1,19 @@
+# Beelink CPU overload guard (see guard.py). Install (root):
+#   sudo /home/pi/home_config/tools/overload-guard/install.sh
+[Unit]
+Description=Beelink CPU overload guard (snapshot + cap offender + Pushover)
+After=docker.service
+
+[Service]
+ExecStart=/usr/bin/python3 -u /home/pi/home_config/tools/overload-guard/guard.py
+Restart=always
+RestartSec=10
+Nice=-15
+CPUWeight=10000
+IOSchedulingClass=best-effort
+IOSchedulingPriority=0
+MemoryMin=64M
+OOMScoreAdjust=-900
+
+[Install]
+WantedBy=multi-user.target

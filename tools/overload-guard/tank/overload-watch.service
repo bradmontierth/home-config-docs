@@ -1,0 +1,7 @@
+[Unit]
+Description=Watch beelink critical services; launch Claude to fix if down
+
+[Service]
+Type=oneshot
+ExecStart=%h/overload-watch/watch.sh
+TimeoutStartSec=50min
