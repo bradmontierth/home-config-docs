@@ -140,6 +140,13 @@ on every refresh; a second refresher would break the live proxy.
   on the map get the map's altitude drift removed and grade recomputed in `runmodel._load`; the coach's climb for
   them comes from the corrected altitude with Strava's figure in `elevationNote`. Nothing leaves the house.
 
+- Training together (2026-11-30, trainer_max 82c8e88): meta `team_rhythm_anchor` = `rachel`. Anyone whose main race
+  matches hers (date + distance) gets her easier-week rhythm (`planner.team_cut`: 2 to 4 normal weeks between easier
+  weeks while joining). Workout type alternates by weeks before race day, so team-mates match and rebuilds don't flip
+  it. A rebuild other than the Monday check keeps the current week. Build weeks keep an optional easy run / cross-training
+  unless pref `flexDay` is false. Plan-tab "build setup" card (`/api/portal/{a}/build-setup`, meta `build_setup:{a}`)
+  asks runs a week, days, long-run day and the optional day until answered.
+
 ## Who rides, who runs (per-athlete setting)
 
 **Deployed 2026-11-20** (trainer_max b1c6deb). Each athlete has cycling and running on or off:
