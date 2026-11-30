@@ -1,0 +1,6 @@
+[Unit]
+Description=Sync backup AdGuard (GX10) from the beelink's config
+
+[Service]
+Type=oneshot
+ExecStart=%h/adguard-replica/sync.sh
