@@ -54,10 +54,24 @@ MIN_OFFENDER_CORES = 0.5
 PROTECTED = {
     "homeassistant", "node-red-container-main", "adguardhome", "mosquitto",
     "zigbee2mqtt", "zwave-js-ui", "caseta2mqtt", "homebridge-homebridge-1",
-    "claire-voice-bridge", "simon-voice-bridge", "master-echo-dot-bridge",
     "voice-orchestrator", "snapserver", "music-assistant-server",
     "tts-router-wyoming_openai-1", "tts_router_new-wyoming_openai-1",
 }
+
+
+# Shed first, before hunting an offender: least important, Brad's order
+# (2026-11-30: "it's 4 a.m., I don't need a voice pipeline in my kids' rooms").
+# Capped to SHED_CORES (effectively paused) as soon as the box is hot or the CPU
+# is thermally throttled; restored with the other caps after 30 min calm.
+SHED = [
+    "claire-voice-bridge", "simon-voice-bridge", "master-echo-dot-bridge",
+    "roofline-stems.service", "pixel-monitor.service", "realtime-media-worker-1",
+    "immich_machine_learning", "stirling-pdf", "loki", "spotiflac-web",
+]   # NOT home-agent-runner / claude-knowledge: Brad's phone + voice agents (offender cap only)
+SHED_CORES = 0.05
+SHED_S = 60                            # hot (or throttled) this long -> shed
+THERMAL_C = 90                         # package temp at/above = throttling territory
+SLOW_MHZ = 1000                        # average core clock below = throttled
 
 
 def log(*a):
@@ -80,6 +94,28 @@ def psi_some60() -> float:
         if line.startswith("some"):
             return float(dict(kv.split("=") for kv in line.split()[1:])["avg60"])
     return 0.0
+
+
+def thermal() -> tuple[int, int]:
+    """(package temp C, average core MHz); (0, 0) if unreadable."""
+    temp = 0
+    for h in Path("/sys/class/hwmon").glob("hwmon*"):
+        if read(h / "name").strip() == "coretemp":
+            for t in h.glob("temp*_input"):
+                try:
+                    temp = max(temp, int(read(t, "0")) // 1000)
+                except ValueError:
+                    pass
+    mhz = [int(read(f, "0") or 0) // 1000 for f in Path("/sys/devices/system/cpu").glob("cpu*/cpufreq/scaling_cur_freq")]
+    return temp, (sum(mhz) // len(mhz) if mhz else 0)
+
+
+def shed_match(rel: str) -> str | None:
+    name = describe(rel)[0]
+    for s in SHED:
+        if name == f"container {s}" or rel.endswith("/" + s):
+            return s
+    return None
 
 
 def leaf_usage() -> dict[str, int]:
@@ -133,7 +169,8 @@ def describe(rel: str) -> tuple[str, bool]:
 def snapshot(rates: list[tuple[float, str]], why: str) -> Path:
     LOG_DIR.mkdir(parents=True, exist_ok=True)
     path = LOG_DIR / time.strftime("%Y%m%d-%H%M%S.txt")
-    lines = [f"{time.strftime('%F %T')} {why}", f"loadavg {read(Path('/proc/loadavg')).strip()}",
+    temp, mhz = thermal()
+    lines = [f"{time.strftime('%F %T')} {why}", f"cpu package {temp}C, avg clock {mhz} MHz", f"loadavg {read(Path('/proc/loadavg')).strip()}",
              "cpu pressure: " + read(Path("/proc/pressure/cpu")).replace("\n", " | "),
              "", "== top cgroups (cores used over last sample)"]
     lines += [f"{c:6.2f}  {describe(r)[0]}" + ("  [protected]" if describe(r)[1] else "") for c, r in rates[:25]]
@@ -172,12 +209,8 @@ def pushover(title: str, msg: str) -> None:
     for attempt in ("normal", "fallback-dns"):
         extra = []
         if attempt == "fallback-dns":   # local AdGuard is often the thing starved
-            ip = subprocess.run(["dig", "+short", "+time=3", "@1.1.1.1", "api.pushover.net"],
-                                capture_output=True, text=True).stdout.split()
-            ip = [i for i in ip if i[0].isdigit()]
-            if not ip:
-                break
-            extra = ["--resolve", f"api.pushover.net:443:{ip[0]}"]
+            # DNS-over-HTTPS: the UDM redirects plain port-53 queries back to AdGuard
+            extra = ["--doh-url", "https://1.1.1.1/dns-query"]
         r = subprocess.run(args + extra + [url], capture_output=True, text=True)
         if r.returncode == 0 and '"status":1' in r.stdout:
             return
@@ -196,11 +229,11 @@ def save_state(st: dict) -> None:
     STATE.write_text(json.dumps(st, indent=1))
 
 
-def cap(rel: str, st: dict) -> bool:
+def cap(rel: str, st: dict, cores: float = THROTTLE_CORES) -> bool:
     f = CG / rel / "cpu.max"
     before = read(f).strip() or "max 100000"
     try:
-        f.write_text(f"{int(THROTTLE_CORES * 100000)} 100000")
+        f.write_text(f"{max(1000, int(cores * 100000))} 100000")
     except OSError as exc:
         log(f"cap {rel} failed: {exc}")
         return False
@@ -234,7 +267,8 @@ def main() -> None:
 
     os.nice(0)
     prev, prev_t = leaf_usage(), time.monotonic()
-    hot_since = calm_since = last_action = None
+    hot_since = calm_since = last_action = stress_since = None
+    shed_done = False
     alerted = False
     log(f"up: hot load>{HOT_LOAD} or psi>{HOT_PSI} for {HOT_S}s; ncpu={NCPU}")
     while True:
@@ -245,8 +279,26 @@ def main() -> None:
         rates = sorted(((cur[k] - prev.get(k, cur[k])) / 1e6 / dt, k) for k in cur)[::-1]
         prev, prev_t = cur, now_t
         l1, psi = load1(), psi_some60()
+        temp, mhz = thermal()
+        throttled = (temp >= THERMAL_C or 0 < mhz < SLOW_MHZ) and l1 > NCPU
         hot = l1 > HOT_LOAD or psi > HOT_PSI
-        calm = l1 < CALM_LOAD and psi < CALM_PSI
+        calm = l1 < CALM_LOAD and psi < CALM_PSI and temp < THERMAL_C - 10
+        stress_since = (stress_since or now) if (hot or throttled) else None
+
+        if stress_since and now - stress_since >= SHED_S and not shed_done:
+            caps = st.setdefault("caps", {})
+            shed = []
+            for rel in cur:
+                m = shed_match(rel)
+                if m and rel not in caps and cap(rel, st, SHED_CORES):
+                    shed.append(m)
+            save_state(st)
+            shed_done = True
+            if shed:
+                msg = (f"load {l1:.0f}, cpu {temp}C at {mhz} MHz. Paused (capped to {SHED_CORES:g} core): "
+                       f"{', '.join(shed)}. Auto-restored after 30 min calm.")
+                log(msg)
+                pushover("Beelink hot - shed low-priority services", msg)
         hot_since = (hot_since or now) if hot else None
         calm_since = (calm_since or now) if calm else None
 
@@ -274,10 +326,12 @@ def main() -> None:
             pushover("Beelink calm - caps lifted", f"Released: {', '.join(names)}. Load {l1:.1f}.")
         if calm_since:
             alerted, last_action = False, None
+            if not st.get("caps"):
+                shed_done = False
 
         STATUS.parent.mkdir(parents=True, exist_ok=True)
         STATUS.write_text(json.dumps({
-            "ts": now, "load1": l1, "psi_some60": psi, "hot_for_s": int(now - hot_since) if hot_since else 0,
+            "ts": now, "load1": l1, "psi_some60": psi, "cpu_temp_c": temp, "cpu_mhz": mhz, "throttled": throttled, "hot_for_s": int(now - hot_since) if hot_since else 0,
             "caps": st.get("caps", {}), "top": [[round(c, 2), describe(r)[0]] for c, r in rates[:8]],
         }))
         os.chmod(STATUS, 0o644)

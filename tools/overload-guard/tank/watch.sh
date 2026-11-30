@@ -18,9 +18,7 @@ dig +time=4 +tries=2 @$B example.com A +short | grep -q '^[0-9]' || fails+=(dns)
 code=$(curl -s -m 10 -o /dev/null -w '%{http_code}' http://$B:8123/api/); [[ $code =~ ^(200|401)$ ]] || fails+=("ha($code)")
 code=$(curl -s -m 10 -o /dev/null -w '%{http_code}' http://$B:1880/); [[ $code =~ ^[23] ]] || fails+=("node-red($code)")
 nc -z -w 6 $B 1883 >/dev/null 2>&1 || fails+=(mqtt)
-for p in 8793:simon 8795:claire 8796:master; do
-  curl -s -m 10 -o /dev/null "http://$B:${p%%:*}/health" || fails+=("bridge-${p##*:}")
-done
+# Voice bridges are NOT critical (Brad 2026-11-30): first thing shed, not checked.
 status=$(timeout 60 "${SSH[@]}" 'cat /proc/loadavg; cat /run/overload-guard/status.json 2>/dev/null || echo "{}"' 2>/dev/null) || { fails+=(ssh); status=""; }
 hot_for=$(echo "$status" | tail -1 | python3 -c 'import json,sys
 try: print(int(json.load(sys.stdin).get("hot_for_s",0)))

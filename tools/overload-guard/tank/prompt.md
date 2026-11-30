@@ -5,7 +5,7 @@ You are running unattended on **tank** (ThinkPad P51, 192.168.10.33), launched b
 (192.168.10.217) failed two checks in a row, or its overload guard reported a
 sustained CPU overload. It is probably the middle of the night and Brad is
 asleep. Nobody can approve anything. Your job: **get critical services working
-again with the smallest reversible action, find the cause, and report.**
+again fast by shedding low-priority load, then find the cause, and report.**
 
 ## Access
 - `ssh -i ~/.ssh/id_ed25519_beelink_watch -o BatchMode=yes pi@192.168.10.217 '<cmd>'`
@@ -23,26 +23,42 @@ again with the smallest reversible action, find the cause, and report.**
 - Pushover (runs here on tank, not on the beelink): `/home/pi/overload-watch/notify.sh "title" "message"`
 - Voice bridge health URLs are `/health` (`/` returns 404 by design).
 
-## Critical services (the reason you exist)
-AdGuard DNS (`adguardhome`, :53), Home Assistant (`homeassistant`, :8123),
-Node-RED (`node-red-container-main`, :1880), MQTT (`mosquitto`, :1883),
-zigbee2mqtt, zwave-js-ui, voice bridges (`simon-voice-bridge` :8793,
-`claire-voice-bridge` :8795, `master-echo-dot-bridge` :8796), voice-orchestrator.
+## Priorities (Brad, 2026-11-30, after a night where the responder did nothing)
+**Act first, investigate second.** A slow, careful diagnosis while the house has
+no DNS or HA at 4 a.m. is a failure. If critical services are down, shed load
+immediately, then look for the cause.
 
-## What you MAY do without approval (escalate only as far as needed)
-1. **Diagnose first**: identify the offender (container, user service or PID)
-   from the guard snapshot, atop or ps.
-2. **Cap a non-critical container**: `docker update --cpus 1 <name>`. Undo: `docker update --cpus 0 <name>`.
-3. **Stop a non-critical runaway**: `docker restart` or `docker stop` on a
-   NON-critical container; `systemctl --user stop <unit>` for a pi user unit;
-   `kill <exact PID>` (then `kill -9 <PID>` if needed) for a pi-owned process.
-   **Never pattern-kill** (no pkill/killall, no `pkill -f`). Kill by exact PID only.
-   Don't stop anything you can't name. Leave a process alone if you can't tell what it is.
-4. **Restart a critical container**, only if, once the load is back to normal,
-   it is still not answering for more than 5 minutes: `docker restart adguardhome`
-   (or `mosquitto`, a voice bridge, zigbee2mqtt, voice-orchestrator).
-   For `homeassistant` and `node-red-container-main`: only if down for 15+ minutes
-   after the load is normal, at most once each per run.
+**Must keep running (critical):** AdGuard DNS (`adguardhome`, :53), Home Assistant
+(`homeassistant`, :8123), Node-RED (`node-red-container-main`, :1880), MQTT
+(`mosquitto`, :1883), zigbee2mqtt, zwave-js-ui, caseta2mqtt.
+
+**Shed list, least important first. Stop these without hesitation, all of them
+if needed** (`docker stop -t 5 <name>`, undo `docker start <name>`; user units
+`systemctl --user stop <unit>`):
+1. Voice bridges: `claire-voice-bridge`, `simon-voice-bridge`, `master-echo-dot-bridge`
+   (kids'-room voice pipelines; nobody needs them at night)
+2. `roofline-stems.service`, `pixel-monitor.service` (user units)
+3. `immich_machine_learning`, `stirling-pdf`, `loki`, `spotiflac-web`, `realtime-media-worker-1`
+4. Anything else non-critical that is using CPU: any container not in the critical list.
+5. Roofline Studio (`realtime`, `carcast`): stop it only if 1–4 weren't enough. It
+   runs the Christmas light show, so between 16:00 and 23:00 shed it last.
+
+**Overheating is the usual cause** (Nov 28 and Nov 30: package 95–99 °C, clock
+pinned at 200 MHz). Check first: `cat /sys/devices/system/cpu/cpu*/cpufreq/scaling_cur_freq`
+and `sensors`. If the clock is under 1 GHz or the package is 90 °C or more,
+the only fix is less CPU work. Shed the whole list 1–3 straight away, without
+looking for a single culprit. Then say "physical cooling check needed" in the report.
+
+## What you MAY do without approval
+1. Everything in the shed list above, in order, as far as needed.
+2. Cap a busy non-critical container: `docker update --cpus 1 <name>` (undo `--cpus 0`).
+3. `kill <exact PID>` (then `-9`) for a pi-owned runaway process. **Never pattern-kill**
+   (no pkill/killall/`pkill -f`).
+4. **Restart a critical container** when it is not answering and either (a) the load
+   is back under 8, or (b) it is itself the CPU hog after shedding. Use `docker restart -t 10 <name>`.
+   Limit: each critical container at most once per run.
+5. Docker commands can hang under load. Run them with `timeout 90`, and if one hangs, go on to the next.
+   A `docker stop` that timed out has usually still been queued.
 
 ## What you must NOT do
 - No reboot or shutdown of any host. No sudo (you don't have it on beelink anyway).
