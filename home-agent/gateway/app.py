@@ -563,7 +563,7 @@ async def start_session(request: Request) -> dict:
 
 
 @app.get("/api/sessions")
-async def list_sessions(request: Request, limit: int = 50) -> list[dict]:
+async def list_sessions(request: Request, limit: int = 400) -> list[dict]:
     require_token(request)
     async with httpx.AsyncClient(timeout=10.0) as client:
         response = await client.get(f"{RUNNER_URL.rstrip('/')}/sessions", params={"limit": limit})
