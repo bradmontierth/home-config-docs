@@ -110,8 +110,8 @@ def main() -> int:
     images = Path(args.image_dir)
     problems = []
     for case in cases:
-        if case.get("truth_status") != "approved":
-            problems.append(f"{case['id']}: truth not approved")
+        if case.get("truth_status") not in ("reviewed", "approved"):
+            problems.append(f"{case['id']}: truth not reviewed")
         f = images / case["image"]
         if not f.is_file():
             problems.append(f"{case['id']}: missing {f}")

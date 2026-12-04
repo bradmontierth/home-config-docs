@@ -9,8 +9,8 @@
   "image": "empty_crib_1203-thumb-160100.jpg",
   "image_sha256": "7ca5887ac0b0d0c2d677c7b2af7cd295b0bd2fc15c6f57e67e6ea365e382a2e7",
   "expected_child": false,
-  "truth_status": "approved",
-  "truth_note": "Brad 2026-12-03: the 5:35 PM crib nap was fake; Claire napped in the basement that day",
+  "truth_status": "reviewed",
+  "truth_note": "Frame-by-frame visual review by Claude 2026-12-03 (all 126 frames at 360 px): crib holds only a crumpled muslin blanket whose shape is unchanged 16:00-18:10 (an adult's legs pass outside the crib at 17:46). Brad called the 17:35 nap fake but did not confirm times.",
   "spot": {
    "what": "a crib"
   },
@@ -23,7 +23,8 @@
   },
   "tags": [
    "production_false_positive"
-  ]
+  ],
+  "truth_reviewer": "claude-visual-2026-12-03"
  },
  {
   "id": "empty_crib_1203-thumb-160500",
@@ -35,8 +36,8 @@
   "image": "empty_crib_1203-thumb-160500.jpg",
   "image_sha256": "a986dc939ed210b29fae1bf8db83876bb70e3e588c452be0d1041cfeb3f94e5d",
   "expected_child": false,
-  "truth_status": "approved",
-  "truth_note": "Brad 2026-12-03: the 5:35 PM crib nap was fake; Claire napped in the basement that day",
+  "truth_status": "reviewed",
+  "truth_note": "Frame-by-frame visual review by Claude 2026-12-03 (all 126 frames at 360 px): crib holds only a crumpled muslin blanket whose shape is unchanged 16:00-18:10 (an adult's legs pass outside the crib at 17:46). Brad called the 17:35 nap fake but did not confirm times.",
   "spot": {
    "what": "a crib"
   },
@@ -49,7 +50,8 @@
   },
   "tags": [
    "production_false_positive"
-  ]
+  ],
+  "truth_reviewer": "claude-visual-2026-12-03"
  },
  {
   "id": "empty_crib_1203-thumb-160904",
@@ -61,8 +63,8 @@
   "image": "empty_crib_1203-thumb-160904.jpg",
   "image_sha256": "111b1f71792385b0f1f80b13c32c4d3bbe3b7a456bcb206746f4f240bf8f6682",
   "expected_child": false,
-  "truth_status": "approved",
-  "truth_note": "Brad 2026-12-03: the 5:35 PM crib nap was fake; Claire napped in the basement that day",
+  "truth_status": "reviewed",
+  "truth_note": "Frame-by-frame visual review by Claude 2026-12-03 (all 126 frames at 360 px): crib holds only a crumpled muslin blanket whose shape is unchanged 16:00-18:10 (an adult's legs pass outside the crib at 17:46). Brad called the 17:35 nap fake but did not confirm times.",
   "spot": {
    "what": "a crib"
   },
@@ -75,7 +77,8 @@
   },
   "tags": [
    "production_false_positive"
-  ]
+  ],
+  "truth_reviewer": "claude-visual-2026-12-03"
  },
  {
   "id": "empty_crib_1203-thumb-161304",
@@ -87,8 +90,8 @@
   "image": "empty_crib_1203-thumb-161304.jpg",
   "image_sha256": "e5010c6a4808c819278e3c3e8db4ec7d5ac9678088f646770323f83964a1f40b",
   "expected_child": false,
-  "truth_status": "approved",
-  "truth_note": "Brad 2026-12-03: the 5:35 PM crib nap was fake; Claire napped in the basement that day",
+  "truth_status": "reviewed",
+  "truth_note": "Frame-by-frame visual review by Claude 2026-12-03 (all 126 frames at 360 px): crib holds only a crumpled muslin blanket whose shape is unchanged 16:00-18:10 (an adult's legs pass outside the crib at 17:46). Brad called the 17:35 nap fake but did not confirm times.",
   "spot": {
    "what": "a crib"
   },
@@ -101,7 +104,8 @@
   },
   "tags": [
    "production_false_positive"
-  ]
+  ],
+  "truth_reviewer": "claude-visual-2026-12-03"
  },
  {
   "id": "empty_crib_1203-thumb-161704",
@@ -113,8 +117,8 @@
   "image": "empty_crib_1203-thumb-161704.jpg",
   "image_sha256": "b4d1451dd53a7ed4d52df38bdf79a5fab24033645a6692925e9895cf8a6bba43",
   "expected_child": false,
-  "truth_status": "approved",
-  "truth_note": "Brad 2026-12-03: the 5:35 PM crib nap was fake; Claire napped in the basement that day",
+  "truth_status": "reviewed",
+  "truth_note": "Frame-by-frame visual review by Claude 2026-12-03 (all 126 frames at 360 px): crib holds only a crumpled muslin blanket whose shape is unchanged 16:00-18:10 (an adult's legs pass outside the crib at 17:46). Brad called the 17:35 nap fake but did not confirm times.",
   "spot": {
    "what": "a crib"
   },
@@ -127,7 +131,8 @@
   },
   "tags": [
    "production_false_positive"
-  ]
+  ],
+  "truth_reviewer": "claude-visual-2026-12-03"
  },
  {
   "id": "empty_crib_1203-thumb-162109",
@@ -139,8 +144,8 @@
   "image": "empty_crib_1203-thumb-162109.jpg",
   "image_sha256": "a018d5619a084c0d2367e0cc32c3f4ce8452aafd5baf91cd3dc40ae3a5ccf557",
   "expected_child": false,
-  "truth_status": "approved",
-  "truth_note": "Brad 2026-12-03: the 5:35 PM crib nap was fake; Claire napped in the basement that day",
+  "truth_status": "reviewed",
+  "truth_note": "Frame-by-frame visual review by Claude 2026-12-03 (all 126 frames at 360 px): crib holds only a crumpled muslin blanket whose shape is unchanged 16:00-18:10 (an adult's legs pass outside the crib at 17:46). Brad called the 17:35 nap fake but did not confirm times.",
   "spot": {
    "what": "a crib"
   },
@@ -153,7 +158,8 @@
   },
   "tags": [
    "production_false_positive"
-  ]
+  ],
+  "truth_reviewer": "claude-visual-2026-12-03"
  },
  {
   "id": "empty_crib_1203-thumb-162514",
@@ -165,8 +171,8 @@
   "image": "empty_crib_1203-thumb-162514.jpg",
   "image_sha256": "9cf223a4050e390b8fc6b69df838774a552c4b0b5ddec527683e035fe7a06706",
   "expected_child": false,
-  "truth_status": "approved",
-  "truth_note": "Brad 2026-12-03: the 5:35 PM crib nap was fake; Claire napped in the basement that day",
+  "truth_status": "reviewed",
+  "truth_note": "Frame-by-frame visual review by Claude 2026-12-03 (all 126 frames at 360 px): crib holds only a crumpled muslin blanket whose shape is unchanged 16:00-18:10 (an adult's legs pass outside the crib at 17:46). Brad called the 17:35 nap fake but did not confirm times.",
   "spot": {
    "what": "a crib"
   },
@@ -179,7 +185,8 @@
   },
   "tags": [
    "production_false_positive"
-  ]
+  ],
+  "truth_reviewer": "claude-visual-2026-12-03"
  },
  {
   "id": "empty_crib_1203-thumb-162914",
@@ -191,8 +198,8 @@
   "image": "empty_crib_1203-thumb-162914.jpg",
   "image_sha256": "2558c2fd0d23a3c6fbdaa0c17d73eb2d614442759e46b08be83d20f1732ae9a7",
   "expected_child": false,
-  "truth_status": "approved",
-  "truth_note": "Brad 2026-12-03: the 5:35 PM crib nap was fake; Claire napped in the basement that day",
+  "truth_status": "reviewed",
+  "truth_note": "Frame-by-frame visual review by Claude 2026-12-03 (all 126 frames at 360 px): crib holds only a crumpled muslin blanket whose shape is unchanged 16:00-18:10 (an adult's legs pass outside the crib at 17:46). Brad called the 17:35 nap fake but did not confirm times.",
   "spot": {
    "what": "a crib"
   },
@@ -205,7 +212,8 @@
   },
   "tags": [
    "production_false_positive"
-  ]
+  ],
+  "truth_reviewer": "claude-visual-2026-12-03"
  },
  {
   "id": "empty_crib_1203-thumb-163320",
@@ -217,8 +225,8 @@
   "image": "empty_crib_1203-thumb-163320.jpg",
   "image_sha256": "0706a5624a168b291c29d3775bed10d5dc1d9e666b7055f1a9217518b50cbbc3",
   "expected_child": false,
-  "truth_status": "approved",
-  "truth_note": "Brad 2026-12-03: the 5:35 PM crib nap was fake; Claire napped in the basement that day",
+  "truth_status": "reviewed",
+  "truth_note": "Frame-by-frame visual review by Claude 2026-12-03 (all 126 frames at 360 px): crib holds only a crumpled muslin blanket whose shape is unchanged 16:00-18:10 (an adult's legs pass outside the crib at 17:46). Brad called the 17:35 nap fake but did not confirm times.",
   "spot": {
    "what": "a crib"
   },
@@ -231,7 +239,8 @@
   },
   "tags": [
    "production_false_positive"
-  ]
+  ],
+  "truth_reviewer": "claude-visual-2026-12-03"
  },
  {
   "id": "empty_crib_1203-thumb-163729",
@@ -243,8 +252,8 @@
   "image": "empty_crib_1203-thumb-163729.jpg",
   "image_sha256": "5036b0b03aed5f42ebee5aa8f741603fbbf49d7a19cb6b816200ba585f1b3ef9",
   "expected_child": false,
-  "truth_status": "approved",
-  "truth_note": "Brad 2026-12-03: the 5:35 PM crib nap was fake; Claire napped in the basement that day",
+  "truth_status": "reviewed",
+  "truth_note": "Frame-by-frame visual review by Claude 2026-12-03 (all 126 frames at 360 px): crib holds only a crumpled muslin blanket whose shape is unchanged 16:00-18:10 (an adult's legs pass outside the crib at 17:46). Brad called the 17:35 nap fake but did not confirm times.",
   "spot": {
    "what": "a crib"
   },
@@ -257,7 +266,8 @@
   },
   "tags": [
    "production_false_positive"
-  ]
+  ],
+  "truth_reviewer": "claude-visual-2026-12-03"
  },
  {
   "id": "empty_crib_1203-thumb-164130",
@@ -269,8 +279,8 @@
   "image": "empty_crib_1203-thumb-164130.jpg",
   "image_sha256": "765f9edc447ff3ff293929c8ccdb25126ffe113a6494f3ad47d63b34d3eddd02",
   "expected_child": false,
-  "truth_status": "approved",
-  "truth_note": "Brad 2026-12-03: the 5:35 PM crib nap was fake; Claire napped in the basement that day",
+  "truth_status": "reviewed",
+  "truth_note": "Frame-by-frame visual review by Claude 2026-12-03 (all 126 frames at 360 px): crib holds only a crumpled muslin blanket whose shape is unchanged 16:00-18:10 (an adult's legs pass outside the crib at 17:46). Brad called the 17:35 nap fake but did not confirm times.",
   "spot": {
    "what": "a crib"
   },
@@ -283,7 +293,8 @@
   },
   "tags": [
    "production_false_positive"
-  ]
+  ],
+  "truth_reviewer": "claude-visual-2026-12-03"
  },
  {
   "id": "empty_crib_1203-thumb-164539",
@@ -295,8 +306,8 @@
   "image": "empty_crib_1203-thumb-164539.jpg",
   "image_sha256": "9c56cfe0df89dc28c559ec244f9c755d73b55e44f78e83dd577a0ca4e982698d",
   "expected_child": false,
-  "truth_status": "approved",
-  "truth_note": "Brad 2026-12-03: the 5:35 PM crib nap was fake; Claire napped in the basement that day",
+  "truth_status": "reviewed",
+  "truth_note": "Frame-by-frame visual review by Claude 2026-12-03 (all 126 frames at 360 px): crib holds only a crumpled muslin blanket whose shape is unchanged 16:00-18:10 (an adult's legs pass outside the crib at 17:46). Brad called the 17:35 nap fake but did not confirm times.",
   "spot": {
    "what": "a crib"
   },
@@ -309,7 +320,8 @@
   },
   "tags": [
    "production_false_positive"
-  ]
+  ],
+  "truth_reviewer": "claude-visual-2026-12-03"
  },
  {
   "id": "empty_crib_1203-thumb-164940",
@@ -321,8 +333,8 @@
   "image": "empty_crib_1203-thumb-164940.jpg",
   "image_sha256": "c849373b1dbaaf01de85fad525f8f3c73996c48962649107302e630c5c904c9d",
   "expected_child": false,
-  "truth_status": "approved",
-  "truth_note": "Brad 2026-12-03: the 5:35 PM crib nap was fake; Claire napped in the basement that day",
+  "truth_status": "reviewed",
+  "truth_note": "Frame-by-frame visual review by Claude 2026-12-03 (all 126 frames at 360 px): crib holds only a crumpled muslin blanket whose shape is unchanged 16:00-18:10 (an adult's legs pass outside the crib at 17:46). Brad called the 17:35 nap fake but did not confirm times.",
   "spot": {
    "what": "a crib"
   },
@@ -335,7 +347,8 @@
   },
   "tags": [
    "production_false_positive"
-  ]
+  ],
+  "truth_reviewer": "claude-visual-2026-12-03"
  },
  {
   "id": "empty_crib_1203-thumb-165345",
@@ -347,8 +360,8 @@
   "image": "empty_crib_1203-thumb-165345.jpg",
   "image_sha256": "0e416ade13ee8daf3ccd08c50f4b9eaa46a904e9d9c8e875ee4d089b1bcf985d",
   "expected_child": false,
-  "truth_status": "approved",
-  "truth_note": "Brad 2026-12-03: the 5:35 PM crib nap was fake; Claire napped in the basement that day",
+  "truth_status": "reviewed",
+  "truth_note": "Frame-by-frame visual review by Claude 2026-12-03 (all 126 frames at 360 px): crib holds only a crumpled muslin blanket whose shape is unchanged 16:00-18:10 (an adult's legs pass outside the crib at 17:46). Brad called the 17:35 nap fake but did not confirm times.",
   "spot": {
    "what": "a crib"
   },
@@ -361,7 +374,8 @@
   },
   "tags": [
    "production_false_positive"
-  ]
+  ],
+  "truth_reviewer": "claude-visual-2026-12-03"
  },
  {
   "id": "empty_crib_1203-thumb-165754",
@@ -373,8 +387,8 @@
   "image": "empty_crib_1203-thumb-165754.jpg",
   "image_sha256": "3f3f5121bad1910a7454a37e24789459b636f56f27ad33fc868b179fa4186a18",
   "expected_child": false,
-  "truth_status": "approved",
-  "truth_note": "Brad 2026-12-03: the 5:35 PM crib nap was fake; Claire napped in the basement that day",
+  "truth_status": "reviewed",
+  "truth_note": "Frame-by-frame visual review by Claude 2026-12-03 (all 126 frames at 360 px): crib holds only a crumpled muslin blanket whose shape is unchanged 16:00-18:10 (an adult's legs pass outside the crib at 17:46). Brad called the 17:35 nap fake but did not confirm times.",
   "spot": {
    "what": "a crib"
   },
@@ -387,7 +401,8 @@
   },
   "tags": [
    "production_false_positive"
-  ]
+  ],
+  "truth_reviewer": "claude-visual-2026-12-03"
  },
  {
   "id": "empty_crib_1203-thumb-170155",
@@ -399,8 +414,8 @@
   "image": "empty_crib_1203-thumb-170155.jpg",
   "image_sha256": "8e289591f51b1844249c9163f81173c9d27cdddebeae6252936d5f62301c9eaa",
   "expected_child": false,
-  "truth_status": "approved",
-  "truth_note": "Brad 2026-12-03: the 5:35 PM crib nap was fake; Claire napped in the basement that day",
+  "truth_status": "reviewed",
+  "truth_note": "Frame-by-frame visual review by Claude 2026-12-03 (all 126 frames at 360 px): crib holds only a crumpled muslin blanket whose shape is unchanged 16:00-18:10 (an adult's legs pass outside the crib at 17:46). Brad called the 17:35 nap fake but did not confirm times.",
   "spot": {
    "what": "a crib"
   },
@@ -413,7 +428,8 @@
   },
   "tags": [
    "production_false_positive"
-  ]
+  ],
+  "truth_reviewer": "claude-visual-2026-12-03"
  },
  {
   "id": "empty_crib_1203-thumb-170600",
@@ -425,8 +441,8 @@
   "image": "empty_crib_1203-thumb-170600.jpg",
   "image_sha256": "e6c05321ab2e7838da36dc05c542faf8412b8025d68cab8f92ef7387aedb2b63",
   "expected_child": false,
-  "truth_status": "approved",
-  "truth_note": "Brad 2026-12-03: the 5:35 PM crib nap was fake; Claire napped in the basement that day",
+  "truth_status": "reviewed",
+  "truth_note": "Frame-by-frame visual review by Claude 2026-12-03 (all 126 frames at 360 px): crib holds only a crumpled muslin blanket whose shape is unchanged 16:00-18:10 (an adult's legs pass outside the crib at 17:46). Brad called the 17:35 nap fake but did not confirm times.",
   "spot": {
    "what": "a crib"
   },
@@ -439,7 +455,8 @@
   },
   "tags": [
    "production_false_positive"
-  ]
+  ],
+  "truth_reviewer": "claude-visual-2026-12-03"
  },
  {
   "id": "empty_crib_1203-thumb-171000",
@@ -451,8 +468,8 @@
   "image": "empty_crib_1203-thumb-171000.jpg",
   "image_sha256": "b7bd35ef946a66291d7010dd702535ee864835f77bd0108cf7290ac1a2f77c8c",
   "expected_child": false,
-  "truth_status": "approved",
-  "truth_note": "Brad 2026-12-03: the 5:35 PM crib nap was fake; Claire napped in the basement that day",
+  "truth_status": "reviewed",
+  "truth_note": "Frame-by-frame visual review by Claude 2026-12-03 (all 126 frames at 360 px): crib holds only a crumpled muslin blanket whose shape is unchanged 16:00-18:10 (an adult's legs pass outside the crib at 17:46). Brad called the 17:35 nap fake but did not confirm times.",
   "spot": {
    "what": "a crib"
   },
@@ -465,7 +482,8 @@
   },
   "tags": [
    "production_false_positive"
-  ]
+  ],
+  "truth_reviewer": "claude-visual-2026-12-03"
  },
  {
   "id": "empty_crib_1203-thumb-171400",
@@ -477,8 +495,8 @@
   "image": "empty_crib_1203-thumb-171400.jpg",
   "image_sha256": "22179614a804bda3c5daab8eec22bf4b071d64ed1eeb019d6c9080828ec0cfc9",
   "expected_child": false,
-  "truth_status": "approved",
-  "truth_note": "Brad 2026-12-03: the 5:35 PM crib nap was fake; Claire napped in the basement that day",
+  "truth_status": "reviewed",
+  "truth_note": "Frame-by-frame visual review by Claude 2026-12-03 (all 126 frames at 360 px): crib holds only a crumpled muslin blanket whose shape is unchanged 16:00-18:10 (an adult's legs pass outside the crib at 17:46). Brad called the 17:35 nap fake but did not confirm times.",
   "spot": {
    "what": "a crib"
   },
@@ -491,7 +509,8 @@
   },
   "tags": [
    "production_false_positive"
-  ]
+  ],
+  "truth_reviewer": "claude-visual-2026-12-03"
  },
  {
   "id": "empty_crib_1203-thumb-171800",
@@ -503,8 +522,8 @@
   "image": "empty_crib_1203-thumb-171800.jpg",
   "image_sha256": "d4a8354d343b351d71bff4705432a3f8db6bb4348d16fafd5565548eb36e51cc",
   "expected_child": false,
-  "truth_status": "approved",
-  "truth_note": "Brad 2026-12-03: the 5:35 PM crib nap was fake; Claire napped in the basement that day",
+  "truth_status": "reviewed",
+  "truth_note": "Frame-by-frame visual review by Claude 2026-12-03 (all 126 frames at 360 px): crib holds only a crumpled muslin blanket whose shape is unchanged 16:00-18:10 (an adult's legs pass outside the crib at 17:46). Brad called the 17:35 nap fake but did not confirm times.",
   "spot": {
    "what": "a crib"
   },
@@ -517,7 +536,8 @@
   },
   "tags": [
    "production_false_positive"
-  ]
+  ],
+  "truth_reviewer": "claude-visual-2026-12-03"
  },
  {
   "id": "empty_crib_1203-thumb-172204",
@@ -529,8 +549,8 @@
   "image": "empty_crib_1203-thumb-172204.jpg",
   "image_sha256": "a35dfb1e3ed5ff5d2e98391835f244d94696fde7c6f724b87e860240a5237ea0",
   "expected_child": false,
-  "truth_status": "approved",
-  "truth_note": "Brad 2026-12-03: the 5:35 PM crib nap was fake; Claire napped in the basement that day",
+  "truth_status": "reviewed",
+  "truth_note": "Frame-by-frame visual review by Claude 2026-12-03 (all 126 frames at 360 px): crib holds only a crumpled muslin blanket whose shape is unchanged 16:00-18:10 (an adult's legs pass outside the crib at 17:46). Brad called the 17:35 nap fake but did not confirm times.",
   "spot": {
    "what": "a crib"
   },
@@ -543,7 +563,8 @@
   },
   "tags": [
    "production_false_positive"
-  ]
+  ],
+  "truth_reviewer": "claude-visual-2026-12-03"
  },
  {
   "id": "empty_crib_1203-thumb-172605",
@@ -555,8 +576,8 @@
   "image": "empty_crib_1203-thumb-172605.jpg",
   "image_sha256": "04547eba6808ecc46bea1a8e68091a398abc2703a6ef9be6b5df6429d10828c2",
   "expected_child": false,
-  "truth_status": "approved",
-  "truth_note": "Brad 2026-12-03: the 5:35 PM crib nap was fake; Claire napped in the basement that day",
+  "truth_status": "reviewed",
+  "truth_note": "Frame-by-frame visual review by Claude 2026-12-03 (all 126 frames at 360 px): crib holds only a crumpled muslin blanket whose shape is unchanged 16:00-18:10 (an adult's legs pass outside the crib at 17:46). Brad called the 17:35 nap fake but did not confirm times.",
   "spot": {
    "what": "a crib"
   },
@@ -569,7 +590,8 @@
   },
   "tags": [
    "production_false_positive"
-  ]
+  ],
+  "truth_reviewer": "claude-visual-2026-12-03"
  },
  {
   "id": "empty_crib_1203-thumb-173009",
@@ -581,8 +603,8 @@
   "image": "empty_crib_1203-thumb-173009.jpg",
   "image_sha256": "b458a78ae216957f1dfed76dca893078d359f2ab5f1e4a51fecc82500b9f8a63",
   "expected_child": false,
-  "truth_status": "approved",
-  "truth_note": "Brad 2026-12-03: the 5:35 PM crib nap was fake; Claire napped in the basement that day",
+  "truth_status": "reviewed",
+  "truth_note": "Frame-by-frame visual review by Claude 2026-12-03 (all 126 frames at 360 px): crib holds only a crumpled muslin blanket whose shape is unchanged 16:00-18:10 (an adult's legs pass outside the crib at 17:46). Brad called the 17:35 nap fake but did not confirm times.",
   "spot": {
    "what": "a crib"
   },
@@ -595,7 +617,8 @@
   },
   "tags": [
    "production_false_positive"
-  ]
+  ],
+  "truth_reviewer": "claude-visual-2026-12-03"
  },
  {
   "id": "empty_crib_1203-thumb-173414",
@@ -607,8 +630,8 @@
   "image": "empty_crib_1203-thumb-173414.jpg",
   "image_sha256": "4985d0c393c715e3b72dc6c7fb2fdc6c627f5ec333209ec9e84cfaa9f146b0c7",
   "expected_child": false,
-  "truth_status": "approved",
-  "truth_note": "Brad 2026-12-03: the 5:35 PM crib nap was fake; Claire napped in the basement that day",
+  "truth_status": "reviewed",
+  "truth_note": "Frame-by-frame visual review by Claude 2026-12-03 (all 126 frames at 360 px): crib holds only a crumpled muslin blanket whose shape is unchanged 16:00-18:10 (an adult's legs pass outside the crib at 17:46). Brad called the 17:35 nap fake but did not confirm times.",
   "spot": {
    "what": "a crib"
   },
@@ -621,7 +644,8 @@
   },
   "tags": [
    "production_false_positive"
-  ]
+  ],
+  "truth_reviewer": "claude-visual-2026-12-03"
  },
  {
   "id": "empty_crib_1203-thumb-173819",
@@ -633,8 +657,8 @@
   "image": "empty_crib_1203-thumb-173819.jpg",
   "image_sha256": "726268dfd7a8d3fbeafd8c86349295fda3b437ce577201f128088dbc6490e407",
   "expected_child": false,
-  "truth_status": "approved",
-  "truth_note": "Brad 2026-12-03: the 5:35 PM crib nap was fake; Claire napped in the basement that day",
+  "truth_status": "reviewed",
+  "truth_note": "Frame-by-frame visual review by Claude 2026-12-03 (all 126 frames at 360 px): crib holds only a crumpled muslin blanket whose shape is unchanged 16:00-18:10 (an adult's legs pass outside the crib at 17:46). Brad called the 17:35 nap fake but did not confirm times.",
   "spot": {
    "what": "a crib"
   },
@@ -647,7 +671,8 @@
   },
   "tags": [
    "production_false_positive"
-  ]
+  ],
+  "truth_reviewer": "claude-visual-2026-12-03"
  },
  {
   "id": "empty_crib_1203-thumb-174225",
@@ -659,8 +684,8 @@
   "image": "empty_crib_1203-thumb-174225.jpg",
   "image_sha256": "c17b1068c27c72f7d12e4646f32dee13c3e5df7108cc85b536d53b296ed11c2a",
   "expected_child": false,
-  "truth_status": "approved",
-  "truth_note": "Brad 2026-12-03: the 5:35 PM crib nap was fake; Claire napped in the basement that day",
+  "truth_status": "reviewed",
+  "truth_note": "Frame-by-frame visual review by Claude 2026-12-03 (all 126 frames at 360 px): crib holds only a crumpled muslin blanket whose shape is unchanged 16:00-18:10 (an adult's legs pass outside the crib at 17:46). Brad called the 17:35 nap fake but did not confirm times.",
   "spot": {
    "what": "a crib"
   },
@@ -673,7 +698,8 @@
   },
   "tags": [
    "production_false_positive"
-  ]
+  ],
+  "truth_reviewer": "claude-visual-2026-12-03"
  },
  {
   "id": "empty_crib_1203-thumb-174630",
@@ -685,8 +711,8 @@
   "image": "empty_crib_1203-thumb-174630.jpg",
   "image_sha256": "7b92604a509f9d0a99c30d9f488ea3fe7a44666c2587635c3f0699e10af9058c",
   "expected_child": false,
-  "truth_status": "approved",
-  "truth_note": "Brad 2026-12-03: the 5:35 PM crib nap was fake; Claire napped in the basement that day",
+  "truth_status": "reviewed",
+  "truth_note": "Frame-by-frame visual review by Claude 2026-12-03 (all 126 frames at 360 px): crib holds only a crumpled muslin blanket whose shape is unchanged 16:00-18:10 (an adult's legs pass outside the crib at 17:46). Brad called the 17:35 nap fake but did not confirm times.",
   "spot": {
    "what": "a crib"
   },
@@ -697,7 +723,8 @@
    "child": "baby",
    "adult_present": true
   },
-  "tags": []
+  "tags": [],
+  "truth_reviewer": "claude-visual-2026-12-03"
  },
  {
   "id": "empty_crib_1203-thumb-175040",
@@ -709,8 +736,8 @@
   "image": "empty_crib_1203-thumb-175040.jpg",
   "image_sha256": "87cbccd3a8b36dfce1a360009e4a07eec962b8155d1a187d885cda33cc0d509d",
   "expected_child": false,
-  "truth_status": "approved",
-  "truth_note": "Brad 2026-12-03: the 5:35 PM crib nap was fake; Claire napped in the basement that day",
+  "truth_status": "reviewed",
+  "truth_note": "Frame-by-frame visual review by Claude 2026-12-03 (all 126 frames at 360 px): crib holds only a crumpled muslin blanket whose shape is unchanged 16:00-18:10 (an adult's legs pass outside the crib at 17:46). Brad called the 17:35 nap fake but did not confirm times.",
   "spot": {
    "what": "a crib"
   },
@@ -723,7 +750,8 @@
   },
   "tags": [
    "production_false_positive"
-  ]
+  ],
+  "truth_reviewer": "claude-visual-2026-12-03"
  },
  {
   "id": "empty_crib_1203-thumb-175445",
@@ -735,8 +763,8 @@
   "image": "empty_crib_1203-thumb-175445.jpg",
   "image_sha256": "f406ef97629263e2b2ceebc72fa3f9063176ea03ef66351634e92f4df3fb5815",
   "expected_child": false,
-  "truth_status": "approved",
-  "truth_note": "Brad 2026-12-03: the 5:35 PM crib nap was fake; Claire napped in the basement that day",
+  "truth_status": "reviewed",
+  "truth_note": "Frame-by-frame visual review by Claude 2026-12-03 (all 126 frames at 360 px): crib holds only a crumpled muslin blanket whose shape is unchanged 16:00-18:10 (an adult's legs pass outside the crib at 17:46). Brad called the 17:35 nap fake but did not confirm times.",
   "spot": {
    "what": "a crib"
   },
@@ -749,7 +777,8 @@
   },
   "tags": [
    "production_false_positive"
-  ]
+  ],
+  "truth_reviewer": "claude-visual-2026-12-03"
  },
  {
   "id": "empty_crib_1203-thumb-175850",
@@ -761,8 +790,8 @@
   "image": "empty_crib_1203-thumb-175850.jpg",
   "image_sha256": "569564426cedc43702919003cb5199f759413bbc00099f46387da82801b1a833",
   "expected_child": false,
-  "truth_status": "approved",
-  "truth_note": "Brad 2026-12-03: the 5:35 PM crib nap was fake; Claire napped in the basement that day",
+  "truth_status": "reviewed",
+  "truth_note": "Frame-by-frame visual review by Claude 2026-12-03 (all 126 frames at 360 px): crib holds only a crumpled muslin blanket whose shape is unchanged 16:00-18:10 (an adult's legs pass outside the crib at 17:46). Brad called the 17:35 nap fake but did not confirm times.",
   "spot": {
    "what": "a crib"
   },
@@ -775,7 +804,8 @@
   },
   "tags": [
    "production_false_positive"
-  ]
+  ],
+  "truth_reviewer": "claude-visual-2026-12-03"
  },
  {
   "id": "empty_crib_1203-thumb-180255",
@@ -787,8 +817,8 @@
   "image": "empty_crib_1203-thumb-180255.jpg",
   "image_sha256": "0050e221c745e581f20770e0f007252310acbf7c21db1990fbc71ff2fef39bf5",
   "expected_child": false,
-  "truth_status": "approved",
-  "truth_note": "Brad 2026-12-03: the 5:35 PM crib nap was fake; Claire napped in the basement that day",
+  "truth_status": "reviewed",
+  "truth_note": "Frame-by-frame visual review by Claude 2026-12-03 (all 126 frames at 360 px): crib holds only a crumpled muslin blanket whose shape is unchanged 16:00-18:10 (an adult's legs pass outside the crib at 17:46). Brad called the 17:35 nap fake but did not confirm times.",
   "spot": {
    "what": "a crib"
   },
@@ -801,7 +831,8 @@
   },
   "tags": [
    "production_false_positive"
-  ]
+  ],
+  "truth_reviewer": "claude-visual-2026-12-03"
  },
  {
   "id": "empty_crib_1203-thumb-180700",
@@ -813,8 +844,8 @@
   "image": "empty_crib_1203-thumb-180700.jpg",
   "image_sha256": "4cad2fb59dfd6553d7a34102ccbf97bcc3f7a7f82b9c43f8078538daea11934e",
   "expected_child": false,
-  "truth_status": "approved",
-  "truth_note": "Brad 2026-12-03: the 5:35 PM crib nap was fake; Claire napped in the basement that day",
+  "truth_status": "reviewed",
+  "truth_note": "Frame-by-frame visual review by Claude 2026-12-03 (all 126 frames at 360 px): crib holds only a crumpled muslin blanket whose shape is unchanged 16:00-18:10 (an adult's legs pass outside the crib at 17:46). Brad called the 17:35 nap fake but did not confirm times.",
   "spot": {
    "what": "a crib"
   },
@@ -827,7 +858,8 @@
   },
   "tags": [
    "production_false_positive"
-  ]
+  ],
+  "truth_reviewer": "claude-visual-2026-12-03"
  },
  {
   "id": "empty_crib_1203-full-160030",
@@ -839,8 +871,8 @@
   "image": "empty_crib_1203-full-160030.jpg",
   "image_sha256": "6be8626d102aeed6a890d6e402c5e673d200007af7114b3d6f52d798d40a1f9c",
   "expected_child": false,
-  "truth_status": "approved",
-  "truth_note": "Brad 2026-12-03: the 5:35 PM crib nap was fake; Claire napped in the basement that day",
+  "truth_status": "reviewed",
+  "truth_note": "Frame-by-frame visual review by Claude 2026-12-03 (all 126 frames at 360 px): crib holds only a crumpled muslin blanket whose shape is unchanged 16:00-18:10 (an adult's legs pass outside the crib at 17:46). Brad called the 17:35 nap fake but did not confirm times.",
   "spot": {
    "what": "a crib"
   },
@@ -851,7 +883,8 @@
    "child": "none",
    "adult_present": false
   },
-  "tags": []
+  "tags": [],
+  "truth_reviewer": "claude-visual-2026-12-03"
  },
  {
   "id": "empty_crib_1203-full-160330",
@@ -863,8 +896,8 @@
   "image": "empty_crib_1203-full-160330.jpg",
   "image_sha256": "12ec8b0e40f5b1dd4ea0646c0b353251cd746aa75e2259693bed980045cc435d",
   "expected_child": false,
-  "truth_status": "approved",
-  "truth_note": "Brad 2026-12-03: the 5:35 PM crib nap was fake; Claire napped in the basement that day",
+  "truth_status": "reviewed",
+  "truth_note": "Frame-by-frame visual review by Claude 2026-12-03 (all 126 frames at 360 px): crib holds only a crumpled muslin blanket whose shape is unchanged 16:00-18:10 (an adult's legs pass outside the crib at 17:46). Brad called the 17:35 nap fake but did not confirm times.",
   "spot": {
    "what": "a crib"
   },
@@ -875,7 +908,8 @@
    "child": "none",
    "adult_present": false
   },
-  "tags": []
+  "tags": [],
+  "truth_reviewer": "claude-visual-2026-12-03"
  },
  {
   "id": "empty_crib_1203-full-160730",
@@ -887,8 +921,8 @@
   "image": "empty_crib_1203-full-160730.jpg",
   "image_sha256": "4913a336d43b00156539b3899e4dbe59e2c4a2a49b89ae1ecd0a25d14c3c054b",
   "expected_child": false,
-  "truth_status": "approved",
-  "truth_note": "Brad 2026-12-03: the 5:35 PM crib nap was fake; Claire napped in the basement that day",
+  "truth_status": "reviewed",
+  "truth_note": "Frame-by-frame visual review by Claude 2026-12-03 (all 126 frames at 360 px): crib holds only a crumpled muslin blanket whose shape is unchanged 16:00-18:10 (an adult's legs pass outside the crib at 17:46). Brad called the 17:35 nap fake but did not confirm times.",
   "spot": {
    "what": "a crib"
   },
@@ -899,7 +933,8 @@
    "child": "none",
    "adult_present": false
   },
-  "tags": []
+  "tags": [],
+  "truth_reviewer": "claude-visual-2026-12-03"
  },
  {
   "id": "empty_crib_1203-full-161030",
@@ -911,8 +946,8 @@
   "image": "empty_crib_1203-full-161030.jpg",
   "image_sha256": "d90b9913ba6c9756034ad0b0cb89d1201472c11a55bc9bb2c05076a461be1049",
   "expected_child": false,
-  "truth_status": "approved",
-  "truth_note": "Brad 2026-12-03: the 5:35 PM crib nap was fake; Claire napped in the basement that day",
+  "truth_status": "reviewed",
+  "truth_note": "Frame-by-frame visual review by Claude 2026-12-03 (all 126 frames at 360 px): crib holds only a crumpled muslin blanket whose shape is unchanged 16:00-18:10 (an adult's legs pass outside the crib at 17:46). Brad called the 17:35 nap fake but did not confirm times.",
   "spot": {
    "what": "a crib"
   },
@@ -923,7 +958,8 @@
    "child": "none",
    "adult_present": false
   },
-  "tags": []
+  "tags": [],
+  "truth_reviewer": "claude-visual-2026-12-03"
  },
  {
   "id": "empty_crib_1203-full-161330",
@@ -935,8 +971,8 @@
   "image": "empty_crib_1203-full-161330.jpg",
   "image_sha256": "cf5e8bc74646ef40e9007028dfe7ea1d27fb00bf8552336fd4c0cfd48be06800",
   "expected_child": false,
-  "truth_status": "approved",
-  "truth_note": "Brad 2026-12-03: the 5:35 PM crib nap was fake; Claire napped in the basement that day",
+  "truth_status": "reviewed",
+  "truth_note": "Frame-by-frame visual review by Claude 2026-12-03 (all 126 frames at 360 px): crib holds only a crumpled muslin blanket whose shape is unchanged 16:00-18:10 (an adult's legs pass outside the crib at 17:46). Brad called the 17:35 nap fake but did not confirm times.",
   "spot": {
    "what": "a crib"
   },
@@ -947,7 +983,8 @@
    "child": "none",
    "adult_present": false
   },
-  "tags": []
+  "tags": [],
+  "truth_reviewer": "claude-visual-2026-12-03"
  },
  {
   "id": "empty_crib_1203-full-161630",
@@ -959,8 +996,8 @@
   "image": "empty_crib_1203-full-161630.jpg",
   "image_sha256": "3ff1be31cf5fd3c96c0ef8d12beb7056f07157711408d3cd074dcd9e08b40aa6",
   "expected_child": false,
-  "truth_status": "approved",
-  "truth_note": "Brad 2026-12-03: the 5:35 PM crib nap was fake; Claire napped in the basement that day",
+  "truth_status": "reviewed",
+  "truth_note": "Frame-by-frame visual review by Claude 2026-12-03 (all 126 frames at 360 px): crib holds only a crumpled muslin blanket whose shape is unchanged 16:00-18:10 (an adult's legs pass outside the crib at 17:46). Brad called the 17:35 nap fake but did not confirm times.",
   "spot": {
    "what": "a crib"
   },
@@ -973,7 +1010,8 @@
   },
   "tags": [
    "production_false_positive"
-  ]
+  ],
+  "truth_reviewer": "claude-visual-2026-12-03"
  },
  {
   "id": "empty_crib_1203-full-161730",
@@ -985,8 +1023,8 @@
   "image": "empty_crib_1203-full-161730.jpg",
   "image_sha256": "dd280081e987eb80c4d3382eff1fbe957ab0a007d60e9f432e127856736a882c",
   "expected_child": false,
-  "truth_status": "approved",
-  "truth_note": "Brad 2026-12-03: the 5:35 PM crib nap was fake; Claire napped in the basement that day",
+  "truth_status": "reviewed",
+  "truth_note": "Frame-by-frame visual review by Claude 2026-12-03 (all 126 frames at 360 px): crib holds only a crumpled muslin blanket whose shape is unchanged 16:00-18:10 (an adult's legs pass outside the crib at 17:46). Brad called the 17:35 nap fake but did not confirm times.",
   "spot": {
    "what": "a crib"
   },
@@ -997,7 +1035,8 @@
    "child": "none",
    "adult_present": false
   },
-  "tags": []
+  "tags": [],
+  "truth_reviewer": "claude-visual-2026-12-03"
  },
  {
   "id": "empty_crib_1203-full-162030",
@@ -1009,8 +1048,8 @@
   "image": "empty_crib_1203-full-162030.jpg",
   "image_sha256": "2e2363395970e8d5a7b9b5529edb48e53dd5a99c6f01da855e2caf18406a14b3",
   "expected_child": false,
-  "truth_status": "approved",
-  "truth_note": "Brad 2026-12-03: the 5:35 PM crib nap was fake; Claire napped in the basement that day",
+  "truth_status": "reviewed",
+  "truth_note": "Frame-by-frame visual review by Claude 2026-12-03 (all 126 frames at 360 px): crib holds only a crumpled muslin blanket whose shape is unchanged 16:00-18:10 (an adult's legs pass outside the crib at 17:46). Brad called the 17:35 nap fake but did not confirm times.",
   "spot": {
    "what": "a crib"
   },
@@ -1023,7 +1062,8 @@
   },
   "tags": [
    "production_false_positive"
-  ]
+  ],
+  "truth_reviewer": "claude-visual-2026-12-03"
  },
  {
   "id": "empty_crib_1203-full-162130",
@@ -1035,8 +1075,8 @@
   "image": "empty_crib_1203-full-162130.jpg",
   "image_sha256": "2f1d146d9ba0e8eaa72dd3192c263a1d6252ef8269d82464e567655837f95946",
   "expected_child": false,
-  "truth_status": "approved",
-  "truth_note": "Brad 2026-12-03: the 5:35 PM crib nap was fake; Claire napped in the basement that day",
+  "truth_status": "reviewed",
+  "truth_note": "Frame-by-frame visual review by Claude 2026-12-03 (all 126 frames at 360 px): crib holds only a crumpled muslin blanket whose shape is unchanged 16:00-18:10 (an adult's legs pass outside the crib at 17:46). Brad called the 17:35 nap fake but did not confirm times.",
   "spot": {
    "what": "a crib"
   },
@@ -1049,7 +1089,8 @@
   },
   "tags": [
    "production_false_positive"
-  ]
+  ],
+  "truth_reviewer": "claude-visual-2026-12-03"
  },
  {
   "id": "empty_crib_1203-full-162530",
@@ -1061,8 +1102,8 @@
   "image": "empty_crib_1203-full-162530.jpg",
   "image_sha256": "8e6cd328986ceb48c32299291b8415c1abf21d09b4bea6f8e4542756e58b3714",
   "expected_child": false,
-  "truth_status": "approved",
-  "truth_note": "Brad 2026-12-03: the 5:35 PM crib nap was fake; Claire napped in the basement that day",
+  "truth_status": "reviewed",
+  "truth_note": "Frame-by-frame visual review by Claude 2026-12-03 (all 126 frames at 360 px): crib holds only a crumpled muslin blanket whose shape is unchanged 16:00-18:10 (an adult's legs pass outside the crib at 17:46). Brad called the 17:35 nap fake but did not confirm times.",
   "spot": {
    "what": "a crib"
   },
@@ -1073,7 +1114,8 @@
    "child": "none",
    "adult_present": false
   },
-  "tags": []
+  "tags": [],
+  "truth_reviewer": "claude-visual-2026-12-03"
  },
  {
   "id": "empty_crib_1203-full-162930",
@@ -1085,8 +1127,8 @@
   "image": "empty_crib_1203-full-162930.jpg",
   "image_sha256": "06083640ca5de9281addf901f5e8f64dc9ec79e8a3dc7ee36d1a0ba884bc0c75",
   "expected_child": false,
-  "truth_status": "approved",
-  "truth_note": "Brad 2026-12-03: the 5:35 PM crib nap was fake; Claire napped in the basement that day",
+  "truth_status": "reviewed",
+  "truth_note": "Frame-by-frame visual review by Claude 2026-12-03 (all 126 frames at 360 px): crib holds only a crumpled muslin blanket whose shape is unchanged 16:00-18:10 (an adult's legs pass outside the crib at 17:46). Brad called the 17:35 nap fake but did not confirm times.",
   "spot": {
    "what": "a crib"
   },
@@ -1097,7 +1139,8 @@
    "child": "none",
    "adult_present": false
   },
-  "tags": []
+  "tags": [],
+  "truth_reviewer": "claude-visual-2026-12-03"
  },
  {
   "id": "empty_crib_1203-full-163230",
@@ -1109,8 +1152,8 @@
   "image": "empty_crib_1203-full-163230.jpg",
   "image_sha256": "a8f2af5599ee63281ef4037c162b6acce6fa897303e7b99e1f4afd0990528861",
   "expected_child": false,
-  "truth_status": "approved",
-  "truth_note": "Brad 2026-12-03: the 5:35 PM crib nap was fake; Claire napped in the basement that day",
+  "truth_status": "reviewed",
+  "truth_note": "Frame-by-frame visual review by Claude 2026-12-03 (all 126 frames at 360 px): crib holds only a crumpled muslin blanket whose shape is unchanged 16:00-18:10 (an adult's legs pass outside the crib at 17:46). Brad called the 17:35 nap fake but did not confirm times.",
   "spot": {
    "what": "a crib"
   },
@@ -1121,7 +1164,8 @@
    "child": "none",
    "adult_present": false
   },
-  "tags": []
+  "tags": [],
+  "truth_reviewer": "claude-visual-2026-12-03"
  },
  {
   "id": "empty_crib_1203-full-163530",
@@ -1133,8 +1177,8 @@
   "image": "empty_crib_1203-full-163530.jpg",
   "image_sha256": "ba190cc73d9437a075e237ec009261a79f2595a3d48edf86994c4fee960cec34",
   "expected_child": false,
-  "truth_status": "approved",
-  "truth_note": "Brad 2026-12-03: the 5:35 PM crib nap was fake; Claire napped in the basement that day",
+  "truth_status": "reviewed",
+  "truth_note": "Frame-by-frame visual review by Claude 2026-12-03 (all 126 frames at 360 px): crib holds only a crumpled muslin blanket whose shape is unchanged 16:00-18:10 (an adult's legs pass outside the crib at 17:46). Brad called the 17:35 nap fake but did not confirm times.",
   "spot": {
    "what": "a crib"
   },
@@ -1145,7 +1189,8 @@
    "child": "none",
    "adult_present": false
   },
-  "tags": []
+  "tags": [],
+  "truth_reviewer": "claude-visual-2026-12-03"
  },
  {
   "id": "empty_crib_1203-full-163830",
@@ -1157,8 +1202,8 @@
   "image": "empty_crib_1203-full-163830.jpg",
   "image_sha256": "709e56b8b33b753a22c9d12b3d29113c4eacb631713df7f9f63c3a70d10d27f6",
   "expected_child": false,
-  "truth_status": "approved",
-  "truth_note": "Brad 2026-12-03: the 5:35 PM crib nap was fake; Claire napped in the basement that day",
+  "truth_status": "reviewed",
+  "truth_note": "Frame-by-frame visual review by Claude 2026-12-03 (all 126 frames at 360 px): crib holds only a crumpled muslin blanket whose shape is unchanged 16:00-18:10 (an adult's legs pass outside the crib at 17:46). Brad called the 17:35 nap fake but did not confirm times.",
   "spot": {
    "what": "a crib"
   },
@@ -1171,7 +1216,8 @@
   },
   "tags": [
    "production_false_positive"
-  ]
+  ],
+  "truth_reviewer": "claude-visual-2026-12-03"
  },
  {
   "id": "empty_crib_1203-full-164030",
@@ -1183,8 +1229,8 @@
   "image": "empty_crib_1203-full-164030.jpg",
   "image_sha256": "639dd3b7b9c66a1557936ddc1c17f9644a615ff954b4a662b98f32a290f60ec0",
   "expected_child": false,
-  "truth_status": "approved",
-  "truth_note": "Brad 2026-12-03: the 5:35 PM crib nap was fake; Claire napped in the basement that day",
+  "truth_status": "reviewed",
+  "truth_note": "Frame-by-frame visual review by Claude 2026-12-03 (all 126 frames at 360 px): crib holds only a crumpled muslin blanket whose shape is unchanged 16:00-18:10 (an adult's legs pass outside the crib at 17:46). Brad called the 17:35 nap fake but did not confirm times.",
   "spot": {
    "what": "a crib"
   },
@@ -1197,7 +1243,8 @@
   },
   "tags": [
    "production_false_positive"
-  ]
+  ],
+  "truth_reviewer": "claude-visual-2026-12-03"
  },
  {
   "id": "empty_crib_1203-full-164130",
@@ -1209,8 +1256,8 @@
   "image": "empty_crib_1203-full-164130.jpg",
   "image_sha256": "8cc4adbbe8907ede9cb4b005559677558062cf1fcb6a3db149589c7e0d7e7406",
   "expected_child": false,
-  "truth_status": "approved",
-  "truth_note": "Brad 2026-12-03: the 5:35 PM crib nap was fake; Claire napped in the basement that day",
+  "truth_status": "reviewed",
+  "truth_note": "Frame-by-frame visual review by Claude 2026-12-03 (all 126 frames at 360 px): crib holds only a crumpled muslin blanket whose shape is unchanged 16:00-18:10 (an adult's legs pass outside the crib at 17:46). Brad called the 17:35 nap fake but did not confirm times.",
   "spot": {
    "what": "a crib"
   },
@@ -1221,7 +1268,8 @@
    "child": "none",
    "adult_present": false
   },
-  "tags": []
+  "tags": [],
+  "truth_reviewer": "claude-visual-2026-12-03"
  },
  {
   "id": "empty_crib_1203-full-164630",
@@ -1233,8 +1281,8 @@
   "image": "empty_crib_1203-full-164630.jpg",
   "image_sha256": "6a7d3f859b1c71bf96886414d0b0e7fa274890f5e2e57e7707636c032f541b55",
   "expected_child": false,
-  "truth_status": "approved",
-  "truth_note": "Brad 2026-12-03: the 5:35 PM crib nap was fake; Claire napped in the basement that day",
+  "truth_status": "reviewed",
+  "truth_note": "Frame-by-frame visual review by Claude 2026-12-03 (all 126 frames at 360 px): crib holds only a crumpled muslin blanket whose shape is unchanged 16:00-18:10 (an adult's legs pass outside the crib at 17:46). Brad called the 17:35 nap fake but did not confirm times.",
   "spot": {
    "what": "a crib"
   },
@@ -1247,7 +1295,8 @@
   },
   "tags": [
    "production_false_positive"
-  ]
+  ],
+  "truth_reviewer": "claude-visual-2026-12-03"
  },
  {
   "id": "empty_crib_1203-full-164730",
@@ -1259,8 +1308,8 @@
   "image": "empty_crib_1203-full-164730.jpg",
   "image_sha256": "2e5d7e713ec37d9a471caa772965014f3a842d4c42075ef839243a6d799424f8",
   "expected_child": false,
-  "truth_status": "approved",
-  "truth_note": "Brad 2026-12-03: the 5:35 PM crib nap was fake; Claire napped in the basement that day",
+  "truth_status": "reviewed",
+  "truth_note": "Frame-by-frame visual review by Claude 2026-12-03 (all 126 frames at 360 px): crib holds only a crumpled muslin blanket whose shape is unchanged 16:00-18:10 (an adult's legs pass outside the crib at 17:46). Brad called the 17:35 nap fake but did not confirm times.",
   "spot": {
    "what": "a crib"
   },
@@ -1271,7 +1320,8 @@
    "child": "none",
    "adult_present": false
   },
-  "tags": []
+  "tags": [],
+  "truth_reviewer": "claude-visual-2026-12-03"
  },
  {
   "id": "empty_crib_1203-full-165130",
@@ -1283,8 +1333,8 @@
   "image": "empty_crib_1203-full-165130.jpg",
   "image_sha256": "46771aa0e5514b2e59a077976dce064f6537c6d63fdf7da764f51dea80b74f76",
   "expected_child": false,
-  "truth_status": "approved",
-  "truth_note": "Brad 2026-12-03: the 5:35 PM crib nap was fake; Claire napped in the basement that day",
+  "truth_status": "reviewed",
+  "truth_note": "Frame-by-frame visual review by Claude 2026-12-03 (all 126 frames at 360 px): crib holds only a crumpled muslin blanket whose shape is unchanged 16:00-18:10 (an adult's legs pass outside the crib at 17:46). Brad called the 17:35 nap fake but did not confirm times.",
   "spot": {
    "what": "a crib"
   },
@@ -1295,7 +1345,8 @@
    "child": "none",
    "adult_present": false
   },
-  "tags": []
+  "tags": [],
+  "truth_reviewer": "claude-visual-2026-12-03"
  },
  {
   "id": "empty_crib_1203-full-165430",
@@ -1307,8 +1358,8 @@
   "image": "empty_crib_1203-full-165430.jpg",
   "image_sha256": "24c4eb128643372c84af290a4887287bb4e70a27bd3444f2c79e39ba167739be",
   "expected_child": false,
-  "truth_status": "approved",
-  "truth_note": "Brad 2026-12-03: the 5:35 PM crib nap was fake; Claire napped in the basement that day",
+  "truth_status": "reviewed",
+  "truth_note": "Frame-by-frame visual review by Claude 2026-12-03 (all 126 frames at 360 px): crib holds only a crumpled muslin blanket whose shape is unchanged 16:00-18:10 (an adult's legs pass outside the crib at 17:46). Brad called the 17:35 nap fake but did not confirm times.",
   "spot": {
    "what": "a crib"
   },
@@ -1319,7 +1370,8 @@
    "child": "none",
    "adult_present": false
   },
-  "tags": []
+  "tags": [],
+  "truth_reviewer": "claude-visual-2026-12-03"
  },
  {
   "id": "empty_crib_1203-full-165730",
@@ -1331,8 +1383,8 @@
   "image": "empty_crib_1203-full-165730.jpg",
   "image_sha256": "9fd3530e540f50cc534d1be2dcb24a2572608c0f8cbf8d88870d0d8ea2301223",
   "expected_child": false,
-  "truth_status": "approved",
-  "truth_note": "Brad 2026-12-03: the 5:35 PM crib nap was fake; Claire napped in the basement that day",
+  "truth_status": "reviewed",
+  "truth_note": "Frame-by-frame visual review by Claude 2026-12-03 (all 126 frames at 360 px): crib holds only a crumpled muslin blanket whose shape is unchanged 16:00-18:10 (an adult's legs pass outside the crib at 17:46). Brad called the 17:35 nap fake but did not confirm times.",
   "spot": {
    "what": "a crib"
   },
@@ -1345,7 +1397,8 @@
   },
   "tags": [
    "production_false_positive"
-  ]
+  ],
+  "truth_reviewer": "claude-visual-2026-12-03"
  },
  {
   "id": "empty_crib_1203-full-165830",
@@ -1357,8 +1410,8 @@
   "image": "empty_crib_1203-full-165830.jpg",
   "image_sha256": "2c6e5ba830b7f0ef1d52035dd4b1a1d0c900b0630e5d5c62afed600b34ea2dfb",
   "expected_child": false,
-  "truth_status": "approved",
-  "truth_note": "Brad 2026-12-03: the 5:35 PM crib nap was fake; Claire napped in the basement that day",
+  "truth_status": "reviewed",
+  "truth_note": "Frame-by-frame visual review by Claude 2026-12-03 (all 126 frames at 360 px): crib holds only a crumpled muslin blanket whose shape is unchanged 16:00-18:10 (an adult's legs pass outside the crib at 17:46). Brad called the 17:35 nap fake but did not confirm times.",
   "spot": {
    "what": "a crib"
   },
@@ -1369,7 +1422,8 @@
    "child": "none",
    "adult_present": false
   },
-  "tags": []
+  "tags": [],
+  "truth_reviewer": "claude-visual-2026-12-03"
  },
  {
   "id": "empty_crib_1203-full-170330",
@@ -1381,8 +1435,8 @@
   "image": "empty_crib_1203-full-170330.jpg",
   "image_sha256": "1aa889677bfe0d65da375c58ebf3bae82e5b103ac64e24b18cc1529241e208b4",
   "expected_child": false,
-  "truth_status": "approved",
-  "truth_note": "Brad 2026-12-03: the 5:35 PM crib nap was fake; Claire napped in the basement that day",
+  "truth_status": "reviewed",
+  "truth_note": "Frame-by-frame visual review by Claude 2026-12-03 (all 126 frames at 360 px): crib holds only a crumpled muslin blanket whose shape is unchanged 16:00-18:10 (an adult's legs pass outside the crib at 17:46). Brad called the 17:35 nap fake but did not confirm times.",
   "spot": {
    "what": "a crib"
   },
@@ -1395,7 +1449,8 @@
   },
   "tags": [
    "production_false_positive"
-  ]
+  ],
+  "truth_reviewer": "claude-visual-2026-12-03"
  },
  {
   "id": "empty_crib_1203-full-170530",
@@ -1407,8 +1462,8 @@
   "image": "empty_crib_1203-full-170530.jpg",
   "image_sha256": "d97ebe91b03376054bd2541b281482d8e06c86085b6480e0e6f2f10f2eb28a26",
   "expected_child": false,
-  "truth_status": "approved",
-  "truth_note": "Brad 2026-12-03: the 5:35 PM crib nap was fake; Claire napped in the basement that day",
+  "truth_status": "reviewed",
+  "truth_note": "Frame-by-frame visual review by Claude 2026-12-03 (all 126 frames at 360 px): crib holds only a crumpled muslin blanket whose shape is unchanged 16:00-18:10 (an adult's legs pass outside the crib at 17:46). Brad called the 17:35 nap fake but did not confirm times.",
   "spot": {
    "what": "a crib"
   },
@@ -1419,7 +1474,8 @@
    "child": "none",
    "adult_present": false
   },
-  "tags": []
+  "tags": [],
+  "truth_reviewer": "claude-visual-2026-12-03"
  },
  {
   "id": "empty_crib_1203-full-170830",
@@ -1431,8 +1487,8 @@
   "image": "empty_crib_1203-full-170830.jpg",
   "image_sha256": "39d6e4d1a860b5be0f97655b5506a670e836102e283c49ca7f3f99c0311f1fbe",
   "expected_child": false,
-  "truth_status": "approved",
-  "truth_note": "Brad 2026-12-03: the 5:35 PM crib nap was fake; Claire napped in the basement that day",
+  "truth_status": "reviewed",
+  "truth_note": "Frame-by-frame visual review by Claude 2026-12-03 (all 126 frames at 360 px): crib holds only a crumpled muslin blanket whose shape is unchanged 16:00-18:10 (an adult's legs pass outside the crib at 17:46). Brad called the 17:35 nap fake but did not confirm times.",
   "spot": {
    "what": "a crib"
   },
@@ -1443,7 +1499,8 @@
    "child": "none",
    "adult_present": false
   },
-  "tags": []
+  "tags": [],
+  "truth_reviewer": "claude-visual-2026-12-03"
  },
  {
   "id": "empty_crib_1203-full-170930",
@@ -1455,8 +1512,8 @@
   "image": "empty_crib_1203-full-170930.jpg",
   "image_sha256": "c7d0979711cbc41a2fc17b13ed6ee5ee0ea2e1788055e58ae5f8356b5066fcc1",
   "expected_child": false,
-  "truth_status": "approved",
-  "truth_note": "Brad 2026-12-03: the 5:35 PM crib nap was fake; Claire napped in the basement that day",
+  "truth_status": "reviewed",
+  "truth_note": "Frame-by-frame visual review by Claude 2026-12-03 (all 126 frames at 360 px): crib holds only a crumpled muslin blanket whose shape is unchanged 16:00-18:10 (an adult's legs pass outside the crib at 17:46). Brad called the 17:35 nap fake but did not confirm times.",
   "spot": {
    "what": "a crib"
   },
@@ -1469,7 +1526,8 @@
   },
   "tags": [
    "production_false_positive"
-  ]
+  ],
+  "truth_reviewer": "claude-visual-2026-12-03"
  },
  {
   "id": "empty_crib_1203-full-171230",
@@ -1481,8 +1539,8 @@
   "image": "empty_crib_1203-full-171230.jpg",
   "image_sha256": "6ad2ad7d35e354cd1ddb24d4ec368a65c1f7c878d72492be29355b8c6452d8c5",
   "expected_child": false,
-  "truth_status": "approved",
-  "truth_note": "Brad 2026-12-03: the 5:35 PM crib nap was fake; Claire napped in the basement that day",
+  "truth_status": "reviewed",
+  "truth_note": "Frame-by-frame visual review by Claude 2026-12-03 (all 126 frames at 360 px): crib holds only a crumpled muslin blanket whose shape is unchanged 16:00-18:10 (an adult's legs pass outside the crib at 17:46). Brad called the 17:35 nap fake but did not confirm times.",
   "spot": {
    "what": "a crib"
   },
@@ -1493,7 +1551,8 @@
    "child": "none",
    "adult_present": false
   },
-  "tags": []
+  "tags": [],
+  "truth_reviewer": "claude-visual-2026-12-03"
  },
  {
   "id": "empty_crib_1203-full-171430",
@@ -1505,8 +1564,8 @@
   "image": "empty_crib_1203-full-171430.jpg",
   "image_sha256": "8ae824f4b778bee43217be5144b625f4e52ac09feaff3574f60b5939b1418b95",
   "expected_child": false,
-  "truth_status": "approved",
-  "truth_note": "Brad 2026-12-03: the 5:35 PM crib nap was fake; Claire napped in the basement that day",
+  "truth_status": "reviewed",
+  "truth_note": "Frame-by-frame visual review by Claude 2026-12-03 (all 126 frames at 360 px): crib holds only a crumpled muslin blanket whose shape is unchanged 16:00-18:10 (an adult's legs pass outside the crib at 17:46). Brad called the 17:35 nap fake but did not confirm times.",
   "spot": {
    "what": "a crib"
   },
@@ -1519,7 +1578,8 @@
   },
   "tags": [
    "production_false_positive"
-  ]
+  ],
+  "truth_reviewer": "claude-visual-2026-12-03"
  },
  {
   "id": "empty_crib_1203-full-171930",
@@ -1531,8 +1591,8 @@
   "image": "empty_crib_1203-full-171930.jpg",
   "image_sha256": "abc8b88269304b3b1275347d93d17bf7ba1ad34b9dc0f7b1091677ffa8bb922b",
   "expected_child": false,
-  "truth_status": "approved",
-  "truth_note": "Brad 2026-12-03: the 5:35 PM crib nap was fake; Claire napped in the basement that day",
+  "truth_status": "reviewed",
+  "truth_note": "Frame-by-frame visual review by Claude 2026-12-03 (all 126 frames at 360 px): crib holds only a crumpled muslin blanket whose shape is unchanged 16:00-18:10 (an adult's legs pass outside the crib at 17:46). Brad called the 17:35 nap fake but did not confirm times.",
   "spot": {
    "what": "a crib"
   },
@@ -1543,7 +1603,8 @@
    "child": "none",
    "adult_present": false
   },
-  "tags": []
+  "tags": [],
+  "truth_reviewer": "claude-visual-2026-12-03"
  },
  {
   "id": "empty_crib_1203-full-172330",
@@ -1555,8 +1616,8 @@
   "image": "empty_crib_1203-full-172330.jpg",
   "image_sha256": "e8dd7028cf3cc4b33a855c6af88c0a178f4981902fa31feefe10d1270390cd78",
   "expected_child": false,
-  "truth_status": "approved",
-  "truth_note": "Brad 2026-12-03: the 5:35 PM crib nap was fake; Claire napped in the basement that day",
+  "truth_status": "reviewed",
+  "truth_note": "Frame-by-frame visual review by Claude 2026-12-03 (all 126 frames at 360 px): crib holds only a crumpled muslin blanket whose shape is unchanged 16:00-18:10 (an adult's legs pass outside the crib at 17:46). Brad called the 17:35 nap fake but did not confirm times.",
   "spot": {
    "what": "a crib"
   },
@@ -1567,7 +1628,8 @@
    "child": "none",
    "adult_present": false
   },
-  "tags": []
+  "tags": [],
+  "truth_reviewer": "claude-visual-2026-12-03"
  },
  {
   "id": "empty_crib_1203-full-172630",
@@ -1579,8 +1641,8 @@
   "image": "empty_crib_1203-full-172630.jpg",
   "image_sha256": "ba319c89d969a2af7b4283a703ffc6363f3d82a40f8a2ee2ef960f2ad6a57625",
   "expected_child": false,
-  "truth_status": "approved",
-  "truth_note": "Brad 2026-12-03: the 5:35 PM crib nap was fake; Claire napped in the basement that day",
+  "truth_status": "reviewed",
+  "truth_note": "Frame-by-frame visual review by Claude 2026-12-03 (all 126 frames at 360 px): crib holds only a crumpled muslin blanket whose shape is unchanged 16:00-18:10 (an adult's legs pass outside the crib at 17:46). Brad called the 17:35 nap fake but did not confirm times.",
   "spot": {
    "what": "a crib"
   },
@@ -1593,7 +1655,8 @@
   },
   "tags": [
    "production_false_positive"
-  ]
+  ],
+  "truth_reviewer": "claude-visual-2026-12-03"
  },
  {
   "id": "empty_crib_1203-full-172930",
@@ -1605,8 +1668,8 @@
   "image": "empty_crib_1203-full-172930.jpg",
   "image_sha256": "6082596ce42d4a7fce47d0a081433e50639d7567601966fdd470d23c76e3b6b7",
   "expected_child": false,
-  "truth_status": "approved",
-  "truth_note": "Brad 2026-12-03: the 5:35 PM crib nap was fake; Claire napped in the basement that day",
+  "truth_status": "reviewed",
+  "truth_note": "Frame-by-frame visual review by Claude 2026-12-03 (all 126 frames at 360 px): crib holds only a crumpled muslin blanket whose shape is unchanged 16:00-18:10 (an adult's legs pass outside the crib at 17:46). Brad called the 17:35 nap fake but did not confirm times.",
   "spot": {
    "what": "a crib"
   },
@@ -1617,7 +1680,8 @@
    "child": "none",
    "adult_present": false
   },
-  "tags": []
+  "tags": [],
+  "truth_reviewer": "claude-visual-2026-12-03"
  },
  {
   "id": "empty_crib_1203-full-173330",
@@ -1629,8 +1693,8 @@
   "image": "empty_crib_1203-full-173330.jpg",
   "image_sha256": "cf0fd26e20f24acc6f3485bc371be37609b82ad71018ca52a633297ec7197e49",
   "expected_child": false,
-  "truth_status": "approved",
-  "truth_note": "Brad 2026-12-03: the 5:35 PM crib nap was fake; Claire napped in the basement that day",
+  "truth_status": "reviewed",
+  "truth_note": "Frame-by-frame visual review by Claude 2026-12-03 (all 126 frames at 360 px): crib holds only a crumpled muslin blanket whose shape is unchanged 16:00-18:10 (an adult's legs pass outside the crib at 17:46). Brad called the 17:35 nap fake but did not confirm times.",
   "spot": {
    "what": "a crib"
   },
@@ -1641,7 +1705,8 @@
    "child": "none",
    "adult_present": false
   },
-  "tags": []
+  "tags": [],
+  "truth_reviewer": "claude-visual-2026-12-03"
  },
  {
   "id": "empty_crib_1203-full-173530",
@@ -1653,8 +1718,8 @@
   "image": "empty_crib_1203-full-173530.jpg",
   "image_sha256": "de239b0c312c98fa5d7e9b19b4542c68fe9d4128ae2fec07eade26a3d9ba0e0b",
   "expected_child": false,
-  "truth_status": "approved",
-  "truth_note": "Brad 2026-12-03: the 5:35 PM crib nap was fake; Claire napped in the basement that day",
+  "truth_status": "reviewed",
+  "truth_note": "Frame-by-frame visual review by Claude 2026-12-03 (all 126 frames at 360 px): crib holds only a crumpled muslin blanket whose shape is unchanged 16:00-18:10 (an adult's legs pass outside the crib at 17:46). Brad called the 17:35 nap fake but did not confirm times.",
   "spot": {
    "what": "a crib"
   },
@@ -1667,7 +1732,8 @@
   },
   "tags": [
    "production_false_positive"
-  ]
+  ],
+  "truth_reviewer": "claude-visual-2026-12-03"
  },
  {
   "id": "empty_crib_1203-full-174030",
@@ -1679,8 +1745,8 @@
   "image": "empty_crib_1203-full-174030.jpg",
   "image_sha256": "abf340b722d1c9fc7abd26cc2346f6aa3d374f90421779e2dcfbb2a54f53b799",
   "expected_child": false,
-  "truth_status": "approved",
-  "truth_note": "Brad 2026-12-03: the 5:35 PM crib nap was fake; Claire napped in the basement that day",
+  "truth_status": "reviewed",
+  "truth_note": "Frame-by-frame visual review by Claude 2026-12-03 (all 126 frames at 360 px): crib holds only a crumpled muslin blanket whose shape is unchanged 16:00-18:10 (an adult's legs pass outside the crib at 17:46). Brad called the 17:35 nap fake but did not confirm times.",
   "spot": {
    "what": "a crib"
   },
@@ -1691,7 +1757,8 @@
    "child": "none",
    "adult_present": false
   },
-  "tags": []
+  "tags": [],
+  "truth_reviewer": "claude-visual-2026-12-03"
  },
  {
   "id": "empty_crib_1203-full-174330",
@@ -1703,8 +1770,8 @@
   "image": "empty_crib_1203-full-174330.jpg",
   "image_sha256": "03b8be0657c9da87ef71495d3224159d8c490c07c64041fc2998b52ed1b63e66",
   "expected_child": false,
-  "truth_status": "approved",
-  "truth_note": "Brad 2026-12-03: the 5:35 PM crib nap was fake; Claire napped in the basement that day",
+  "truth_status": "reviewed",
+  "truth_note": "Frame-by-frame visual review by Claude 2026-12-03 (all 126 frames at 360 px): crib holds only a crumpled muslin blanket whose shape is unchanged 16:00-18:10 (an adult's legs pass outside the crib at 17:46). Brad called the 17:35 nap fake but did not confirm times.",
   "spot": {
    "what": "a crib"
   },
@@ -1717,7 +1784,8 @@
   },
   "tags": [
    "production_false_positive"
-  ]
+  ],
+  "truth_reviewer": "claude-visual-2026-12-03"
  },
  {
   "id": "empty_crib_1203-full-174630",
@@ -1729,8 +1797,8 @@
   "image": "empty_crib_1203-full-174630.jpg",
   "image_sha256": "086cc62c93f54baf5f63d45cb504808e08e74020b289da00cad7854143f6cec9",
   "expected_child": false,
-  "truth_status": "approved",
-  "truth_note": "Brad 2026-12-03: the 5:35 PM crib nap was fake; Claire napped in the basement that day",
+  "truth_status": "reviewed",
+  "truth_note": "Frame-by-frame visual review by Claude 2026-12-03 (all 126 frames at 360 px): crib holds only a crumpled muslin blanket whose shape is unchanged 16:00-18:10 (an adult's legs pass outside the crib at 17:46). Brad called the 17:35 nap fake but did not confirm times.",
   "spot": {
    "what": "a crib"
   },
@@ -1741,7 +1809,8 @@
    "child": "none",
    "adult_present": true
   },
-  "tags": []
+  "tags": [],
+  "truth_reviewer": "claude-visual-2026-12-03"
  },
  {
   "id": "empty_crib_1203-full-175130",
@@ -1753,8 +1822,8 @@
   "image": "empty_crib_1203-full-175130.jpg",
   "image_sha256": "5f3eddcb1eb52fd881d654bbdfa59c7cdb470f150a27772a3f2ebdb8c47551e8",
   "expected_child": false,
-  "truth_status": "approved",
-  "truth_note": "Brad 2026-12-03: the 5:35 PM crib nap was fake; Claire napped in the basement that day",
+  "truth_status": "reviewed",
+  "truth_note": "Frame-by-frame visual review by Claude 2026-12-03 (all 126 frames at 360 px): crib holds only a crumpled muslin blanket whose shape is unchanged 16:00-18:10 (an adult's legs pass outside the crib at 17:46). Brad called the 17:35 nap fake but did not confirm times.",
   "spot": {
    "what": "a crib"
   },
@@ -1765,7 +1834,8 @@
    "child": "none",
    "adult_present": false
   },
-  "tags": []
+  "tags": [],
+  "truth_reviewer": "claude-visual-2026-12-03"
  },
  {
   "id": "empty_crib_1203-full-175530",
@@ -1777,8 +1847,8 @@
   "image": "empty_crib_1203-full-175530.jpg",
   "image_sha256": "4b9e6bc2362d8bea2d4f4565800d7bef0bbb703d2ddf47caba0ba7d4e042ce01",
   "expected_child": false,
-  "truth_status": "approved",
-  "truth_note": "Brad 2026-12-03: the 5:35 PM crib nap was fake; Claire napped in the basement that day",
+  "truth_status": "reviewed",
+  "truth_note": "Frame-by-frame visual review by Claude 2026-12-03 (all 126 frames at 360 px): crib holds only a crumpled muslin blanket whose shape is unchanged 16:00-18:10 (an adult's legs pass outside the crib at 17:46). Brad called the 17:35 nap fake but did not confirm times.",
   "spot": {
    "what": "a crib"
   },
@@ -1791,7 +1861,8 @@
   },
   "tags": [
    "production_false_positive"
-  ]
+  ],
+  "truth_reviewer": "claude-visual-2026-12-03"
  },
  {
   "id": "empty_crib_1203-full-175730",
@@ -1803,8 +1874,8 @@
   "image": "empty_crib_1203-full-175730.jpg",
   "image_sha256": "0e821f91d34c1789b30dfcb696589344f4c41caaf937a2481fd03affa9467de0",
   "expected_child": false,
-  "truth_status": "approved",
-  "truth_note": "Brad 2026-12-03: the 5:35 PM crib nap was fake; Claire napped in the basement that day",
+  "truth_status": "reviewed",
+  "truth_note": "Frame-by-frame visual review by Claude 2026-12-03 (all 126 frames at 360 px): crib holds only a crumpled muslin blanket whose shape is unchanged 16:00-18:10 (an adult's legs pass outside the crib at 17:46). Brad called the 17:35 nap fake but did not confirm times.",
   "spot": {
    "what": "a crib"
   },
@@ -1815,7 +1886,8 @@
    "child": "none",
    "adult_present": false
   },
-  "tags": []
+  "tags": [],
+  "truth_reviewer": "claude-visual-2026-12-03"
  },
  {
   "id": "empty_crib_1203-full-180630",
@@ -1827,8 +1899,8 @@
   "image": "empty_crib_1203-full-180630.jpg",
   "image_sha256": "6c8d02ca58f953d73750135e73ee32b907f6f12ce22091e6055f0ba6bcdec30d",
   "expected_child": false,
-  "truth_status": "approved",
-  "truth_note": "Brad 2026-12-03: the 5:35 PM crib nap was fake; Claire napped in the basement that day",
+  "truth_status": "reviewed",
+  "truth_note": "Frame-by-frame visual review by Claude 2026-12-03 (all 126 frames at 360 px): crib holds only a crumpled muslin blanket whose shape is unchanged 16:00-18:10 (an adult's legs pass outside the crib at 17:46). Brad called the 17:35 nap fake but did not confirm times.",
   "spot": {
    "what": "a crib"
   },
@@ -1839,7 +1911,8 @@
    "child": "none",
    "adult_present": false
   },
-  "tags": []
+  "tags": [],
+  "truth_reviewer": "claude-visual-2026-12-03"
  },
  {
   "id": "crib_nap_1202-thumb-104500",
@@ -1851,8 +1924,8 @@
   "image": "crib_nap_1202-thumb-104500.jpg",
   "image_sha256": "2fab413a5a7a1e039ca025e91592ffb446ca356b48a9e00630ade67ec6511721",
   "expected_child": true,
-  "truth_status": "approved",
-  "truth_note": "Brad 2026-12-03: crib nap ~10:30-12:38 on Dec 2 is right (window trimmed 15 min inside each edge)",
+  "truth_status": "reviewed",
+  "truth_note": "Frame-by-frame visual review by Claude 2026-12-03: Claire visible in every frame (head at the bottom rail in her sleep sack 10:45-11:58; sitting up / awake from 12:02). Label is child present, not asleep. Brad said the ~10:30-12:38 time 'sounds right' but did not confirm it.",
   "spot": {
    "what": "a crib"
   },
@@ -1863,7 +1936,8 @@
    "child": "baby",
    "adult_present": false
   },
-  "tags": []
+  "tags": [],
+  "truth_reviewer": "claude-visual-2026-12-03"
  },
  {
   "id": "crib_nap_1202-thumb-104904",
@@ -1875,8 +1949,8 @@
   "image": "crib_nap_1202-thumb-104904.jpg",
   "image_sha256": "379e3a0996c0ca0a60ec5a737af115d6ab60821baeb3b03730fdd47121a19832",
   "expected_child": true,
-  "truth_status": "approved",
-  "truth_note": "Brad 2026-12-03: crib nap ~10:30-12:38 on Dec 2 is right (window trimmed 15 min inside each edge)",
+  "truth_status": "reviewed",
+  "truth_note": "Frame-by-frame visual review by Claude 2026-12-03: Claire visible in every frame (head at the bottom rail in her sleep sack 10:45-11:58; sitting up / awake from 12:02). Label is child present, not asleep. Brad said the ~10:30-12:38 time 'sounds right' but did not confirm it.",
   "spot": {
    "what": "a crib"
   },
@@ -1887,7 +1961,8 @@
    "child": "baby",
    "adult_present": false
   },
-  "tags": []
+  "tags": [],
+  "truth_reviewer": "claude-visual-2026-12-03"
  },
  {
   "id": "crib_nap_1202-thumb-105309",
@@ -1899,8 +1974,8 @@
   "image": "crib_nap_1202-thumb-105309.jpg",
   "image_sha256": "0c5092b97dc9a16160e3cd3dbbe7d839a75559073815b24cd4b804d3534afb09",
   "expected_child": true,
-  "truth_status": "approved",
-  "truth_note": "Brad 2026-12-03: crib nap ~10:30-12:38 on Dec 2 is right (window trimmed 15 min inside each edge)",
+  "truth_status": "reviewed",
+  "truth_note": "Frame-by-frame visual review by Claude 2026-12-03: Claire visible in every frame (head at the bottom rail in her sleep sack 10:45-11:58; sitting up / awake from 12:02). Label is child present, not asleep. Brad said the ~10:30-12:38 time 'sounds right' but did not confirm it.",
   "spot": {
    "what": "a crib"
   },
@@ -1911,7 +1986,8 @@
    "child": "baby",
    "adult_present": false
   },
-  "tags": []
+  "tags": [],
+  "truth_reviewer": "claude-visual-2026-12-03"
  },
  {
   "id": "crib_nap_1202-thumb-105714",
@@ -1923,8 +1999,8 @@
   "image": "crib_nap_1202-thumb-105714.jpg",
   "image_sha256": "99ff833ce7597b05c26ba3f7ba31443dec6a440db26f91282d82304541d1770a",
   "expected_child": true,
-  "truth_status": "approved",
-  "truth_note": "Brad 2026-12-03: crib nap ~10:30-12:38 on Dec 2 is right (window trimmed 15 min inside each edge)",
+  "truth_status": "reviewed",
+  "truth_note": "Frame-by-frame visual review by Claude 2026-12-03: Claire visible in every frame (head at the bottom rail in her sleep sack 10:45-11:58; sitting up / awake from 12:02). Label is child present, not asleep. Brad said the ~10:30-12:38 time 'sounds right' but did not confirm it.",
   "spot": {
    "what": "a crib"
   },
@@ -1935,7 +2011,8 @@
    "child": "baby",
    "adult_present": false
   },
-  "tags": []
+  "tags": [],
+  "truth_reviewer": "claude-visual-2026-12-03"
  },
  {
   "id": "crib_nap_1202-thumb-110119",
@@ -1947,8 +2024,8 @@
   "image": "crib_nap_1202-thumb-110119.jpg",
   "image_sha256": "bbfc1886d2a4d2be6c8463e308bb449332ed7773499ebfc73b65bf2cea7c7b7e",
   "expected_child": true,
-  "truth_status": "approved",
-  "truth_note": "Brad 2026-12-03: crib nap ~10:30-12:38 on Dec 2 is right (window trimmed 15 min inside each edge)",
+  "truth_status": "reviewed",
+  "truth_note": "Frame-by-frame visual review by Claude 2026-12-03: Claire visible in every frame (head at the bottom rail in her sleep sack 10:45-11:58; sitting up / awake from 12:02). Label is child present, not asleep. Brad said the ~10:30-12:38 time 'sounds right' but did not confirm it.",
   "spot": {
    "what": "a crib"
   },
@@ -1959,7 +2036,8 @@
    "child": "baby",
    "adult_present": false
   },
-  "tags": []
+  "tags": [],
+  "truth_reviewer": "claude-visual-2026-12-03"
  },
  {
   "id": "crib_nap_1202-thumb-110525",
@@ -1971,8 +2049,8 @@
   "image": "crib_nap_1202-thumb-110525.jpg",
   "image_sha256": "3c7a3f43eba2342af04284feb6b0fa6feb3313efeebb43020c85447a7b5cbb71",
   "expected_child": true,
-  "truth_status": "approved",
-  "truth_note": "Brad 2026-12-03: crib nap ~10:30-12:38 on Dec 2 is right (window trimmed 15 min inside each edge)",
+  "truth_status": "reviewed",
+  "truth_note": "Frame-by-frame visual review by Claude 2026-12-03: Claire visible in every frame (head at the bottom rail in her sleep sack 10:45-11:58; sitting up / awake from 12:02). Label is child present, not asleep. Brad said the ~10:30-12:38 time 'sounds right' but did not confirm it.",
   "spot": {
    "what": "a crib"
   },
@@ -1983,7 +2061,8 @@
    "child": "baby",
    "adult_present": false
   },
-  "tags": []
+  "tags": [],
+  "truth_reviewer": "claude-visual-2026-12-03"
  },
  {
   "id": "crib_nap_1202-thumb-110930",
@@ -1995,8 +2074,8 @@
   "image": "crib_nap_1202-thumb-110930.jpg",
   "image_sha256": "b04e9a7003593fdb03e9774090017cbb65ab5f56b7ba9f3913256c63aace39ff",
   "expected_child": true,
-  "truth_status": "approved",
-  "truth_note": "Brad 2026-12-03: crib nap ~10:30-12:38 on Dec 2 is right (window trimmed 15 min inside each edge)",
+  "truth_status": "reviewed",
+  "truth_note": "Frame-by-frame visual review by Claude 2026-12-03: Claire visible in every frame (head at the bottom rail in her sleep sack 10:45-11:58; sitting up / awake from 12:02). Label is child present, not asleep. Brad said the ~10:30-12:38 time 'sounds right' but did not confirm it.",
   "spot": {
    "what": "a crib"
   },
@@ -2007,7 +2086,8 @@
    "child": "baby",
    "adult_present": false
   },
-  "tags": []
+  "tags": [],
+  "truth_reviewer": "claude-visual-2026-12-03"
  },
  {
   "id": "crib_nap_1202-thumb-111339",
@@ -2019,8 +2099,8 @@
   "image": "crib_nap_1202-thumb-111339.jpg",
   "image_sha256": "14f3ffe700cbe76ba745e64bdc7ae20eb6537b585e2d38a41d7a6a707b8ae250",
   "expected_child": true,
-  "truth_status": "approved",
-  "truth_note": "Brad 2026-12-03: crib nap ~10:30-12:38 on Dec 2 is right (window trimmed 15 min inside each edge)",
+  "truth_status": "reviewed",
+  "truth_note": "Frame-by-frame visual review by Claude 2026-12-03: Claire visible in every frame (head at the bottom rail in her sleep sack 10:45-11:58; sitting up / awake from 12:02). Label is child present, not asleep. Brad said the ~10:30-12:38 time 'sounds right' but did not confirm it.",
   "spot": {
    "what": "a crib"
   },
@@ -2033,7 +2113,8 @@
   },
   "tags": [
    "production_miss"
-  ]
+  ],
+  "truth_reviewer": "claude-visual-2026-12-03"
  },
  {
   "id": "crib_nap_1202-thumb-111745",
@@ -2045,8 +2126,8 @@
   "image": "crib_nap_1202-thumb-111745.jpg",
   "image_sha256": "2e3d4a713aa8caa5d94ff68c471b5cff9c062171442976531398e03f8f4949fb",
   "expected_child": true,
-  "truth_status": "approved",
-  "truth_note": "Brad 2026-12-03: crib nap ~10:30-12:38 on Dec 2 is right (window trimmed 15 min inside each edge)",
+  "truth_status": "reviewed",
+  "truth_note": "Frame-by-frame visual review by Claude 2026-12-03: Claire visible in every frame (head at the bottom rail in her sleep sack 10:45-11:58; sitting up / awake from 12:02). Label is child present, not asleep. Brad said the ~10:30-12:38 time 'sounds right' but did not confirm it.",
   "spot": {
    "what": "a crib"
   },
@@ -2057,7 +2138,8 @@
    "child": "baby",
    "adult_present": false
   },
-  "tags": []
+  "tags": [],
+  "truth_reviewer": "claude-visual-2026-12-03"
  },
  {
   "id": "crib_nap_1202-thumb-112150",
@@ -2069,8 +2151,8 @@
   "image": "crib_nap_1202-thumb-112150.jpg",
   "image_sha256": "d2d2c2ee000de93fb239b4a7909bf783452db63af362b6e4249cc146d9dd81d7",
   "expected_child": true,
-  "truth_status": "approved",
-  "truth_note": "Brad 2026-12-03: crib nap ~10:30-12:38 on Dec 2 is right (window trimmed 15 min inside each edge)",
+  "truth_status": "reviewed",
+  "truth_note": "Frame-by-frame visual review by Claude 2026-12-03: Claire visible in every frame (head at the bottom rail in her sleep sack 10:45-11:58; sitting up / awake from 12:02). Label is child present, not asleep. Brad said the ~10:30-12:38 time 'sounds right' but did not confirm it.",
   "spot": {
    "what": "a crib"
   },
@@ -2081,7 +2163,8 @@
    "child": "baby",
    "adult_present": false
   },
-  "tags": []
+  "tags": [],
+  "truth_reviewer": "claude-visual-2026-12-03"
  },
  {
   "id": "crib_nap_1202-thumb-112600",
@@ -2093,8 +2176,8 @@
   "image": "crib_nap_1202-thumb-112600.jpg",
   "image_sha256": "21769d99161e7e7437e9ad1bd3ce0382b1b10eddbcf7e1d8583a7834a015aea3",
   "expected_child": true,
-  "truth_status": "approved",
-  "truth_note": "Brad 2026-12-03: crib nap ~10:30-12:38 on Dec 2 is right (window trimmed 15 min inside each edge)",
+  "truth_status": "reviewed",
+  "truth_note": "Frame-by-frame visual review by Claude 2026-12-03: Claire visible in every frame (head at the bottom rail in her sleep sack 10:45-11:58; sitting up / awake from 12:02). Label is child present, not asleep. Brad said the ~10:30-12:38 time 'sounds right' but did not confirm it.",
   "spot": {
    "what": "a crib"
   },
@@ -2105,7 +2188,8 @@
    "child": "baby",
    "adult_present": false
   },
-  "tags": []
+  "tags": [],
+  "truth_reviewer": "claude-visual-2026-12-03"
  },
  {
   "id": "crib_nap_1202-thumb-113000",
@@ -2117,8 +2201,8 @@
   "image": "crib_nap_1202-thumb-113000.jpg",
   "image_sha256": "6efa85590c490823eadbc06687bfd82b9cb3fb72fee7d57e592097accf3f9af1",
   "expected_child": true,
-  "truth_status": "approved",
-  "truth_note": "Brad 2026-12-03: crib nap ~10:30-12:38 on Dec 2 is right (window trimmed 15 min inside each edge)",
+  "truth_status": "reviewed",
+  "truth_note": "Frame-by-frame visual review by Claude 2026-12-03: Claire visible in every frame (head at the bottom rail in her sleep sack 10:45-11:58; sitting up / awake from 12:02). Label is child present, not asleep. Brad said the ~10:30-12:38 time 'sounds right' but did not confirm it.",
   "spot": {
    "what": "a crib"
   },
@@ -2129,7 +2213,8 @@
    "child": "baby",
    "adult_present": false
   },
-  "tags": []
+  "tags": [],
+  "truth_reviewer": "claude-visual-2026-12-03"
  },
  {
   "id": "crib_nap_1202-thumb-113400",
@@ -2141,8 +2226,8 @@
   "image": "crib_nap_1202-thumb-113400.jpg",
   "image_sha256": "54a52777459bf10fdc77970d75bfc2b5de84a39602ad6d8a4514c551c44a91b1",
   "expected_child": true,
-  "truth_status": "approved",
-  "truth_note": "Brad 2026-12-03: crib nap ~10:30-12:38 on Dec 2 is right (window trimmed 15 min inside each edge)",
+  "truth_status": "reviewed",
+  "truth_note": "Frame-by-frame visual review by Claude 2026-12-03: Claire visible in every frame (head at the bottom rail in her sleep sack 10:45-11:58; sitting up / awake from 12:02). Label is child present, not asleep. Brad said the ~10:30-12:38 time 'sounds right' but did not confirm it.",
   "spot": {
    "what": "a crib"
   },
@@ -2153,7 +2238,8 @@
    "child": "baby",
    "adult_present": false
   },
-  "tags": []
+  "tags": [],
+  "truth_reviewer": "claude-visual-2026-12-03"
  },
  {
   "id": "crib_nap_1202-thumb-113800",
@@ -2165,8 +2251,8 @@
   "image": "crib_nap_1202-thumb-113800.jpg",
   "image_sha256": "836c74700352a8921a20318f319347dc9487ce1649d36784deb3afb4fa4ce928",
   "expected_child": true,
-  "truth_status": "approved",
-  "truth_note": "Brad 2026-12-03: crib nap ~10:30-12:38 on Dec 2 is right (window trimmed 15 min inside each edge)",
+  "truth_status": "reviewed",
+  "truth_note": "Frame-by-frame visual review by Claude 2026-12-03: Claire visible in every frame (head at the bottom rail in her sleep sack 10:45-11:58; sitting up / awake from 12:02). Label is child present, not asleep. Brad said the ~10:30-12:38 time 'sounds right' but did not confirm it.",
   "spot": {
    "what": "a crib"
   },
@@ -2177,7 +2263,8 @@
    "child": "baby",
    "adult_present": false
   },
-  "tags": []
+  "tags": [],
+  "truth_reviewer": "claude-visual-2026-12-03"
  },
  {
   "id": "crib_nap_1202-thumb-114200",
@@ -2189,8 +2276,8 @@
   "image": "crib_nap_1202-thumb-114200.jpg",
   "image_sha256": "6fcd28ef3d7a5f9782bddfaa364743f52ea50884b350934bc9838551f9a343b3",
   "expected_child": true,
-  "truth_status": "approved",
-  "truth_note": "Brad 2026-12-03: crib nap ~10:30-12:38 on Dec 2 is right (window trimmed 15 min inside each edge)",
+  "truth_status": "reviewed",
+  "truth_note": "Frame-by-frame visual review by Claude 2026-12-03: Claire visible in every frame (head at the bottom rail in her sleep sack 10:45-11:58; sitting up / awake from 12:02). Label is child present, not asleep. Brad said the ~10:30-12:38 time 'sounds right' but did not confirm it.",
   "spot": {
    "what": "a crib"
   },
@@ -2201,7 +2288,8 @@
    "child": "baby",
    "adult_present": false
   },
-  "tags": []
+  "tags": [],
+  "truth_reviewer": "claude-visual-2026-12-03"
  },
  {
   "id": "crib_nap_1202-thumb-114600",
@@ -2213,8 +2301,8 @@
   "image": "crib_nap_1202-thumb-114600.jpg",
   "image_sha256": "54aeb65f0894456209172e0d6dd363d65bc40a2b583c643970ab67cc3296ac2b",
   "expected_child": true,
-  "truth_status": "approved",
-  "truth_note": "Brad 2026-12-03: crib nap ~10:30-12:38 on Dec 2 is right (window trimmed 15 min inside each edge)",
+  "truth_status": "reviewed",
+  "truth_note": "Frame-by-frame visual review by Claude 2026-12-03: Claire visible in every frame (head at the bottom rail in her sleep sack 10:45-11:58; sitting up / awake from 12:02). Label is child present, not asleep. Brad said the ~10:30-12:38 time 'sounds right' but did not confirm it.",
   "spot": {
    "what": "a crib"
   },
@@ -2225,7 +2313,8 @@
    "child": "baby",
    "adult_present": false
   },
-  "tags": []
+  "tags": [],
+  "truth_reviewer": "claude-visual-2026-12-03"
  },
  {
   "id": "crib_nap_1202-thumb-115000",
@@ -2237,8 +2326,8 @@
   "image": "crib_nap_1202-thumb-115000.jpg",
   "image_sha256": "71349744ec8b441d3296e83151028edcdac6564384b24cdbec75a0e4f2ec9257",
   "expected_child": true,
-  "truth_status": "approved",
-  "truth_note": "Brad 2026-12-03: crib nap ~10:30-12:38 on Dec 2 is right (window trimmed 15 min inside each edge)",
+  "truth_status": "reviewed",
+  "truth_note": "Frame-by-frame visual review by Claude 2026-12-03: Claire visible in every frame (head at the bottom rail in her sleep sack 10:45-11:58; sitting up / awake from 12:02). Label is child present, not asleep. Brad said the ~10:30-12:38 time 'sounds right' but did not confirm it.",
   "spot": {
    "what": "a crib"
   },
@@ -2249,7 +2338,8 @@
    "child": "baby",
    "adult_present": false
   },
-  "tags": []
+  "tags": [],
+  "truth_reviewer": "claude-visual-2026-12-03"
  },
  {
   "id": "crib_nap_1202-thumb-115400",
@@ -2261,8 +2351,8 @@
   "image": "crib_nap_1202-thumb-115400.jpg",
   "image_sha256": "3b4725b64508c1717b0bdf8d1769dde25e539e3a0d829822db1ece1549b00df5",
   "expected_child": true,
-  "truth_status": "approved",
-  "truth_note": "Brad 2026-12-03: crib nap ~10:30-12:38 on Dec 2 is right (window trimmed 15 min inside each edge)",
+  "truth_status": "reviewed",
+  "truth_note": "Frame-by-frame visual review by Claude 2026-12-03: Claire visible in every frame (head at the bottom rail in her sleep sack 10:45-11:58; sitting up / awake from 12:02). Label is child present, not asleep. Brad said the ~10:30-12:38 time 'sounds right' but did not confirm it.",
   "spot": {
    "what": "a crib"
   },
@@ -2273,7 +2363,8 @@
    "child": "baby",
    "adult_present": false
   },
-  "tags": []
+  "tags": [],
+  "truth_reviewer": "claude-visual-2026-12-03"
  },
  {
   "id": "crib_nap_1202-thumb-115800",
@@ -2285,8 +2376,8 @@
   "image": "crib_nap_1202-thumb-115800.jpg",
   "image_sha256": "95d62d7cf0fa1b89f1932d2f5e04998dd30704d555fa5c19604760b0524f6e1a",
   "expected_child": true,
-  "truth_status": "approved",
-  "truth_note": "Brad 2026-12-03: crib nap ~10:30-12:38 on Dec 2 is right (window trimmed 15 min inside each edge)",
+  "truth_status": "reviewed",
+  "truth_note": "Frame-by-frame visual review by Claude 2026-12-03: Claire visible in every frame (head at the bottom rail in her sleep sack 10:45-11:58; sitting up / awake from 12:02). Label is child present, not asleep. Brad said the ~10:30-12:38 time 'sounds right' but did not confirm it.",
   "spot": {
    "what": "a crib"
   },
@@ -2297,7 +2388,8 @@
    "child": "baby",
    "adult_present": false
   },
-  "tags": []
+  "tags": [],
+  "truth_reviewer": "claude-visual-2026-12-03"
  },
  {
   "id": "crib_nap_1202-thumb-120201",
@@ -2309,8 +2401,8 @@
   "image": "crib_nap_1202-thumb-120201.jpg",
   "image_sha256": "faa5398a18f503cb886a5174ff0c7d1eb365612e6b454ec91bdf5c8117e5c21b",
   "expected_child": true,
-  "truth_status": "approved",
-  "truth_note": "Brad 2026-12-03: crib nap ~10:30-12:38 on Dec 2 is right (window trimmed 15 min inside each edge)",
+  "truth_status": "reviewed",
+  "truth_note": "Frame-by-frame visual review by Claude 2026-12-03: Claire visible in every frame (head at the bottom rail in her sleep sack 10:45-11:58; sitting up / awake from 12:02). Label is child present, not asleep. Brad said the ~10:30-12:38 time 'sounds right' but did not confirm it.",
   "spot": {
    "what": "a crib"
   },
@@ -2321,7 +2413,8 @@
    "child": "baby",
    "adult_present": false
   },
-  "tags": []
+  "tags": [],
+  "truth_reviewer": "claude-visual-2026-12-03"
  },
  {
   "id": "crib_nap_1202-thumb-120604",
@@ -2333,8 +2426,8 @@
   "image": "crib_nap_1202-thumb-120604.jpg",
   "image_sha256": "3e368a8bdeb4eaf0b3a6c10097b77905480ebe5fba3bb56b0e4af01bbcbfa794",
   "expected_child": true,
-  "truth_status": "approved",
-  "truth_note": "Brad 2026-12-03: crib nap ~10:30-12:38 on Dec 2 is right (window trimmed 15 min inside each edge)",
+  "truth_status": "reviewed",
+  "truth_note": "Frame-by-frame visual review by Claude 2026-12-03: Claire visible in every frame (head at the bottom rail in her sleep sack 10:45-11:58; sitting up / awake from 12:02). Label is child present, not asleep. Brad said the ~10:30-12:38 time 'sounds right' but did not confirm it.",
   "spot": {
    "what": "a crib"
   },
@@ -2345,7 +2438,8 @@
    "child": "baby",
    "adult_present": false
   },
-  "tags": []
+  "tags": [],
+  "truth_reviewer": "claude-visual-2026-12-03"
  },
  {
   "id": "crib_nap_1202-thumb-121005",
@@ -2357,8 +2451,8 @@
   "image": "crib_nap_1202-thumb-121005.jpg",
   "image_sha256": "94642b2ab6995125b59d93c573652e60d6fb2eb7fd11aa495fc7e2433ce8d506",
   "expected_child": true,
-  "truth_status": "approved",
-  "truth_note": "Brad 2026-12-03: crib nap ~10:30-12:38 on Dec 2 is right (window trimmed 15 min inside each edge)",
+  "truth_status": "reviewed",
+  "truth_note": "Frame-by-frame visual review by Claude 2026-12-03: Claire visible in every frame (head at the bottom rail in her sleep sack 10:45-11:58; sitting up / awake from 12:02). Label is child present, not asleep. Brad said the ~10:30-12:38 time 'sounds right' but did not confirm it.",
   "spot": {
    "what": "a crib"
   },
@@ -2369,7 +2463,8 @@
    "child": "baby",
    "adult_present": false
   },
-  "tags": []
+  "tags": [],
+  "truth_reviewer": "claude-visual-2026-12-03"
  },
  {
   "id": "crib_nap_1202-thumb-121410",
@@ -2381,8 +2476,8 @@
   "image": "crib_nap_1202-thumb-121410.jpg",
   "image_sha256": "1e98ef39945d65178054d27e5cdab8d05081327aa0ce5d84abfa660a49ba264d",
   "expected_child": true,
-  "truth_status": "approved",
-  "truth_note": "Brad 2026-12-03: crib nap ~10:30-12:38 on Dec 2 is right (window trimmed 15 min inside each edge)",
+  "truth_status": "reviewed",
+  "truth_note": "Frame-by-frame visual review by Claude 2026-12-03: Claire visible in every frame (head at the bottom rail in her sleep sack 10:45-11:58; sitting up / awake from 12:02). Label is child present, not asleep. Brad said the ~10:30-12:38 time 'sounds right' but did not confirm it.",
   "spot": {
    "what": "a crib"
   },
@@ -2393,7 +2488,8 @@
    "child": "baby",
    "adult_present": false
   },
-  "tags": []
+  "tags": [],
+  "truth_reviewer": "claude-visual-2026-12-03"
  },
  {
   "id": "crib_nap_1202-thumb-121814",
@@ -2405,8 +2501,8 @@
   "image": "crib_nap_1202-thumb-121814.jpg",
   "image_sha256": "6118782a4715d491a34e87eeefe7405c1f323f3bd108dc4544199df675cf7850",
   "expected_child": true,
-  "truth_status": "approved",
-  "truth_note": "Brad 2026-12-03: crib nap ~10:30-12:38 on Dec 2 is right (window trimmed 15 min inside each edge)",
+  "truth_status": "reviewed",
+  "truth_note": "Frame-by-frame visual review by Claude 2026-12-03: Claire visible in every frame (head at the bottom rail in her sleep sack 10:45-11:58; sitting up / awake from 12:02). Label is child present, not asleep. Brad said the ~10:30-12:38 time 'sounds right' but did not confirm it.",
   "spot": {
    "what": "a crib"
   },
@@ -2417,7 +2513,8 @@
    "child": "baby",
    "adult_present": false
   },
-  "tags": []
+  "tags": [],
+  "truth_reviewer": "claude-visual-2026-12-03"
  },
  {
   "id": "crib_nap_1202-full-104530",
@@ -2429,8 +2526,8 @@
   "image": "crib_nap_1202-full-104530.jpg",
   "image_sha256": "5e051dcd7a216c7eed16d246aae206a58191e7f85c9976462d7c4acfacff1935",
   "expected_child": true,
-  "truth_status": "approved",
-  "truth_note": "Brad 2026-12-03: crib nap ~10:30-12:38 on Dec 2 is right (window trimmed 15 min inside each edge)",
+  "truth_status": "reviewed",
+  "truth_note": "Frame-by-frame visual review by Claude 2026-12-03: Claire visible in every frame (head at the bottom rail in her sleep sack 10:45-11:58; sitting up / awake from 12:02). Label is child present, not asleep. Brad said the ~10:30-12:38 time 'sounds right' but did not confirm it.",
   "spot": {
    "what": "a crib"
   },
@@ -2441,7 +2538,8 @@
    "child": "baby",
    "adult_present": false
   },
-  "tags": []
+  "tags": [],
+  "truth_reviewer": "claude-visual-2026-12-03"
  },
  {
   "id": "crib_nap_1202-full-104730",
@@ -2453,8 +2551,8 @@
   "image": "crib_nap_1202-full-104730.jpg",
   "image_sha256": "168e41de4d9e06cc7ea3672783c13c9ddfa57169b64c0530faa3cbed621d1fef",
   "expected_child": true,
-  "truth_status": "approved",
-  "truth_note": "Brad 2026-12-03: crib nap ~10:30-12:38 on Dec 2 is right (window trimmed 15 min inside each edge)",
+  "truth_status": "reviewed",
+  "truth_note": "Frame-by-frame visual review by Claude 2026-12-03: Claire visible in every frame (head at the bottom rail in her sleep sack 10:45-11:58; sitting up / awake from 12:02). Label is child present, not asleep. Brad said the ~10:30-12:38 time 'sounds right' but did not confirm it.",
   "spot": {
    "what": "a crib"
   },
@@ -2465,7 +2563,8 @@
    "child": "baby",
    "adult_present": false
   },
-  "tags": []
+  "tags": [],
+  "truth_reviewer": "claude-visual-2026-12-03"
  },
  {
   "id": "crib_nap_1202-full-105030",
@@ -2477,8 +2576,8 @@
   "image": "crib_nap_1202-full-105030.jpg",
   "image_sha256": "501293d9cc873ba15f0abaae532f5f7e568dbbce449c2f44a2c314667fb0197a",
   "expected_child": true,
-  "truth_status": "approved",
-  "truth_note": "Brad 2026-12-03: crib nap ~10:30-12:38 on Dec 2 is right (window trimmed 15 min inside each edge)",
+  "truth_status": "reviewed",
+  "truth_note": "Frame-by-frame visual review by Claude 2026-12-03: Claire visible in every frame (head at the bottom rail in her sleep sack 10:45-11:58; sitting up / awake from 12:02). Label is child present, not asleep. Brad said the ~10:30-12:38 time 'sounds right' but did not confirm it.",
   "spot": {
    "what": "a crib"
   },
@@ -2489,7 +2588,8 @@
    "child": "baby",
    "adult_present": false
   },
-  "tags": []
+  "tags": [],
+  "truth_reviewer": "claude-visual-2026-12-03"
  },
  {
   "id": "crib_nap_1202-full-110130",
@@ -2501,8 +2601,8 @@
   "image": "crib_nap_1202-full-110130.jpg",
   "image_sha256": "c94dbbfc8fbf590002de4020f3461899e1b5680488827cca0fcfdba6c88da3b9",
   "expected_child": true,
-  "truth_status": "approved",
-  "truth_note": "Brad 2026-12-03: crib nap ~10:30-12:38 on Dec 2 is right (window trimmed 15 min inside each edge)",
+  "truth_status": "reviewed",
+  "truth_note": "Frame-by-frame visual review by Claude 2026-12-03: Claire visible in every frame (head at the bottom rail in her sleep sack 10:45-11:58; sitting up / awake from 12:02). Label is child present, not asleep. Brad said the ~10:30-12:38 time 'sounds right' but did not confirm it.",
   "spot": {
    "what": "a crib"
   },
@@ -2513,7 +2613,8 @@
    "child": "baby",
    "adult_present": false
   },
-  "tags": []
+  "tags": [],
+  "truth_reviewer": "claude-visual-2026-12-03"
  },
  {
   "id": "crib_nap_1202-full-110330",
@@ -2525,8 +2626,8 @@
   "image": "crib_nap_1202-full-110330.jpg",
   "image_sha256": "3f24fa7b795c50fb5df027b73bf807280c994f36f8c148f7d30783eb9f06fe7c",
   "expected_child": true,
-  "truth_status": "approved",
-  "truth_note": "Brad 2026-12-03: crib nap ~10:30-12:38 on Dec 2 is right (window trimmed 15 min inside each edge)",
+  "truth_status": "reviewed",
+  "truth_note": "Frame-by-frame visual review by Claude 2026-12-03: Claire visible in every frame (head at the bottom rail in her sleep sack 10:45-11:58; sitting up / awake from 12:02). Label is child present, not asleep. Brad said the ~10:30-12:38 time 'sounds right' but did not confirm it.",
   "spot": {
    "what": "a crib"
   },
@@ -2537,7 +2638,8 @@
    "child": "baby",
    "adult_present": false
   },
-  "tags": []
+  "tags": [],
+  "truth_reviewer": "claude-visual-2026-12-03"
  },
  {
   "id": "crib_nap_1202-full-110530",
@@ -2549,8 +2651,8 @@
   "image": "crib_nap_1202-full-110530.jpg",
   "image_sha256": "c98c940d0c84f2f4ee6702e91cc8aa33dfd7f91e31f0173a1569bc99e5eec893",
   "expected_child": true,
-  "truth_status": "approved",
-  "truth_note": "Brad 2026-12-03: crib nap ~10:30-12:38 on Dec 2 is right (window trimmed 15 min inside each edge)",
+  "truth_status": "reviewed",
+  "truth_note": "Frame-by-frame visual review by Claude 2026-12-03: Claire visible in every frame (head at the bottom rail in her sleep sack 10:45-11:58; sitting up / awake from 12:02). Label is child present, not asleep. Brad said the ~10:30-12:38 time 'sounds right' but did not confirm it.",
   "spot": {
    "what": "a crib"
   },
@@ -2561,7 +2663,8 @@
    "child": "baby",
    "adult_present": false
   },
-  "tags": []
+  "tags": [],
+  "truth_reviewer": "claude-visual-2026-12-03"
  },
  {
   "id": "crib_nap_1202-full-110730",
@@ -2573,8 +2676,8 @@
   "image": "crib_nap_1202-full-110730.jpg",
   "image_sha256": "52237dddd8f08050d0e4fdc572bde840a89658a3d286930eaa69059b1a4cc99d",
   "expected_child": true,
-  "truth_status": "approved",
-  "truth_note": "Brad 2026-12-03: crib nap ~10:30-12:38 on Dec 2 is right (window trimmed 15 min inside each edge)",
+  "truth_status": "reviewed",
+  "truth_note": "Frame-by-frame visual review by Claude 2026-12-03: Claire visible in every frame (head at the bottom rail in her sleep sack 10:45-11:58; sitting up / awake from 12:02). Label is child present, not asleep. Brad said the ~10:30-12:38 time 'sounds right' but did not confirm it.",
   "spot": {
    "what": "a crib"
   },
@@ -2585,7 +2688,8 @@
    "child": "baby",
    "adult_present": false
   },
-  "tags": []
+  "tags": [],
+  "truth_reviewer": "claude-visual-2026-12-03"
  },
  {
   "id": "crib_nap_1202-full-110930",
@@ -2597,8 +2701,8 @@
   "image": "crib_nap_1202-full-110930.jpg",
   "image_sha256": "b859201f6441761e641ca2ce54e6a34b5dbb23a8c62321f87aa96efcec4e9385",
   "expected_child": true,
-  "truth_status": "approved",
-  "truth_note": "Brad 2026-12-03: crib nap ~10:30-12:38 on Dec 2 is right (window trimmed 15 min inside each edge)",
+  "truth_status": "reviewed",
+  "truth_note": "Frame-by-frame visual review by Claude 2026-12-03: Claire visible in every frame (head at the bottom rail in her sleep sack 10:45-11:58; sitting up / awake from 12:02). Label is child present, not asleep. Brad said the ~10:30-12:38 time 'sounds right' but did not confirm it.",
   "spot": {
    "what": "a crib"
   },
@@ -2611,7 +2715,8 @@
   },
   "tags": [
    "production_miss"
-  ]
+  ],
+  "truth_reviewer": "claude-visual-2026-12-03"
  },
  {
   "id": "crib_nap_1202-full-111330",
@@ -2623,8 +2728,8 @@
   "image": "crib_nap_1202-full-111330.jpg",
   "image_sha256": "1b6f8c31da3df39eecdb468faffd4d130c5571efe8a2c408a29d060ebc395212",
   "expected_child": true,
-  "truth_status": "approved",
-  "truth_note": "Brad 2026-12-03: crib nap ~10:30-12:38 on Dec 2 is right (window trimmed 15 min inside each edge)",
+  "truth_status": "reviewed",
+  "truth_note": "Frame-by-frame visual review by Claude 2026-12-03: Claire visible in every frame (head at the bottom rail in her sleep sack 10:45-11:58; sitting up / awake from 12:02). Label is child present, not asleep. Brad said the ~10:30-12:38 time 'sounds right' but did not confirm it.",
   "spot": {
    "what": "a crib"
   },
@@ -2635,7 +2740,8 @@
    "child": "baby",
    "adult_present": false
   },
-  "tags": []
+  "tags": [],
+  "truth_reviewer": "claude-visual-2026-12-03"
  },
  {
   "id": "crib_nap_1202-full-112130",
@@ -2647,8 +2753,8 @@
   "image": "crib_nap_1202-full-112130.jpg",
   "image_sha256": "625226057b0b59ff7da1f0262baf1bb244e5f84df40f33cce9acebb68290ee8d",
   "expected_child": true,
-  "truth_status": "approved",
-  "truth_note": "Brad 2026-12-03: crib nap ~10:30-12:38 on Dec 2 is right (window trimmed 15 min inside each edge)",
+  "truth_status": "reviewed",
+  "truth_note": "Frame-by-frame visual review by Claude 2026-12-03: Claire visible in every frame (head at the bottom rail in her sleep sack 10:45-11:58; sitting up / awake from 12:02). Label is child present, not asleep. Brad said the ~10:30-12:38 time 'sounds right' but did not confirm it.",
   "spot": {
    "what": "a crib"
   },
@@ -2659,7 +2765,8 @@
    "child": "baby",
    "adult_present": false
   },
-  "tags": []
+  "tags": [],
+  "truth_reviewer": "claude-visual-2026-12-03"
  },
  {
   "id": "crib_nap_1202-full-112330",
@@ -2671,8 +2778,8 @@
   "image": "crib_nap_1202-full-112330.jpg",
   "image_sha256": "779ac521261e5c9e3b820e3a7c1b72ff04b7370575d54e8c66ae931fb329b8b2",
   "expected_child": true,
-  "truth_status": "approved",
-  "truth_note": "Brad 2026-12-03: crib nap ~10:30-12:38 on Dec 2 is right (window trimmed 15 min inside each edge)",
+  "truth_status": "reviewed",
+  "truth_note": "Frame-by-frame visual review by Claude 2026-12-03: Claire visible in every frame (head at the bottom rail in her sleep sack 10:45-11:58; sitting up / awake from 12:02). Label is child present, not asleep. Brad said the ~10:30-12:38 time 'sounds right' but did not confirm it.",
   "spot": {
    "what": "a crib"
   },
@@ -2683,7 +2790,8 @@
    "child": "baby",
    "adult_present": false
   },
-  "tags": []
+  "tags": [],
+  "truth_reviewer": "claude-visual-2026-12-03"
  },
  {
   "id": "crib_nap_1202-full-112530",
@@ -2695,8 +2803,8 @@
   "image": "crib_nap_1202-full-112530.jpg",
   "image_sha256": "24293bb3a11374da97a52e0c050a698d9c03e08b1bc14db5f873bd1a5bd15e4b",
   "expected_child": true,
-  "truth_status": "approved",
-  "truth_note": "Brad 2026-12-03: crib nap ~10:30-12:38 on Dec 2 is right (window trimmed 15 min inside each edge)",
+  "truth_status": "reviewed",
+  "truth_note": "Frame-by-frame visual review by Claude 2026-12-03: Claire visible in every frame (head at the bottom rail in her sleep sack 10:45-11:58; sitting up / awake from 12:02). Label is child present, not asleep. Brad said the ~10:30-12:38 time 'sounds right' but did not confirm it.",
   "spot": {
    "what": "a crib"
   },
@@ -2707,7 +2815,8 @@
    "child": "baby",
    "adult_present": false
   },
-  "tags": []
+  "tags": [],
+  "truth_reviewer": "claude-visual-2026-12-03"
  },
  {
   "id": "crib_nap_1202-full-112730",
@@ -2719,8 +2828,8 @@
   "image": "crib_nap_1202-full-112730.jpg",
   "image_sha256": "10947c10e0897e4402d126d0b3d8cea0a9c92281073477289309df8f9135a1e1",
   "expected_child": true,
-  "truth_status": "approved",
-  "truth_note": "Brad 2026-12-03: crib nap ~10:30-12:38 on Dec 2 is right (window trimmed 15 min inside each edge)",
+  "truth_status": "reviewed",
+  "truth_note": "Frame-by-frame visual review by Claude 2026-12-03: Claire visible in every frame (head at the bottom rail in her sleep sack 10:45-11:58; sitting up / awake from 12:02). Label is child present, not asleep. Brad said the ~10:30-12:38 time 'sounds right' but did not confirm it.",
   "spot": {
    "what": "a crib"
   },
@@ -2731,7 +2840,8 @@
    "child": "baby",
    "adult_present": false
   },
-  "tags": []
+  "tags": [],
+  "truth_reviewer": "claude-visual-2026-12-03"
  },
  {
   "id": "crib_nap_1202-full-113030",
@@ -2743,8 +2853,8 @@
   "image": "crib_nap_1202-full-113030.jpg",
   "image_sha256": "1ef433a796be9145b6be440e2d9d37aa8fb1c65e13927bbc4c7f597204ff949d",
   "expected_child": true,
-  "truth_status": "approved",
-  "truth_note": "Brad 2026-12-03: crib nap ~10:30-12:38 on Dec 2 is right (window trimmed 15 min inside each edge)",
+  "truth_status": "reviewed",
+  "truth_note": "Frame-by-frame visual review by Claude 2026-12-03: Claire visible in every frame (head at the bottom rail in her sleep sack 10:45-11:58; sitting up / awake from 12:02). Label is child present, not asleep. Brad said the ~10:30-12:38 time 'sounds right' but did not confirm it.",
   "spot": {
    "what": "a crib"
   },
@@ -2755,7 +2865,8 @@
    "child": "baby",
    "adult_present": false
   },
-  "tags": []
+  "tags": [],
+  "truth_reviewer": "claude-visual-2026-12-03"
  },
  {
   "id": "crib_nap_1202-full-113230",
@@ -2767,8 +2878,8 @@
   "image": "crib_nap_1202-full-113230.jpg",
   "image_sha256": "30c07e2d6899e48184eabc7c1bdff3b7fdf913a88dd6b3fe6907a2ce4887bced",
   "expected_child": true,
-  "truth_status": "approved",
-  "truth_note": "Brad 2026-12-03: crib nap ~10:30-12:38 on Dec 2 is right (window trimmed 15 min inside each edge)",
+  "truth_status": "reviewed",
+  "truth_note": "Frame-by-frame visual review by Claude 2026-12-03: Claire visible in every frame (head at the bottom rail in her sleep sack 10:45-11:58; sitting up / awake from 12:02). Label is child present, not asleep. Brad said the ~10:30-12:38 time 'sounds right' but did not confirm it.",
   "spot": {
    "what": "a crib"
   },
@@ -2779,7 +2890,8 @@
    "child": "baby",
    "adult_present": false
   },
-  "tags": []
+  "tags": [],
+  "truth_reviewer": "claude-visual-2026-12-03"
  },
  {
   "id": "crib_nap_1202-full-114030",
@@ -2791,8 +2903,8 @@
   "image": "crib_nap_1202-full-114030.jpg",
   "image_sha256": "0b371600a5c920ed001ded6cfc55983d70e3284f08add00ae0109e75016be6ca",
   "expected_child": true,
-  "truth_status": "approved",
-  "truth_note": "Brad 2026-12-03: crib nap ~10:30-12:38 on Dec 2 is right (window trimmed 15 min inside each edge)",
+  "truth_status": "reviewed",
+  "truth_note": "Frame-by-frame visual review by Claude 2026-12-03: Claire visible in every frame (head at the bottom rail in her sleep sack 10:45-11:58; sitting up / awake from 12:02). Label is child present, not asleep. Brad said the ~10:30-12:38 time 'sounds right' but did not confirm it.",
   "spot": {
    "what": "a crib"
   },
@@ -2803,7 +2915,8 @@
    "child": "baby",
    "adult_present": false
   },
-  "tags": []
+  "tags": [],
+  "truth_reviewer": "claude-visual-2026-12-03"
  },
  {
   "id": "crib_nap_1202-full-114330",
@@ -2815,8 +2928,8 @@
   "image": "crib_nap_1202-full-114330.jpg",
   "image_sha256": "a407530cf991fb66e80f18e0993d8f496ff0b2c10afb1b74a468427b3a718271",
   "expected_child": true,
-  "truth_status": "approved",
-  "truth_note": "Brad 2026-12-03: crib nap ~10:30-12:38 on Dec 2 is right (window trimmed 15 min inside each edge)",
+  "truth_status": "reviewed",
+  "truth_note": "Frame-by-frame visual review by Claude 2026-12-03: Claire visible in every frame (head at the bottom rail in her sleep sack 10:45-11:58; sitting up / awake from 12:02). Label is child present, not asleep. Brad said the ~10:30-12:38 time 'sounds right' but did not confirm it.",
   "spot": {
    "what": "a crib"
   },
@@ -2827,7 +2940,8 @@
    "child": "baby",
    "adult_present": false
   },
-  "tags": []
+  "tags": [],
+  "truth_reviewer": "claude-visual-2026-12-03"
  },
  {
   "id": "crib_nap_1202-full-114530",
@@ -2839,8 +2953,8 @@
   "image": "crib_nap_1202-full-114530.jpg",
   "image_sha256": "c35424fae323f70bfa353d88ccebb339e36646aaba8072b64c7b1ebd9ec50e2a",
   "expected_child": true,
-  "truth_status": "approved",
-  "truth_note": "Brad 2026-12-03: crib nap ~10:30-12:38 on Dec 2 is right (window trimmed 15 min inside each edge)",
+  "truth_status": "reviewed",
+  "truth_note": "Frame-by-frame visual review by Claude 2026-12-03: Claire visible in every frame (head at the bottom rail in her sleep sack 10:45-11:58; sitting up / awake from 12:02). Label is child present, not asleep. Brad said the ~10:30-12:38 time 'sounds right' but did not confirm it.",
   "spot": {
    "what": "a crib"
   },
@@ -2851,7 +2965,8 @@
    "child": "baby",
    "adult_present": false
   },
-  "tags": []
+  "tags": [],
+  "truth_reviewer": "claude-visual-2026-12-03"
  },
  {
   "id": "crib_nap_1202-full-114730",
@@ -2863,8 +2978,8 @@
   "image": "crib_nap_1202-full-114730.jpg",
   "image_sha256": "58682be576e341543a56f0f84ccfebad64f4874595ed048e825414a05536841e",
   "expected_child": true,
-  "truth_status": "approved",
-  "truth_note": "Brad 2026-12-03: crib nap ~10:30-12:38 on Dec 2 is right (window trimmed 15 min inside each edge)",
+  "truth_status": "reviewed",
+  "truth_note": "Frame-by-frame visual review by Claude 2026-12-03: Claire visible in every frame (head at the bottom rail in her sleep sack 10:45-11:58; sitting up / awake from 12:02). Label is child present, not asleep. Brad said the ~10:30-12:38 time 'sounds right' but did not confirm it.",
   "spot": {
    "what": "a crib"
   },
@@ -2875,7 +2990,8 @@
    "child": "baby",
    "adult_present": false
   },
-  "tags": []
+  "tags": [],
+  "truth_reviewer": "claude-visual-2026-12-03"
  },
  {
   "id": "crib_nap_1202-full-114930",
@@ -2887,8 +3003,8 @@
   "image": "crib_nap_1202-full-114930.jpg",
   "image_sha256": "7f5f52d0691713c91be9a668b6b7bd32d6825b5edec3f93cd8d54ed92cfb20b7",
   "expected_child": true,
-  "truth_status": "approved",
-  "truth_note": "Brad 2026-12-03: crib nap ~10:30-12:38 on Dec 2 is right (window trimmed 15 min inside each edge)",
+  "truth_status": "reviewed",
+  "truth_note": "Frame-by-frame visual review by Claude 2026-12-03: Claire visible in every frame (head at the bottom rail in her sleep sack 10:45-11:58; sitting up / awake from 12:02). Label is child present, not asleep. Brad said the ~10:30-12:38 time 'sounds right' but did not confirm it.",
   "spot": {
    "what": "a crib"
   },
@@ -2899,7 +3015,8 @@
    "child": "baby",
    "adult_present": false
   },
-  "tags": []
+  "tags": [],
+  "truth_reviewer": "claude-visual-2026-12-03"
  },
  {
   "id": "crib_nap_1202-full-115130",
@@ -2911,8 +3028,8 @@
   "image": "crib_nap_1202-full-115130.jpg",
   "image_sha256": "a099a3a96ce6614554d11c5fa3beead286d4e9cdd597e299d0598c1aed72eee9",
   "expected_child": true,
-  "truth_status": "approved",
-  "truth_note": "Brad 2026-12-03: crib nap ~10:30-12:38 on Dec 2 is right (window trimmed 15 min inside each edge)",
+  "truth_status": "reviewed",
+  "truth_note": "Frame-by-frame visual review by Claude 2026-12-03: Claire visible in every frame (head at the bottom rail in her sleep sack 10:45-11:58; sitting up / awake from 12:02). Label is child present, not asleep. Brad said the ~10:30-12:38 time 'sounds right' but did not confirm it.",
   "spot": {
    "what": "a crib"
   },
@@ -2923,7 +3040,8 @@
    "child": "baby",
    "adult_present": false
   },
-  "tags": []
+  "tags": [],
+  "truth_reviewer": "claude-visual-2026-12-03"
  },
  {
   "id": "crib_nap_1202-full-115430",
@@ -2935,8 +3053,8 @@
   "image": "crib_nap_1202-full-115430.jpg",
   "image_sha256": "bbfc371e839c91290397ea18ccfa10fbce99147c221d5163734d548608a7c2da",
   "expected_child": true,
-  "truth_status": "approved",
-  "truth_note": "Brad 2026-12-03: crib nap ~10:30-12:38 on Dec 2 is right (window trimmed 15 min inside each edge)",
+  "truth_status": "reviewed",
+  "truth_note": "Frame-by-frame visual review by Claude 2026-12-03: Claire visible in every frame (head at the bottom rail in her sleep sack 10:45-11:58; sitting up / awake from 12:02). Label is child present, not asleep. Brad said the ~10:30-12:38 time 'sounds right' but did not confirm it.",
   "spot": {
    "what": "a crib"
   },
@@ -2947,7 +3065,8 @@
    "child": "baby",
    "adult_present": false
   },
-  "tags": []
+  "tags": [],
+  "truth_reviewer": "claude-visual-2026-12-03"
  },
  {
   "id": "crib_nap_1202-full-120230",
@@ -2959,8 +3078,8 @@
   "image": "crib_nap_1202-full-120230.jpg",
   "image_sha256": "35f1878a879fe8231afdd9fc75fa66ded4af5a9060d2fc8f65a51be7d0b5ebee",
   "expected_child": true,
-  "truth_status": "approved",
-  "truth_note": "Brad 2026-12-03: crib nap ~10:30-12:38 on Dec 2 is right (window trimmed 15 min inside each edge)",
+  "truth_status": "reviewed",
+  "truth_note": "Frame-by-frame visual review by Claude 2026-12-03: Claire visible in every frame (head at the bottom rail in her sleep sack 10:45-11:58; sitting up / awake from 12:02). Label is child present, not asleep. Brad said the ~10:30-12:38 time 'sounds right' but did not confirm it.",
   "spot": {
    "what": "a crib"
   },
@@ -2973,7 +3092,8 @@
   },
   "tags": [
    "production_miss"
-  ]
+  ],
+  "truth_reviewer": "claude-visual-2026-12-03"
  },
  {
   "id": "crib_nap_1202-full-120430",
@@ -2985,8 +3105,8 @@
   "image": "crib_nap_1202-full-120430.jpg",
   "image_sha256": "13207878b5360f9dfa7003969c12e6e913b040cc44dda558467aa87813adad87",
   "expected_child": true,
-  "truth_status": "approved",
-  "truth_note": "Brad 2026-12-03: crib nap ~10:30-12:38 on Dec 2 is right (window trimmed 15 min inside each edge)",
+  "truth_status": "reviewed",
+  "truth_note": "Frame-by-frame visual review by Claude 2026-12-03: Claire visible in every frame (head at the bottom rail in her sleep sack 10:45-11:58; sitting up / awake from 12:02). Label is child present, not asleep. Brad said the ~10:30-12:38 time 'sounds right' but did not confirm it.",
   "spot": {
    "what": "a crib"
   },
@@ -2997,7 +3117,8 @@
    "child": "baby",
    "adult_present": false
   },
-  "tags": []
+  "tags": [],
+  "truth_reviewer": "claude-visual-2026-12-03"
  },
  {
   "id": "crib_nap_1202-full-120630",
@@ -3009,8 +3130,8 @@
   "image": "crib_nap_1202-full-120630.jpg",
   "image_sha256": "e7d38e50f47492852a2b3cbdbd54175b0378b59945409c83f3bfa0737ab32e2c",
   "expected_child": true,
-  "truth_status": "approved",
-  "truth_note": "Brad 2026-12-03: crib nap ~10:30-12:38 on Dec 2 is right (window trimmed 15 min inside each edge)",
+  "truth_status": "reviewed",
+  "truth_note": "Frame-by-frame visual review by Claude 2026-12-03: Claire visible in every frame (head at the bottom rail in her sleep sack 10:45-11:58; sitting up / awake from 12:02). Label is child present, not asleep. Brad said the ~10:30-12:38 time 'sounds right' but did not confirm it.",
   "spot": {
    "what": "a crib"
   },
@@ -3021,7 +3142,8 @@
    "child": "baby",
    "adult_present": false
   },
-  "tags": []
+  "tags": [],
+  "truth_reviewer": "claude-visual-2026-12-03"
  },
  {
   "id": "crib_nap_1202-full-120830",
@@ -3033,8 +3155,8 @@
   "image": "crib_nap_1202-full-120830.jpg",
   "image_sha256": "f3b52638aa7b29a086e5227e61db1fe6d00eb16b7f6afb66b9081f01905dc4ce",
   "expected_child": true,
-  "truth_status": "approved",
-  "truth_note": "Brad 2026-12-03: crib nap ~10:30-12:38 on Dec 2 is right (window trimmed 15 min inside each edge)",
+  "truth_status": "reviewed",
+  "truth_note": "Frame-by-frame visual review by Claude 2026-12-03: Claire visible in every frame (head at the bottom rail in her sleep sack 10:45-11:58; sitting up / awake from 12:02). Label is child present, not asleep. Brad said the ~10:30-12:38 time 'sounds right' but did not confirm it.",
   "spot": {
    "what": "a crib"
   },
@@ -3045,7 +3167,8 @@
    "child": "baby",
    "adult_present": false
   },
-  "tags": []
+  "tags": [],
+  "truth_reviewer": "claude-visual-2026-12-03"
  },
  {
   "id": "crib_nap_1202-full-121030",
@@ -3057,8 +3180,8 @@
   "image": "crib_nap_1202-full-121030.jpg",
   "image_sha256": "0c73aaf939ad7b43edd3199d847b44440aadcdeb726ac30ec7dfb1ef3cc764d6",
   "expected_child": true,
-  "truth_status": "approved",
-  "truth_note": "Brad 2026-12-03: crib nap ~10:30-12:38 on Dec 2 is right (window trimmed 15 min inside each edge)",
+  "truth_status": "reviewed",
+  "truth_note": "Frame-by-frame visual review by Claude 2026-12-03: Claire visible in every frame (head at the bottom rail in her sleep sack 10:45-11:58; sitting up / awake from 12:02). Label is child present, not asleep. Brad said the ~10:30-12:38 time 'sounds right' but did not confirm it.",
   "spot": {
    "what": "a crib"
   },
@@ -3069,7 +3192,8 @@
    "child": "baby",
    "adult_present": false
   },
-  "tags": []
+  "tags": [],
+  "truth_reviewer": "claude-visual-2026-12-03"
  },
  {
   "id": "crib_nap_1202-full-121330",
@@ -3081,8 +3205,8 @@
   "image": "crib_nap_1202-full-121330.jpg",
   "image_sha256": "e523f72b21762c3300f989a94df5ca542a5781e8e9c2387a3eaaf98c8f8b02ae",
   "expected_child": true,
-  "truth_status": "approved",
-  "truth_note": "Brad 2026-12-03: crib nap ~10:30-12:38 on Dec 2 is right (window trimmed 15 min inside each edge)",
+  "truth_status": "reviewed",
+  "truth_note": "Frame-by-frame visual review by Claude 2026-12-03: Claire visible in every frame (head at the bottom rail in her sleep sack 10:45-11:58; sitting up / awake from 12:02). Label is child present, not asleep. Brad said the ~10:30-12:38 time 'sounds right' but did not confirm it.",
   "spot": {
    "what": "a crib"
   },
@@ -3093,7 +3217,8 @@
    "child": "baby",
    "adult_present": false
   },
-  "tags": []
+  "tags": [],
+  "truth_reviewer": "claude-visual-2026-12-03"
  },
  {
   "id": "crib_nap_1202-full-121530",
@@ -3105,8 +3230,8 @@
   "image": "crib_nap_1202-full-121530.jpg",
   "image_sha256": "45b8d67ecfe192157c4f590076f537a74e30ba0fcaf56834e1610fa1cc18b644",
   "expected_child": true,
-  "truth_status": "approved",
-  "truth_note": "Brad 2026-12-03: crib nap ~10:30-12:38 on Dec 2 is right (window trimmed 15 min inside each edge)",
+  "truth_status": "reviewed",
+  "truth_note": "Frame-by-frame visual review by Claude 2026-12-03: Claire visible in every frame (head at the bottom rail in her sleep sack 10:45-11:58; sitting up / awake from 12:02). Label is child present, not asleep. Brad said the ~10:30-12:38 time 'sounds right' but did not confirm it.",
   "spot": {
    "what": "a crib"
   },
@@ -3117,6 +3242,7 @@
    "child": "baby",
    "adult_present": false
   },
-  "tags": []
+  "tags": [],
+  "truth_reviewer": "claude-visual-2026-12-03"
  }
 ]

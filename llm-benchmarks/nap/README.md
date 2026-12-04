@@ -12,16 +12,20 @@ Both production input paths are covered:
 - `full`: the full-resolution frame from the recording, cropped to the spot and capped at 1024 px.
   These answers confirm a nap and set its edges.
 
-## Fixture v1 (frozen 2026-12-03, 126 cases, all human-approved truth)
+## Fixture v1 (frozen 2026-12-03, 126 cases, every frame visually reviewed)
 
 | Group | Camera | Window | Truth | thumb | full |
 |---|---|---|---|---|---|
 | `empty_crib_1203` | claire (upstairs crib) | 2026-12-03 16:00–18:10 | empty: crumpled blanket only | 32 | 41 |
 | `crib_nap_1202` | claire | 2026-12-02 10:45–12:20 | Claire in crib | 24 | 29 |
 
-Truth: Brad confirmed on 2026-12-03 that the 17:35 "nap" was fake (Claire napped in the basement
-that day) and that the Dec 2 crib nap of about 10:30–12:38 was real. The Dec 2 window is trimmed
-15 minutes inside each edge. Contact sheets were also checked by eye.
+Truth is per frame, not per nap: each case asks only "is a child in the crib in this image?",
+so nap start/end times do not enter the score. Every one of the 126 frames was reviewed visually by
+Claude on 2026-12-03 (`truth_status: reviewed`). The empty crib holds only a crumpled muslin
+blanket that keeps the same shape for over two hours. In the Dec 2 frames Claire's head is visible
+at the bottom rail, and from 12:02 she is sitting up. Brad called the 17:35 "nap" fake and said the
+Dec 2 time "sounds right", but he has not reviewed these frames. A human pass would upgrade the
+status to `approved`.
 
 Sampling: every other production thumbnail answer, plus every other full-res answer in the nap
 window. The empty full-res set is **enriched**: it holds all 14 frames where production wrongly

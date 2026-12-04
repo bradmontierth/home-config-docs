@@ -77,7 +77,7 @@ refuse any future fixture whose truth is not approved.
 ## 4. Crib / nap vision (added 2026-12-03)
 
 Fixture: exact Lookout nap-detector crops (thumbnail and full-resolution paths)
-from human-confirmed windows: an empty crib with a crumpled blanket that
+from visually reviewed windows: an empty crib with a crumpled blanket that
 produced a fake nap, and a real crib nap. Scored as production reads it
 (child present and no adult). See `nap/README.md`.
 
