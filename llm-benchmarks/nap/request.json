@@ -1,0 +1,45 @@
+{
+  "answer_schema": {
+    "type": "object",
+    "properties": {
+      "seen": {
+        "type": "string"
+      },
+      "child_present": {
+        "type": "boolean"
+      },
+      "position": {
+        "type": "string",
+        "enum": [
+          "lying",
+          "sitting",
+          "standing",
+          "none"
+        ]
+      },
+      "child": {
+        "type": "string",
+        "enum": [
+          "baby",
+          "older_child",
+          "none"
+        ]
+      },
+      "adult_present": {
+        "type": "boolean"
+      }
+    },
+    "required": [
+      "seen",
+      "child_present",
+      "position",
+      "child",
+      "adult_present"
+    ],
+    "additionalProperties": false
+  },
+  "request": {
+    "temperature": 0,
+    "max_tokens": 160
+  }
+}

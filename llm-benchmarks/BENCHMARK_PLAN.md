@@ -73,3 +73,14 @@ four are now `approved`; the review corrected boundaries, added missed DTNS and
 Pod Save America monetization blocks, and documented why the frozen transcript
 is canonical when RSS audio uses dynamic ad insertion. The runner continues to
 refuse any future fixture whose truth is not approved.
+
+## 4. Crib / nap vision (added 2026-12-03)
+
+Fixture: exact Lookout nap-detector crops (thumbnail and full-resolution paths)
+from human-confirmed windows: an empty crib with a crumpled blanket that
+produced a fake nap, and a real crib nap. Scored as production reads it
+(child present and no adult). See `nap/README.md`.
+
+Acceptance gate: no increase in missed-child cases on either path, fewer
+false "child" answers on the empty crib, no invalid output, and no material
+latency regression.

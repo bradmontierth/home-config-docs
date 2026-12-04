@@ -32,6 +32,10 @@ docker cp /home/pi/home_config/llm-benchmarks voice-orchestrator:/tmp/llm-benchm
 docker exec voice-orchestrator python /tmp/llm-benchmarks/voice/run.py \
   --voice-root /app --run-label "Qwen 3.8 candidate" --output /tmp/voice-candidate.json
 
+# Crib/nap vision (Lookout nap detector). Images live outside git; see nap/README.md.
+python3 nap/run.py --validate-only
+python3 nap/run.py --run-label "Qwen 3.8 candidate"
+
 python3 podcast/run.py --validate-only
 # All four truth files are approved; this runs the scored suite.
 python3 podcast/run.py --run-label "Qwen 3.8 candidate"
@@ -61,6 +65,11 @@ and DFlash speculative decoding.
   `results/podcast-20260819T023631Z-approved-truth.json`, the manual review in
   `podcast/MANUAL_REVIEW_2026-08-18.md`, and the original run's same-named
   artifact directory.
+
+- Nap / crib vision (added 2026-12-03): thumbnail crops of an empty crib with a
+  crumpled blanket read as "child" 31/32 times; full-res 14/41 on an enriched
+  hard set; Claire missed 3/53. p50 2.21s. See `nap/README.md` and
+  `results/nap-20261204T020945Z.json`.
 
 The initial voice result records `weather_now` as an expected deterministic
 route. Final validation showed that exact wording correctly takes the LLM route;
