@@ -103,6 +103,15 @@ on every refresh; a second refresher would break the live proxy.
 
 - Coach (2026-09-27): `coachfacts.py` in the container (facts + `coach_messages`/`coach_run_class` tables), host generator `trainer_max/companion/coach/coach.py` using the machine `claude` login; grading page `/coach`. Replay: `coach/coach.py replay --athlete brad --start 2025-01-01 --end 2025-05-10 --batch <tag>`. Rollback tag `strava-proxy-strava-proxy:pre-coach-20260928t013446z`. Tests: `test_coach.py` (run alone, temp RUNS_DB).
 
+- Race check (`racecheck.py`, table `race_checks`, 2026-12-03): every imported run is looked at once. Candidates:
+  a race on the athlete's calendar that day (every run of the day is asked about), or no calendar race but the whole
+  run within 5 % of predicted race pace. notifyd asks Claude yes/no (`coach/prompts/race_check_v1.md`,
+  `GET /api/coach/racecheck/pending`, `POST /api/coach/racecheck/{run}`) before the run's coach note is written. A yes
+  sets `race=1` + `official_mi` with source `auto`; hand labels are never overwritten, one run per calendar race, and a
+  run is never re-asked (removing the label by hand sticks). Claude unreachable 3×: a calendar candidate takes the
+  code's proposal (distance 93–110 % of the race, pace within 12 % of predicted), an effort candidate stays unlabelled.
+  Carbon shoes and a short/long course (`course_mi`) remain hand labels. Why: Rachel's 2026-11-26 Turkey Trot PR had
+  no Strava Race tag, so fitness (42-day race hold), Best and Recent races ignored it for a week.
 - Race messages (`raceeve.py`, table `race_messages`, column `kind`): **race-week note** (`kind='week'`, prompt
   `coach/prompts/race_week_v1.md`) on the Monday of a race week for races Tue–Sun, sent in the Monday push hours;
   once pushed it replaces that Monday's plan push. **Race-eve plan** (`kind='eve'`, `race_eve_v2.md`) 18:00–22:00
