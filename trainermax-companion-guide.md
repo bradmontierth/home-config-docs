@@ -112,6 +112,14 @@ on every refresh; a second refresher would break the live proxy.
   code's proposal (distance 93–110 % of the race, pace within 12 % of predicted), an effort candidate stays unlabelled.
   Carbon shoes and a short/long course (`course_mi`) remain hand labels. Why: Rachel's 2026-11-26 Turkey Trot PR had
   no Strava Race tag, so fitness (42-day race hold), Best and Recent races ignored it for a week.
+- Credited distance (`distcredit.py`, table `dist_checks`, label `credit_mi`, 2026-12-03): a run of 10+ min that arrives
+  with under 0.1 mi (phone indoors, no GPS/footpod) gets miles once: what the athlete wrote on it (Claude reads title +
+  description, `coach/prompts/dist_check_v1.md`, source `stated`), else time × their usual speed at that heart rate over
+  the last 90 days outdoors (`est`, about ±10 %), else nothing. Chat coach can set/correct it (`runDistance` proposal,
+  chat prompt v12, source `coach`, Undo works). Stored as `runs.distance_m` (Strava's value kept in `raw_distance_m`), so
+  weekly miles and the Monday check count it; no speed samples, so fitness/paces/bests never see it. A real distance
+  from a later re-import replaces the credit. Runs with a measured distance can't be changed. Note gate is now
+  2 mi, or 20+ min with no recorded distance. Why: Adrienne's 2026-12-03 treadmill hour came in as 0 miles.
 - Race messages (`raceeve.py`, table `race_messages`, column `kind`): **race-week note** (`kind='week'`, prompt
   `coach/prompts/race_week_v1.md`) on the Monday of a race week for races Tue–Sun, sent in the Monday push hours;
   once pushed it replaces that Monday's plan push. **Race-eve plan** (`kind='eve'`, `race_eve_v2.md`) 18:00–22:00
