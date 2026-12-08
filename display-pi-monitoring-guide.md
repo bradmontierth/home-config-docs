@@ -65,9 +65,27 @@ Each sample captures uptime/load, memory, swap, disk, temperature, Raspberry Pi
 throttle flags, failed systemd units, Wi-Fi state, Chromium-related processes,
 recent kernel warnings, and recent relevant journal lines.
 
-## Browser check
+## Nightly kiosk restart (2026-12-08)
 
-A bounded browser check runs every five minutes:
+`kitchen-display-restart.timer` (systemd **user** unit for `pi`, in
+`~/.config/systemd/user/`) runs `/usr/local/bin/kitchen-display-restart` at 03:30
+daily. It kills only the main `--kiosk` Chromium PID and relaunches it via
+`/usr/local/bin/kitchen-display-chromium`. Reason: after days of uptime the kiosk
+gets sluggish and the slideshow can go white (see the kitchen dashboard guide).
+Reference copies live in `display-pi-monitoring/kitchen-display-restart*`.
+
+```bash
+ssh display-pi 'systemctl --user list-timers --no-pager | grep restart'
+ssh display-pi 'tail ~/.local/state/kitchen-display/restart.log'
+ssh display-pi 'systemctl --user start kitchen-display-restart.service'   # restart now
+```
+
+## Browser check (DISABLED 2026-12-08)
+
+The timer is disabled: launching a second headless Chromium every 5 min competed
+with the kiosk on this under-powered Pi (and it probed a stale HA photo-viewer URL).
+Re-enable only deliberately with `sudo systemctl enable --now kitchen-display-browser-check.timer`.
+Formerly a bounded browser check ran every five minutes:
 
 ```bash
 ssh display-pi

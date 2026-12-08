@@ -1,0 +1,25 @@
+#!/usr/bin/env bash
+# Nightly kiosk Chromium restart (keeps the kitchen display responsive and
+# clears the white-slideshow GPU wedge). Kills ONLY the main kiosk PID, then
+# relaunches via the persistent launcher. Run as pi inside the labwc session.
+set -u
+LOG=/home/pi/.local/state/kitchen-display/restart.log
+mkdir -p "$(dirname "$LOG")"
+export WAYLAND_DISPLAY="${WAYLAND_DISPLAY:-wayland-0}" XDG_RUNTIME_DIR="${XDG_RUNTIME_DIR:-/run/user/$(id -u)}"
+
+PID=""
+for p in $(pgrep -u "$(id -u)" -x chromium); do
+  if tr '\0' ' ' </proc/$p/cmdline 2>/dev/null | grep -q -- '--kiosk' \
+     && ! tr '\0' ' ' </proc/$p/cmdline | grep -q -- '--type='; then PID=$p; break; fi
+done
+if [ -z "$PID" ]; then echo "$(date -Is) no kiosk chromium running; skip" >>"$LOG"; exit 0; fi
+if [ ! -S "$XDG_RUNTIME_DIR/$WAYLAND_DISPLAY" ]; then echo "$(date -Is) no wayland socket; skip" >>"$LOG"; exit 0; fi
+
+echo "$(date -Is) restarting kiosk chromium pid=$PID etime=$(ps -o etime= -p "$PID" | tr -d ' ')" >>"$LOG"
+kill "$PID"
+for i in $(seq 1 30); do kill -0 "$PID" 2>/dev/null || break; sleep 0.5; done
+kill -0 "$PID" 2>/dev/null && { echo "$(date -Is) pid $PID still alive, SIGKILL" >>"$LOG"; kill -9 "$PID"; sleep 1; }
+setsid -f /usr/local/bin/kitchen-display-chromium </dev/null >/dev/null 2>&1
+sleep 5
+NEW=$(pgrep -u "$(id -u)" -o -x chromium || true)
+echo "$(date -Is) relaunched new_pid=${NEW:-none}" >>"$LOG"

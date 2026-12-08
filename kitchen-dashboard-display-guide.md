@@ -208,6 +208,11 @@ Chromium restored photos; injected touchscreen taps verified fullscreen and
 return to the dashboard. Keep this flag in the persistent launcher when
 updating kiosk startup, not only in one-off launch commands.
 
+Recurred 2026-12-08 07:17 (Chromium up 12 days, undervoltage logged at the same
+minute). Fix: relaunch Chromium. A nightly 03:30 kiosk restart timer now prevents
+long uptimes and keeps taps snappy; see `display-pi-monitoring-guide.md`
+("Nightly kiosk restart"). On-demand: `ssh display-pi 'systemctl --user start kitchen-display-restart.service'`.
+
 The app route `/` also cache-busts `app.js`, `styles.css`, and `editorial.css`
 using their mtimes. Still relaunch/reload Chromium after a deploy.
 

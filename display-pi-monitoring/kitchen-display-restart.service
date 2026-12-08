@@ -1,0 +1,9 @@
+[Unit]
+Description=Restart kitchen kiosk Chromium (nightly freshness)
+
+[Service]
+Type=oneshot
+Environment=WAYLAND_DISPLAY=wayland-0
+ExecStart=/usr/local/bin/kitchen-display-restart
+# setsid -f detaches the new browser; keep it out of this unit's cgroup kill
+KillMode=process
