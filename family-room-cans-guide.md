@@ -415,3 +415,13 @@ bri); LIFX `bri`; the HSBK mixer multiplies linear light by (bri/100)^2.8
 to a brighter partner — "maroon and gold" works better than maroon alone.
 Rollback: image `before-chaos-brightness-20261011` + `diagnostics/chaos-brightness/chaos-tab-before.json`
 (the new tab accepts both payload forms, so either side can roll back alone).
+
+## LIFX lamp follows circadian while the TV is on — 2026-12-09
+
+Brad: with the TV on all day (music app), the FR LIFX lamp stuck at its daytime
+CT/brightness. The Update CT tab (`55523c67b181dd7b`) gated the lamp on
+`TVStatus` false. Switch `942367222cb455b8` now gates on `tvPicoPress` like the
+pole: `true` → hold, else (false or unset) → `Turn on at CT/Bri`. `tvPicoPress`
+is set true by the TV Pico subflows (lamp → 2000 K / 20) and cleared with
+`TVStatus` on TV off (Misc Automations). Rollback:
+`PUT /flow/55523c67b181dd7b` with `diagnostics/fr-lifx-tv-hold/ct-tab-before.json`.
