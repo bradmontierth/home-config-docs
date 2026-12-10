@@ -103,6 +103,14 @@ def adb(*args, timeout=30):
     return r.stdout
 
 
+def try_connect(addr, timeout=10):
+    """adb connect that never raises: a stale address must not abort the tick."""
+    try:
+        return adb("connect", addr, timeout=timeout)
+    except subprocess.TimeoutExpired:
+        return ""
+
+
 def online_serials():
     out = adb("devices", "-l", timeout=15)
     serials = []
@@ -123,14 +131,14 @@ def find_device(state):
     for line in adb("mdns", "services", timeout=15).splitlines():
         if line.startswith(MDNS_NAME) and "_adb-tls-connect" in line:
             addr = line.split()[-1]
-            adb("connect", addr, timeout=15)
-            state["last_addr"] = addr
+            if "connected" in try_connect(addr, 15):
+                state["last_addr"] = addr
     s = online_serials()
     if s:
         return s[0]
     for addr in [state.get("last_addr")] + FALLBACK_ADDRS:
         if addr:
-            adb("connect", addr, timeout=10)
+            try_connect(addr)
     s = online_serials()
     return s[0] if s else None
 
