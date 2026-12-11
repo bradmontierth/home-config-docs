@@ -1,0 +1,37 @@
+From 43806c4d2d313c743a1f0068c0ee213117a0f505 Mon Sep 17 00:00:00 2001
+From: brad <bradmontierth@gmail.com>
+Date: Thu, 10 Dec 2026 19:54:03 -0700
+Subject: [PATCH 2/3] fork: check after 3 s, before Android freezes the cached
+ process (~10 s)
+
+Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>
+---
+ .../app/alextran/immich/background/BackgroundWorker.kt       | 5 ++++-
+ 1 file changed, 4 insertions(+), 1 deletion(-)
+
+diff --git a/mobile/android/app/src/main/kotlin/app/alextran/immich/background/BackgroundWorker.kt b/mobile/android/app/src/main/kotlin/app/alextran/immich/background/BackgroundWorker.kt
+index 44f874b..8a6e5f3 100644
+--- a/mobile/android/app/src/main/kotlin/app/alextran/immich/background/BackgroundWorker.kt
++++ b/mobile/android/app/src/main/kotlin/app/alextran/immich/background/BackgroundWorker.kt
+@@ -256,6 +256,9 @@ class BackgroundWorker(context: Context, params: WorkerParameters) :
+    * Never exits while the UI engine is attached, while another BackgroundWorker is active,
+    * or while any WorkManager work of this app is RUNNING (e.g. background_downloader upload
+    * tasks); in those cases it simply does nothing and a later run will exit instead.
++   *
++   * The delay must stay well under ~10 s: Android freezes a cached process about 10 s after
++   * its last work ends, and a frozen process never runs the check.
+    */
+   private fun exitProcessIfIdle() {
+     val timer = Executors.newSingleThreadScheduledExecutor()
+@@ -274,7 +277,7 @@ class BackgroundWorker(context: Context, params: WorkerParameters) :
+       } catch (e: Exception) {
+         Log.w(TAG, "Fork #33090: idle-exit check failed, keeping process", e)
+       }
+-    }, 15, TimeUnit.SECONDS)
++    }, 3, TimeUnit.SECONDS)
+     timer.shutdown() // the scheduled check still runs; the thread ends after it
+   }
+ 
+-- 
+2.43.0
+

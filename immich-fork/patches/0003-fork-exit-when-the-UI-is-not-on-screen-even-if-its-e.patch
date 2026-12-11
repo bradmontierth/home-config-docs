@@ -1,0 +1,55 @@
+From 43f0d2e8158accac2fcb952207d1019d39dc7337 Mon Sep 17 00:00:00 2001
+From: brad <bradmontierth@gmail.com>
+Date: Fri, 11 Dec 2026 08:13:17 -0700
+Subject: [PATCH 3/3] fork: exit when the UI is not on screen, even if its
+ engine is still attached
+
+After the app is opened and backgrounded, the UI engine stays attached for
+hours while background runs keep leaking engines; engines==0 almost never held.
+
+Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>
+---
+ .../immich/background/BackgroundWorker.kt         | 15 +++++++++------
+ 1 file changed, 9 insertions(+), 6 deletions(-)
+
+diff --git a/mobile/android/app/src/main/kotlin/app/alextran/immich/background/BackgroundWorker.kt b/mobile/android/app/src/main/kotlin/app/alextran/immich/background/BackgroundWorker.kt
+index 8a6e5f3..444f96b 100644
+--- a/mobile/android/app/src/main/kotlin/app/alextran/immich/background/BackgroundWorker.kt
++++ b/mobile/android/app/src/main/kotlin/app/alextran/immich/background/BackgroundWorker.kt
+@@ -248,12 +248,14 @@ class BackgroundWorker(context: Context, params: WorkerParameters) :
+   /**
+    * FORK PATCH (immich-app/immich#33090): every background run creates a new FlutterEngine,
+    * and the memory of destroyed engines is never returned while the process lives, so a
+-   * cached process grows ~60-70 MB/h until it fills swap. When the app UI is not running,
+-   * end the process shortly after the run instead. The MediaObserver content trigger was
++   * cached process grows ~60-70 MB/h until it fills swap. When the app UI is not on screen,
++   * end the process shortly after the run instead (as the low-memory killer would; reopening
++   * the app is then a cold start). The MediaObserver content trigger was
+    * re-armed before this run started and WorkManager persists all scheduled work, so the
+    * next photo or periodic run starts a fresh, small process.
+    *
+-   * Never exits while the UI engine is attached, while another BackgroundWorker is active,
++   * Never exits while the UI is on screen (BackgroundWorkerPreferences lock, set by the UI on
++   * resume and cleared on pause), while another BackgroundWorker is active,
+    * or while any WorkManager work of this app is RUNNING (e.g. background_downloader upload
+    * tasks); in those cases it simply does nothing and a later run will exit instead.
+    *
+@@ -268,11 +270,12 @@ class BackgroundWorker(context: Context, params: WorkerParameters) :
+           .getWorkInfos(WorkQuery.fromStates(WorkInfo.State.RUNNING))
+           .get(5, TimeUnit.SECONDS)
+         val engines = BackgroundEngineLock.connectEngines
+-        if (engines == 0 && activeWorker.get() == null && running.isEmpty()) {
+-          Log.i(TAG, "Fork #33090: app idle after background run, exiting process to release engine memory")
++        val uiOnScreen = BackgroundWorkerPreferences(ctx).isLocked()
++        if (!uiOnScreen && activeWorker.get() == null && running.isEmpty()) {
++          Log.i(TAG, "Fork #33090: app idle after background run (engines=$engines), exiting process to release engine memory")
+           android.os.Process.killProcess(android.os.Process.myPid())
+         } else {
+-          Log.i(TAG, "Fork #33090: not exiting (engines=$engines, worker=${activeWorker.get() != null}, runningWork=${running.size})")
++          Log.i(TAG, "Fork #33090: not exiting (uiOnScreen=$uiOnScreen, engines=$engines, worker=${activeWorker.get() != null}, runningWork=${running.size})")
+         }
+       } catch (e: Exception) {
+         Log.w(TAG, "Fork #33090: idle-exit check failed, keeping process", e)
+-- 
+2.43.0
+

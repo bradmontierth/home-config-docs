@@ -7,16 +7,27 @@ filling swap and lagging the whole phone. Found with [pixel-monitor](../pixel-mo
 
 ## The change
 
-One patch, `patches/0001-*.patch` (also commit on branch `fork/exit-idle-background-process` in
-`/home/pi/immich-fork`, based on tag `v3.4.2`): after a background run completes, if the app UI is
-not running, no other background worker is active and no WorkManager work is RUNNING (e.g. upload
-tasks), the process exits 15 s later. Nothing touches sync, upload or deletion code.
+Three small commits, `patches/000*.patch` (branch `fork/exit-idle-background-process` in
+`/home/pi/immich-fork`, based on tag `v3.4.2`): 3 s after a background run completes, if the app UI
+is not on screen, no other background worker is active and no WorkManager work is RUNNING (e.g.
+upload tasks), the process kills itself. Nothing touches sync, upload or deletion code.
+
+Lessons from testing on the Pixel (2026-12-10/11):
+- The delay must be < ~10 s: Android freezes a cached process ~10 s after its work ends.
+- "UI engine attached" is the wrong test: after opening the app and pressing Home the UI engine
+  stays attached for hours. Use the BackgroundWorkerPreferences lock (UI on screen) instead.
+- The self-kill is recorded as SIGNALED, so WorkManager does not treat it as a force stop and the
+  next photo cold-starts and uploads (verified). **Swiping Immich away from recents** is recorded
+  as USER_REQUESTED; WorkManager then reschedules everything on the next start and the photo that
+  woke it is missed until the next one (upstream behaviour, Play build too). Don't swipe it away.
 
 ## Build
 
 ```bash
 /home/pi/home_config/immich-fork/build.sh
 # APK: /home/pi/immich-fork/mobile/build/app/outputs/flutter-apk/app-release.apk
+# installed copy kept in /home/pi/immich-fork-build/apks/ (v3 = installed 2026-12-11)
+# update the phone in place (keeps login): adb install -r <apk>
 ```
 
 Everything runs in the `immich-fork-build` Docker image (Flutter 3.47.2, Rust 1.99.1 arm64-android,
@@ -36,7 +47,7 @@ deleted after. **Losing it means fork updates can't install over the current for
 
 ```bash
 cd /home/pi/immich-fork && git fetch --depth 1 origin tag vX.Y.Z && git checkout -b fork/vX.Y.Z vX.Y.Z \
-  && git am /home/pi/home_config/immich-fork/patches/0001-*.patch
+  && git am /home/pi/home_config/immich-fork/patches/000*.patch
 ```
 Then bump the Flutter/Rust pins in the Dockerfile to match that tag's `mobile/mise.toml` and
 `native/crates/native_core_ffi/rust-toolchain.toml`, and rebuild.
