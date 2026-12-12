@@ -70,6 +70,16 @@ telemetry snapshot to the house MQTT broker.
   `unavailable` instead of silently claiming that grid power is healthy.
   Island/contact/voltage/power/alert details are attached as entity
   attributes.
+- **Re-qualification is not an outage (2026-12-11).** `gridOK` also goes false
+  for ~5 minutes while the Powerwall re-qualifies a healthy grid after a
+  firmware update/reboot or an IEEE 1547 trip (`grid_state` =
+  `ISLAND_GridState_Grid_Qualifying`), which sent false "Grid power is out"
+  alerts on 12-08 and 12-11. The `build mqtt sensors` function now reports
+  `off` when `gridOK` is false but the contactor is closed, the connection
+  state is `ISLAND_GridConnected_Connected` and both utility legs read
+  >= 100 V; attribute `grid_requalifying` is true in that case. Missing data
+  keeps the Powerwall's own verdict. Pre-change tab JSON:
+  `/home/pi/backups/nodered-tesla-20261211_193533/`.
 - The Docker Node-RED `Tesla` tab also converts the local
   `backup_reserve_percent` value to MQTT discovery entity
   **`sensor.powerwall_backup_reserve`**. Its retained state topic remains
