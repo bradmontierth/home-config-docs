@@ -89,6 +89,7 @@ import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.platform.LocalConfiguration
 import androidx.compose.ui.unit.dp
+import androidx.compose.ui.unit.sp
 import androidx.core.content.ContextCompat
 import androidx.lifecycle.Lifecycle
 import androidx.lifecycle.LifecycleEventObserver
@@ -139,13 +140,17 @@ private const val SESSION_NOTIFICATION_ID = 4107
 
 class MainActivity : ComponentActivity() {
     private val launchSessionId = mutableStateOf<String?>(null)
+    private val launchShare = mutableStateOf<SharedPayload?>(null)
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         // Only a fresh launch carries a request: a recreated activity gets its
         // original launch intent back, which would replay an old notification
         // tap and jump to that session.
-        if (savedInstanceState == null) launchSessionId.value = intent.homeAgentSessionId()
+        if (savedInstanceState == null) {
+            launchSessionId.value = intent.homeAgentSessionId()
+            launchShare.value = intent.sharedPayload()
+        }
         window.addFlags(WindowManager.LayoutParams.FLAG_KEEP_SCREEN_ON)
         // Edge-to-edge so the keyboard reaches Compose as an inset only. Without
         // it the window shrank for the keyboard AND imePadding() added the same
@@ -164,7 +169,7 @@ class MainActivity : ComponentActivity() {
                 )
             ) {
                 Surface(modifier = Modifier.fillMaxSize(), color = AppBackground) {
-                    HomeAgentApp(launchSessionId)
+                    HomeAgentApp(launchSessionId, launchShare)
                 }
             }
         }
@@ -174,6 +179,7 @@ class MainActivity : ComponentActivity() {
         super.onNewIntent(intent)
         setIntent(intent)
         launchSessionId.value = intent.homeAgentSessionId()
+        intent.sharedPayload()?.let { launchShare.value = it }
     }
 
     override fun onResume() {
@@ -190,6 +196,25 @@ class MainActivity : ComponentActivity() {
 
 private fun Intent.homeAgentSessionId(): String? {
     return getStringExtra(EXTRA_SESSION_ID) ?: getStringExtra(FCM_DATA_SESSION_ID)
+}
+
+
+// Files ShareActivity already uploaded (server paths) plus any shared text.
+data class SharedPayload(val paths: List<String>, val text: String)
+
+
+private fun Intent.sharedPayload(): SharedPayload? {
+    val paths = getStringArrayListExtra(EXTRA_SHARED_PATHS).orEmpty()
+    val text = getStringExtra(EXTRA_SHARED_TEXT).orEmpty()
+    if (paths.isEmpty() && text.isBlank()) return null
+    return SharedPayload(paths, text)
+}
+
+
+fun withAttachments(text: String, paths: List<String>): String {
+    if (paths.isEmpty()) return text
+    val ask = text.ifBlank { "Please look at the attached file${if (paths.size > 1) "s" else ""}." }
+    return ask + "\n\nAttached files (on the Beelink, readable directly):\n" + paths.joinToString("\n") { "- $it" }
 }
 
 
@@ -267,7 +292,7 @@ private val ReasoningOptions = listOf(
 
 
 @Composable
-fun HomeAgentApp(launchSessionId: MutableState<String?>) {
+fun HomeAgentApp(launchSessionId: MutableState<String?>, launchShare: MutableState<SharedPayload?>) {
     val context = LocalContext.current
     val lifecycleOwner = LocalLifecycleOwner.current
     val prefs = remember { context.getSharedPreferences("home-agent", Context.MODE_PRIVATE) }
@@ -310,6 +335,8 @@ fun HomeAgentApp(launchSessionId: MutableState<String?>) {
     var claudeModels by remember { mutableStateOf<List<CodexModel>>(emptyList()) }
     // One composer for both a new task and a reply.
     var draft by remember { mutableStateOf("") }
+    // Inbox paths of shared files; appended to the next message sent.
+    var attachments by remember { mutableStateOf<List<String>>(emptyList()) }
     var terminal by remember { mutableStateOf("") }
     var status by remember { mutableStateOf("Ready") }
     var sessionId by remember { mutableStateOf<String?>(null) }
@@ -853,6 +880,7 @@ fun HomeAgentApp(launchSessionId: MutableState<String?>) {
             if (generation != switchGeneration[0]) return@startSession
             result.onSuccess { id ->
                 draft = ""
+                attachments = emptyList()
                 selectedSessionTitle = text.lineSequence().firstOrNull().orEmpty().take(80)
                 attachSession(id, selectedSessionTitle ?: id)
             }.onFailure {
@@ -863,11 +891,13 @@ fun HomeAgentApp(launchSessionId: MutableState<String?>) {
     }
 
     fun sendDraft() {
-        val text = draft.trim()
-        if (text.isBlank()) return
+        val typed = draft.trim()
+        if (typed.isBlank() && attachments.isEmpty()) return
+        val text = withAttachments(typed, attachments)
         if (hasCurrentSession) {
             resumeOrSend(text)
             draft = ""
+            attachments = emptyList()
         } else {
             startNewSession(text)
         }
@@ -910,6 +940,18 @@ fun HomeAgentApp(launchSessionId: MutableState<String?>) {
             result.onFailure { error ->
                 terminal += "\n[notification warning] FCM registration skipped: ${error.friendlyMessage()}\n"
             }
+        }
+    }
+
+    LaunchedEffect(launchShare.value) {
+        val shared = launchShare.value ?: return@LaunchedEffect
+        launchShare.value = null
+        if (shared.paths.isNotEmpty()) attachments = (attachments + shared.paths).distinct()
+        if (shared.text.isNotBlank()) draft = if (draft.isBlank()) shared.text else "${draft.trimEnd()}\n${shared.text}"
+        status = if (shared.paths.isNotEmpty()) {
+            "${shared.paths.size} file(s) attached: say or type what to do, then Send"
+        } else {
+            "Shared text added to the composer"
         }
     }
 
@@ -1222,6 +1264,14 @@ fun HomeAgentApp(launchSessionId: MutableState<String?>) {
                 onForward = { mediaController?.seekForward() }
             )
 
+            if (attachments.isNotEmpty()) {
+                AttachmentBar(
+                    paths = attachments,
+                    hasSession = hasCurrentSession,
+                    onClear = { attachments = emptyList() }
+                )
+            }
+
             Composer(
                 text = draft,
                 onTextChange = { draft = it },
@@ -1233,7 +1283,7 @@ fun HomeAgentApp(launchSessionId: MutableState<String?>) {
                     hasCurrentSession -> "Send"
                     else -> "Run ${agentLabel(agent)}"
                 },
-                sendEnabled = draft.isNotBlank() && gatewayUrl.isNotBlank() && !isSubmittingSession,
+                sendEnabled = (draft.isNotBlank() || attachments.isNotEmpty()) && gatewayUrl.isNotBlank() && !isSubmittingSession,
                 onMic = {
                     if (!isTranscribing) {
                         if (recorderState.isRecording.value) finishRecording() else startRecording()
@@ -2325,6 +2375,35 @@ fun ActionRow(
                 }
             }
         }
+    }
+}
+
+
+@Composable
+fun AttachmentBar(paths: List<String>, hasSession: Boolean, onClear: () -> Unit) {
+    Row(
+        modifier = Modifier
+            .fillMaxWidth()
+            .background(Accent, RoundedCornerShape(10.dp))
+            .padding(start = 12.dp, top = 6.dp, bottom = 6.dp, end = 4.dp),
+        verticalAlignment = Alignment.CenterVertically
+    ) {
+        Column(modifier = Modifier.weight(1f)) {
+            Text(
+                text = "\uD83D\uDCCE " + paths.joinToString(", ") { it.substringAfterLast('/') },
+                color = PrimaryDark,
+                fontWeight = FontWeight.SemiBold,
+                fontSize = 14.sp,
+                maxLines = 2,
+                overflow = TextOverflow.Ellipsis
+            )
+            Text(
+                text = if (hasSession) "Sent with your next message to this session" else "Sent with your next message (new session)",
+                color = Muted,
+                fontSize = 12.sp
+            )
+        }
+        TextButton(onClick = onClear) { Text("Remove", color = Danger) }
     }
 }
 
