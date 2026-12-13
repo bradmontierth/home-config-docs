@@ -234,13 +234,20 @@ This means:
 Speaker behavior for production `cry` and `awake` alerts:
 
 ```text
-Message: Claire is up. Awake detected.
+Message (awake): Claire is up. <next phrase from a rotating list in compose pushover>
 Message: Claire is up. Crying detected.
 Voice: fast:doorbell
 Loft target: media_player.loft through the existing Amp Speakers subflow
 Kitchen target: media_player.squeezeplay_e4_5f_01_67_1e_56 through HA tts.speak
 Loft volume: 50
 ```
+
+Since 2026-12-13 the spoken `awake` line goes through a list in order (`Ready to party.`,
+`Let the chaos resume.`, `Destruction is imminent.`, `Nap time is over, people.`,
+`The tiny boss is back online.`, `Hide the snacks.`). The index is kept in node context
+`awakePhraseIdx` (memory-only, restarts at #1 when Node-RED restarts). The Pushover text
+stays `Awake detected at <time>`; `cry` is unchanged. Pre-change tab backup:
+`.local/bmtab-backup-20261213.json`.
 
 The loft path uses the reusable `Amp Speakers` subflow
 `subflow:e711d48f74f78209`, which calls Music Assistant directly, ungroups the
