@@ -9,6 +9,7 @@ services:
       HOME_AGENT_SESSION_ROOT: /home/pi/home_config/home-agent/sessions
       HOME_AGENT_RUNNER_URL: http://127.0.0.1:8766
       HOME_AGENT_PARAKEET_URL: http://192.168.10.187:8090
+      HOME_AGENT_INBOX_ROOT: /home/pi/inbox
       # Set this before exposing the service to normal LAN use.
       # HOME_AGENT_TOKEN: change-me
       # Optional FCM push notifications for the Android app.
@@ -19,4 +20,6 @@ services:
       - /home/pi/home_config/home-agent/sessions:/home/pi/home_config/home-agent/sessions
       - /home/pi/home_config/home-agent-android/app/build/outputs/apk/debug:/home/pi/home_config/home-agent-android/app/build/outputs/apk/debug:ro
       - /home/pi/cecret_lake/home-agent:/home/pi/cecret_lake/home-agent:ro
+      # Phone/browser uploads (/upload); agent sessions read them on the host.
+      - /home/pi/inbox:/home/pi/inbox
     restart: unless-stopped

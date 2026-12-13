@@ -1,0 +1,80 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <title>Home Agent · Files</title>
+    <link rel="stylesheet" href="/static/styles.css" />
+    <style>
+      .up-shell { width: min(720px, 100%); margin: 0 auto; padding: max(14px, env(safe-area-inset-top)) 14px 28px; display: grid; gap: 14px; }
+      .up-card { background: var(--panel); border: 1px solid var(--line); border-radius: 10px; padding: 14px; display: grid; gap: 10px; }
+      .up-card h2 { margin: 0; font-size: 1rem; }
+      .up-muted { color: var(--muted); font-size: 0.9rem; margin: 0; }
+      .drop { border: 2px dashed var(--line); border-radius: 10px; padding: 22px 12px; text-align: center; color: var(--muted); }
+      .drop.over { border-color: var(--blue); color: var(--text); }
+      .drop strong { display: block; color: var(--text); font-size: 1.05rem; margin-bottom: 4px; }
+      .primary { background: var(--accent); border-color: var(--accent-dark); font-weight: 600; }
+      .row { display: flex; gap: 8px; flex-wrap: wrap; align-items: center; }
+      .row > * { flex: 1 1 auto; }
+      .file { display: grid; grid-template-columns: auto 1fr auto; gap: 10px; align-items: center; padding: 8px 0; border-top: 1px solid var(--line); }
+      .file:first-child { border-top: 0; }
+      .file input { width: 22px; height: 22px; }
+      .file .name { overflow-wrap: anywhere; }
+      .file .meta { color: var(--muted); font-size: 0.8rem; }
+      .file button { min-height: 36px; padding: 0 10px; font-size: 0.85rem; }
+      textarea, select { width: 100%; background: var(--panel-2); color: var(--text); border: 1px solid var(--line); border-radius: 8px; padding: 10px; font: inherit; }
+      select { min-height: 44px; }
+      progress { width: 100%; height: 10px; }
+      #msg:empty { display: none; }
+      #msg { margin: 0; }
+      #msg.err { color: var(--accent); }
+      #msg.ok { color: var(--green); }
+      a { color: var(--blue); }
+    </style>
+  </head>
+  <body>
+    <main class="up-shell">
+      <section class="topbar">
+        <div>
+          <h1>Send files to the agent</h1>
+          <p class="up-muted">Saved to <code>/home/pi/inbox/&lt;date&gt;/</code> on the Beelink · kept 60 days</p>
+        </div>
+        <div class="topbar-actions"><a id="homeLink" class="button-link" href="/">Agent</a></div>
+      </section>
+
+      <section class="up-card">
+        <label class="drop" id="drop">
+          <strong>Choose files</strong>
+          PDF, photos, anything up to 100 MB each
+          <input id="picker" type="file" multiple hidden />
+        </label>
+        <progress id="bar" max="100" value="0" hidden></progress>
+        <p id="msg"></p>
+      </section>
+
+      <section class="up-card">
+        <h2>Files <span class="up-muted" id="count"></span></h2>
+        <p class="up-muted">Ticked files are attached to the session you start below.</p>
+        <div id="files"></div>
+      </section>
+
+      <section class="up-card">
+        <h2>Start a session with these files</h2>
+        <textarea id="ask" rows="4" placeholder="What should the agent do with them? e.g. Analyse this floor plan and…"></textarea>
+        <div class="row">
+          <select id="agent">
+            <option value="claude" selected>Claude</option>
+            <option value="codex">Codex</option>
+          </select>
+          <select id="mode">
+            <option value="quick" selected>Quick</option>
+            <option value="deep">Deep work</option>
+          </select>
+        </div>
+        <button id="start" class="primary" type="button" disabled>Start session</button>
+        <p class="up-muted">The session appears in the Home Agent app. You can also copy a path into any session you already have open.</p>
+      </section>
+    </main>
+    <script src="/static/upload.js"></script>
+  </body>
+</html>

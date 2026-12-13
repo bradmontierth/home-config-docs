@@ -49,6 +49,10 @@ ANDROID_APK_PATH = Path(
 )
 ALLOWED_REASONING_EFFORTS = {"low", "medium", "high", "xhigh"}
 NOTIFICATION_CHANNEL_ID = "home_agent_sessions"
+INBOX_ROOT = Path(os.environ.get("HOME_AGENT_INBOX_ROOT", "/home/pi/inbox"))
+INBOX_MAX_BYTES = int(os.environ.get("HOME_AGENT_INBOX_MAX_MB", "100")) * 1024 * 1024
+INBOX_RETENTION_DAYS = int(os.environ.get("HOME_AGENT_INBOX_RETENTION_DAYS", "60"))
+INBOX_DAY_RE = re.compile(r"^\d{4}-\d{2}-\d{2}$")
 
 
 app = FastAPI(title=APP_NAME)
@@ -1208,6 +1212,108 @@ async def stop_session(request: Request, session_id: str) -> dict:
     if response.status_code >= 400:
         raise HTTPException(status_code=502, detail=response.text)
     return response.json()
+
+
+# --- File inbox: phone/browser uploads an agent session can read -------------
+
+
+def safe_filename(name: str) -> str:
+    base = Path(str(name or "").replace("\\", "/")).name.strip()
+    base = re.sub(r"[^A-Za-z0-9._ -]+", "_", base).strip(" .")
+    base = re.sub(r"\s+", " ", base)
+    if not base:
+        base = "upload"
+    stem, suffix = os.path.splitext(base)
+    return stem[:100] + suffix[:16]
+
+
+def unique_path(directory: Path, name: str) -> Path:
+    candidate = directory / name
+    stem, suffix = os.path.splitext(name)
+    n = 2
+    while candidate.exists():
+        candidate = directory / f"{stem}-{n}{suffix}"
+        n += 1
+    return candidate
+
+
+def prune_inbox() -> None:
+    cutoff = time.time() - INBOX_RETENTION_DAYS * 86400
+    try:
+        days = list(INBOX_ROOT.iterdir())
+    except OSError:
+        return
+    for day in days:
+        if not (day.is_dir() and INBOX_DAY_RE.match(day.name)):
+            continue
+        try:
+            if time.mktime(time.strptime(day.name, "%Y-%m-%d")) < cutoff:
+                shutil.rmtree(day)
+                LOGGER.info("inbox: pruned %s", day)
+        except (OSError, ValueError):
+            LOGGER.exception("inbox: prune failed for %s", day)
+
+
+def inbox_entry(path: Path) -> dict:
+    stat = path.stat()
+    return {
+        "name": path.name,
+        "path": str(path),
+        "size": stat.st_size,
+        "modified": int(stat.st_mtime),
+    }
+
+
+@app.get("/upload", response_class=HTMLResponse)
+async def upload_page(request: Request) -> FileResponse:
+    require_token(request)
+    return FileResponse(STATIC_DIR / "upload.html")
+
+
+@app.post("/api/uploads")
+async def upload_files(request: Request, files: list[UploadFile] = File(...)) -> dict:
+    require_token(request)
+    if not files:
+        raise HTTPException(status_code=400, detail="no files")
+    prune_inbox()
+    day_dir = INBOX_ROOT / time.strftime("%Y-%m-%d")
+    day_dir.mkdir(parents=True, exist_ok=True)
+    saved: list[dict] = []
+    for upload in files:
+        target = unique_path(day_dir, safe_filename(upload.filename or "upload"))
+        size = 0
+        try:
+            with target.open("xb") as out:
+                while chunk := await upload.read(1024 * 1024):
+                    size += len(chunk)
+                    if size > INBOX_MAX_BYTES:
+                        raise HTTPException(
+                            status_code=413,
+                            detail=f"{upload.filename}: over {INBOX_MAX_BYTES // (1024 * 1024)} MB",
+                        )
+                    out.write(chunk)
+        except BaseException:
+            target.unlink(missing_ok=True)
+            raise
+        LOGGER.info("inbox: saved %s (%d bytes)", target, size)
+        saved.append(inbox_entry(target))
+    return {"ok": True, "files": saved}
+
+
+@app.get("/api/uploads")
+async def list_uploads(request: Request, days: int = 14) -> dict:
+    require_token(request)
+    cutoff = time.time() - max(1, min(days, 365)) * 86400
+    entries: list[dict] = []
+    if INBOX_ROOT.is_dir():
+        for day in INBOX_ROOT.iterdir():
+            if not (day.is_dir() and INBOX_DAY_RE.match(day.name)):
+                continue
+            for path in day.iterdir():
+                if path.is_file() and path.stat().st_mtime >= cutoff:
+                    entries.append(inbox_entry(path))
+    entries.sort(key=lambda e: e["modified"], reverse=True)
+    return {"root": str(INBOX_ROOT), "files": entries[:200]}
 
 
 @app.websocket("/ws/sessions/{session_id}")
