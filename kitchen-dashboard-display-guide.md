@@ -153,6 +153,15 @@ sync (then unmute in viewer.html and add
 lands on the dashboard overlay, not inside the iframe, so the iframe has no
 user activation of its own and unmuted play() is otherwise rejected).
 
+Slideshow full screen (2026-12-14): a tap or voice ("play the video", "play
+the picture", "make the picture big"; "make the picture small" shrinks it) makes
+it full screen. It returns to the corner after 10 min idle, and that timer is
+held while a video plays. Ending a video no longer shrinks the tile. The voice
+command is `slideshow_play` (orchestrator `slideshow.py`, kitchen/family-room
+mics only, silent turn). The viewer page is served `no-cache` and the iframe src
+gets a per-load `?v=` because the kiosk once kept a stale cached viewer across
+a relaunch.
+
 For live debugging, add `--remote-debugging-port=9222` (localhost-only on
 display-pi; tunnel with `ssh -f -N -L 9223:127.0.0.1:9222 display-pi`). A CDP
 driver that can evaluate JS and dispatch real touch taps/swipes lives in the
