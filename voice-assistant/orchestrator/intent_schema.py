@@ -9,7 +9,7 @@ INTENTS = (
     "sports", "weather", "time_query", "business_hours", "place_search",
     "home_control", "cover_set", "climate_set", "home_status", "nap_status",
     "broadcast", "find_phone", "show_camera", "close_camera",
-    "animal_sound", "ask", "show_answer", "unclear", "none",
+    "animal_sound", "slideshow_play", "ask", "show_answer", "unclear", "none",
 )
 
 # Optional fields let the model omit unused slots. Null remains valid for an

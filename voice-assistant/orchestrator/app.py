@@ -31,6 +31,7 @@ from fastapi import Body, FastAPI, HTTPException, Request
 from fastapi.responses import FileResponse
 
 from . import animals as animals_mod
+from . import slideshow as slideshow_mod
 from . import answers as answers_mod
 from . import ask as ask_mod
 from . import climate as climate_mod
@@ -611,6 +612,10 @@ def _summarize_turn(intent: str, result: dict) -> str:
         return f"you broadcast {parsed.get('query')!r} to {b['spoken']}"
     if intent == "animal_sound":
         return f"you played the {result.get("animal") or parsed.get("animal")} animal video on the kitchen display"
+    if intent == "slideshow_play":
+        return ("you shrank the kitchen slideshow back to the corner"
+                if result.get("slideshow_action") == "small"
+                else "you played the kitchen slideshow picture full screen")
     if intent == "show_camera" and result.get("camera"):
         # Worth a real summary rather than the generic tail: it is what lets a
         # follow-up "close it" resolve to the camera and not the music.
@@ -1500,6 +1505,16 @@ async def handle_command(command: str, followup: bool = False,
                     result.update(closed)
                     return await _finalize(result, intent)
             result.update(await animals_mod.handle(parsed.get("animal")))
+
+    elif intent == "slideshow_play":
+        # Same one-display gate as cameras/animals. A camera is a VLC window
+        # above Chromium, so it would hide the enlarged slideshow: close it.
+        if not events.on_dashboard(_CUR_SAT.get()):
+            result.update(ok=False, response="That's only on the kitchen display.")
+        else:
+            if parsed.get("query") != "small" and await camera_mod.is_open():
+                await camera_mod.handle_close()
+            result.update(await slideshow_mod.handle(parsed.get("query")))
 
     elif intent == "show_camera":
         # There is one display and it is in the kitchen, so this is gated the

@@ -14,6 +14,7 @@ import re
 from . import camera, clients, climate, clock, config, covers, home_status, moon, nap_status, sun, zones
 from .intent_schema import INTENTS
 from . import animals
+from . import slideshow
 
 log = logging.getLogger("orchestrator.intent")
 
@@ -281,6 +282,10 @@ Rules:
   A bare "pause" or "stop" with no object is music_control too (timers get cancelled, not stopped).
 - music_query = asking about the current song: "what's playing", "what song is this", "who sings this".
 - animal_sound = play an animal sound/video: "what sound does a lion make", "let me hear an elephant", "show me a frog croaking". Set animal to the singular animal name. The current catalog is supplied below; preserve other names so the handler can explain missing clips. Questions about WHY animals make sounds stay ask.
+- slideshow_play = play or enlarge the family photo/video slideshow on the kitchen display: "play the
+  video", "play the picture", "can we watch the video in the corner", "make the picture big". Set query
+  to "play", or "small" for "make the picture small". Not for music ("play some music") and not for
+  a child's camera ("show me Simon").
 - show_camera = put a CHILD's camera on the kitchen display: "show me Simon", "show me Claire",
   "pull up Simon's camera", "let me see Claire", "put Simon's room on the screen", "check on
   Claire", "I want to see Simon". Set camera_target to "simon" or "claire". Only these two
@@ -1346,6 +1351,10 @@ def fast_parse(command: str) -> dict | None:
     animal = animals.fast_parse(text)
     if animal:
         return _validate(animal)
+
+    show = slideshow.parse(text)
+    if show:
+        return _validate(show)
 
     set_to = fast_parse_timer_set_to(text)
     if set_to is not None:
