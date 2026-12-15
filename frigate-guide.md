@@ -402,7 +402,13 @@ at the door!" after 6.5 s. Before 2026-11-29 the primary was OpenRouter
 
 ### Doorbell alert mute ("Disable doorbell alerts?")
 
-The phone-notification "Disable" action turns on `input_boolean.disable_doorbell_alerts` (auto-off after 1 hour, Blue Iris tab). Turning it on also sets BI profile 3 / global `cameraProfile=3`, but `cameraProfile` is NOT a reliable mute: the Day/Evening mode change, Away Presence, Bedtime Routine, the front-door 5-min revert and the 60-s BI profile poll all rewrite it. On 2026-10-01 the 19:00 Day→Evening change reset it to 1 mid-mute and three visitor alerts leaked. Since then the Doorbell tab (`44288ef567552e5a`) checks the boolean itself (`doorbell_alert_disable_flag_state_v1` → `doorbell_alert_disable_flag_switch_v1`, passes unless state is `on`, so HA-unavailable fails open) before the `cameraProfile` "1 and 2" switch. The package-at-door branch is not gated by it.
+The phone-notification "Disable" action turns on `input_boolean.disable_doorbell_alerts` (auto-off after 4 hours, Blue Iris tab). Turning it on also sets BI profile 3 / global `cameraProfile=3`, but `cameraProfile` is NOT a reliable mute: the Day/Evening mode change, Away Presence, Bedtime Routine, the front-door 5-min revert and the 60-s BI profile poll all rewrite it. On 2026-10-01 the 19:00 Day→Evening change reset it to 1 mid-mute and three visitor alerts leaked. Since then the Doorbell tab (`44288ef567552e5a`) checks the boolean itself (`doorbell_alert_disable_flag_state_v1` → `doorbell_alert_disable_flag_switch_v1`, passes unless state is `on`, so HA-unavailable fails open) before the `cameraProfile` "1 and 2" switch. The package-at-door branch is not gated by it.
+
+**Roasting Mode (2026-12-15).** Node-RED tab `Roasting Mode` (`14baa4eabd6603e0`) turns on
+`disable_doorbell_alerts` (which also pauses the front-door 5-min auto-lock, Locks tab) and
+`disable_doorbell_chatty` from coffee-roaster preheat (`sensor.bullet_r2_state`) until 10 min
+after the drop; a back-to-back preheat/roast keeps it going, 4 h cap. It only releases switches
+it turned on itself. State: flow context `roasting_mode`. To stop it, disable the tab.
 
 **`cameraProfile` no longer involves Blue Iris (2026-10-06).** It is Node-RED's own
 flag: 1/2 = normal, 3 = doorbell and package alerts quiet. Writers: the Blue Iris tab
