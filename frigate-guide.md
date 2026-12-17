@@ -417,6 +417,8 @@ Code `/home/pi/doorbell_tts` (container `doorbell-tts-shim`, :8092); trigger = N
 - Offline replay of a recording, no sound: run the image with `MIC_FILE=... DRY_SPEAK=1 CONVO_PUSHOVER=0`.
 - Test mode: `http://192.168.10.217:1880/doorbell-test` (10 min, then off by itself) skips the
   front-door hold, the 3 min cooldown and the VLM wait. Step off the doormat and back on to retrigger.
+  The page also shows the live state: doormat zone, why a trigger was blocked, phase, speech meter and
+  a turn log (from `/doorbell-test/status` in Node-RED and `:8092/debug` in the shim).
 - Rollback: image `doorbell-tts-shim:rollback-20261216` + `.env.bak-20261216`.
 
 ### Doorbell alert mute ("Disable doorbell alerts?")
