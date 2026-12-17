@@ -21,6 +21,11 @@ this runs as the pi user (systemd user unit) and listens on 127.0.0.1 only
            or {"ok": false, "error": ...}. No tools. Own warm spare, so the
            doorbell (Node-RED Doorbell tab, 2026-11-29) never evicts the ask
            spare. Models: VISION_MODELS (Fable 5.2 low -> Haiku 5.5 low).
+    POST /doorbell  same request and NDJSON stream as /ask, for the talking
+        doorbell (doorbell_tts shim, 2026-12-16). No tools, short timeouts, and
+        its own TWO warm spares: turns come seconds apart, and a visitor who
+        resumes talking cancels one answer and starts the next at once.
+        Models: DOORBELL_MODELS (Opus 5.5 low -> Haiku 5.5 low).
     GET  /health
 
 Speed: one process per request, but pre-spawned. A SPARE process sits idle
@@ -71,6 +76,13 @@ VISION_MODELS = [tuple(m.split(":")) for m in os.getenv(
     "VISION_MODELS", "claude-fable-5-2:low,claude-haiku-5-5:low").split(",")]
 VISION_FIRST_TEXT_TIMEOUT_S = float(os.getenv("VISION_FIRST_TEXT_TIMEOUT_S", "5"))
 VISION_TOTAL_TIMEOUT_S = float(os.getenv("VISION_TOTAL_TIMEOUT_S", "10"))
+
+# Doorbell lane: a visitor is standing there, so give up fast (the shim then
+# uses its local Qwen fallback).
+DOORBELL_MODELS = [tuple(m.split(":")) for m in os.getenv(
+    "DOORBELL_MODELS", "claude-opus-5-5:low,claude-haiku-5-5:low").split(",")]
+DOORBELL_FIRST_TEXT_TIMEOUT_S = float(os.getenv("DOORBELL_FIRST_TEXT_TIMEOUT_S", "4"))
+DOORBELL_TOTAL_TIMEOUT_S = float(os.getenv("DOORBELL_TOTAL_TIMEOUT_S", "8"))
 
 CWD = STATE_DIR / "cwd"
 PROMPT_FILE = STATE_DIR / "system-prompt.txt"
@@ -191,14 +203,16 @@ class Proc:
 
 
 class Pool:
-    """One warm spare of the primary model, re-armed after every take."""
+    """Warm spares of the primary model (one by default), re-armed after every take."""
 
-    def __init__(self, models=None, prompt_file: Path = PROMPT_FILE, **proc_kw):
+    def __init__(self, models=None, prompt_file: Path = PROMPT_FILE, spares: int = 1,
+                 **proc_kw):
         self.models = models or MODELS
         self.prompt_file = prompt_file
+        self.want = spares
         self.proc_kw = proc_kw          # tools / timeouts passed to every Proc
         self.lock = threading.Lock()
-        self.spare: Proc | None = None
+        self.spares: list[Proc] = []    # oldest first
         self.system = prompt_file.read_text() if prompt_file.exists() else None
         self.stats = {"requests": 0, "warm_hits": 0, "fallbacks": 0, "errors": 0,
                       "last": None}
@@ -207,14 +221,21 @@ class Pool:
         threading.Thread(target=self._keeper, daemon=True).start()
 
     def _arm(self):
-        """Start a fresh spare (lock held or startup). Never raises."""
+        """Top up the spares (lock held or startup). Never raises."""
         try:
-            model, effort = self.models[0]
-            self.spare = Proc(model, effort, self.system, **self.proc_kw)
-            log.info("spare armed: %s %s (%s)", model, effort, self.prompt_file.name)
+            while len(self.spares) < self.want:
+                model, effort = self.models[0]
+                self.spares.append(Proc(model, effort, self.system, **self.proc_kw))
+                log.info("spare armed: %s %s (%s)", model, effort, self.prompt_file.name)
         except Exception as exc:  # noqa: BLE001
-            self.spare = None
             log.warning("spare spawn failed: %s", exc)
+
+    def _drop(self, keep=lambda s: False):
+        """Kill every spare that `keep` rejects (lock held)."""
+        for s in self.spares:
+            if not keep(s):
+                s.kill()
+        self.spares = [s for s in self.spares if keep(s)]
 
     def _keeper(self):
         while True:
@@ -222,48 +243,43 @@ class Pool:
             with self.lock:
                 if not self.system:
                     continue
-                s = self.spare
-                if s is None or not s.alive() or s.age() > SPARE_MAX_AGE_S:
-                    if s is not None:
-                        s.kill()
-                    self._arm()
+                self._drop(lambda s: s.alive() and s.age() <= SPARE_MAX_AGE_S)
+                self._arm()
 
     def take(self, system: str) -> tuple[Proc, bool]:
-        """A process for the primary model with this system prompt: the warm
-        spare when it matches, else a cold one. Re-arms the spare either way."""
+        """A process for the primary model with this system prompt: the oldest
+        warm spare when it matches, else a cold one. Re-arms either way."""
         with self.lock:
             if system != self.system:
                 self.system = system
                 self.prompt_file.write_text(system)
-                if self.spare is not None:
-                    self.spare.kill()
-                    self.spare = None
-                log.info("system prompt changed (%d chars) -> spare rebuilt", len(system))
-            s, warm = self.spare, False
-            if s is not None and s.alive() and s.system == system:
-                warm = True
-            else:
-                if s is not None:
-                    s.kill()
-                s = self.new_proc(0, system)
-            self.spare = None
+                self._drop()
+                log.info("system prompt changed (%d chars) -> spares rebuilt", len(system))
+            self._drop(lambda s: s.alive() and s.system == system)
+            warm = bool(self.spares)
+            s = self.spares.pop(0) if warm else self.new_proc(0, system)
             self._arm()
             return s, warm
+
+    def kill_spares(self):
+        self._drop()
 
     def new_proc(self, i: int, system: str) -> Proc:
         model, effort = self.models[i]
         return Proc(model, effort, system, **self.proc_kw)
 
     def health(self) -> dict:
-        s = self.spare
+        s = self.spares[0] if self.spares else None
         return {"models": [":".join(m) for m in self.models],
                 "spare": None if s is None else {
                     "model": s.model, "alive": s.alive(), "age_s": round(s.age())},
+                "spares": len(self.spares),
                 "system_prompt_chars": len(self.system or ""), **self.stats}
 
 
 POOL: Pool | None = None
 VISION: Pool | None = None
+DOORBELL: Pool | None = None
 
 
 def answer(system: str, prompt, pool: Pool | None = None):
@@ -339,12 +355,13 @@ class Handler(BaseHTTPRequestHandler):
     def do_GET(self):
         if self.path != "/health":
             return self._json(404, {"error": "not found"})
-        self._json(200, {"ok": True, **POOL.health(), "vision": VISION.health()})
+        self._json(200, {"ok": True, **POOL.health(), "vision": VISION.health(),
+                         "doorbell": DOORBELL.health()})
 
     def do_POST(self):
         if self.path == "/vision":
             return self._vision()
-        if self.path != "/ask":
+        if self.path not in ("/ask", "/doorbell"):
             return self._json(404, {"error": "not found"})
         try:
             n = int(self.headers.get("Content-Length") or 0)
@@ -358,7 +375,7 @@ class Handler(BaseHTTPRequestHandler):
         self.send_header("Content-Type", "application/x-ndjson")
         self.send_header("Cache-Control", "no-store")
         self.end_headers()
-        gen = answer(system, prompt)
+        gen = answer(system, prompt, DOORBELL if self.path == "/doorbell" else POOL)
         try:
             for ev in gen:
                 self.wfile.write((json.dumps(ev) + "\n").encode())
@@ -386,7 +403,7 @@ class Handler(BaseHTTPRequestHandler):
 
 
 def main():
-    global POOL, VISION
+    global POOL, VISION, DOORBELL
     logging.basicConfig(level=logging.INFO,
                         format="%(asctime)s %(levelname)s %(name)s %(message)s")
     CWD.mkdir(parents=True, exist_ok=True)
@@ -394,13 +411,16 @@ def main():
     VISION = Pool(VISION_MODELS, STATE_DIR / "vision-system-prompt.txt", tools="",
                   first_timeout=VISION_FIRST_TEXT_TIMEOUT_S,
                   total_timeout=VISION_TOTAL_TIMEOUT_S)
+    DOORBELL = Pool(DOORBELL_MODELS, STATE_DIR / "doorbell-system-prompt.txt", spares=2,
+                    tools="", first_timeout=DOORBELL_FIRST_TEXT_TIMEOUT_S,
+                    total_timeout=DOORBELL_TOTAL_TIMEOUT_S)
 
     def stop(*_):
         # Don't leave the idle spare behind (systemd would reap it with the
         # cgroup; a hand-started copy would not).
-        for pool in (POOL, VISION):
-            if pool is not None and pool.spare is not None:
-                pool.spare.kill()
+        for pool in (POOL, VISION, DOORBELL):
+            if pool is not None:
+                pool.kill_spares()
         raise SystemExit(0)
 
     signal.signal(signal.SIGTERM, stop)

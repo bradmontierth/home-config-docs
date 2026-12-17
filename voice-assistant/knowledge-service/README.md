@@ -69,3 +69,9 @@ Sonnet 5.5 low spoke a search-tool note aloud; Haiku 5.5 got the follow-up wrong
 
 It shares the subscription's rate limits with interactive Claude Code use.
 A limit hit shows up as `fallbacks` (Opus answered) or `errors` in `/health`.
+
+## Doorbell lane (2026-12-16)
+
+`POST /doorbell` takes the same request and returns the same stream as `/ask`, for the talking
+doorbell (`/home/pi/doorbell_tts`). No tools, `DOORBELL_MODELS` (Opus 5.5 low -> Haiku 5.5 low),
+two warm spares, 4 s / 8 s timeouts.

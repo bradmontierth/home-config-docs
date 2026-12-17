@@ -400,6 +400,23 @@ at the door!" after 6.5 s. Before 2026-11-29 the primary was OpenRouter
 `Claude Response` / `Claude Error` (older runs: `OpenRouter ...`). Note
 `flow_runs` epoch times are UTC.
 
+### Talking doorbell (rebuilt 2026-12-16)
+
+Code `/home/pi/doorbell_tts` (container `doorbell-tts-shim`, :8092); trigger = Node-RED tab
+"Doorbell Converse Trigger". Replies come from Claude through `claude-knowledge`
+`POST :8816/doorbell` (Opus 5.5 low -> Haiku 5.5 low, two warm spares), with local Qwen as fallback.
+
+- The doorbell is FULL duplex (firmware TalkAbility = FDX; mic measured live while speaking). Its
+  own voice leaks into the mic for only the first ~1 s of a clip. Mic lag over RTSP is ~0.3 s. The
+  old "2.5 s inherent RTSP latency" was ffmpeg probing plus reopening the stream every turn;
+  HTTP-FLV opens slower than RTSP.
+- One mic stream stays open per visit. Silero VAD (`shim/mic.py`) replaced webrtcvad, which scored
+  porch noise as speech. 450 ms of quiet ends a turn; talking again cancels the pending answer.
+- The system prompt must stay static (warm spares hold it); per-visit facts go in `_visit_prompt`.
+- Each turn logs `response N.NNs` = visitor's last word to our first: `docker logs doorbell-tts-shim`.
+- Offline replay of a recording, no sound: run the image with `MIC_FILE=... DRY_SPEAK=1 CONVO_PUSHOVER=0`.
+- Rollback: image `doorbell-tts-shim:rollback-20261216` + `.env.bak-20261216`.
+
 ### Doorbell alert mute ("Disable doorbell alerts?")
 
 The phone-notification "Disable" action turns on `input_boolean.disable_doorbell_alerts` (auto-off after 4 hours, Blue Iris tab). Turning it on also sets BI profile 3 / global `cameraProfile=3`, but `cameraProfile` is NOT a reliable mute: the Day/Evening mode change, Away Presence, Bedtime Routine, the front-door 5-min revert and the 60-s BI profile poll all rewrite it. On 2026-10-01 the 19:00 Day→Evening change reset it to 1 mid-mute and three visitor alerts leaked. Since then the Doorbell tab (`44288ef567552e5a`) checks the boolean itself (`doorbell_alert_disable_flag_state_v1` → `doorbell_alert_disable_flag_switch_v1`, passes unless state is `on`, so HA-unavailable fails open) before the `cameraProfile` "1 and 2" switch. The package-at-door branch is not gated by it.
