@@ -415,6 +415,8 @@ Code `/home/pi/doorbell_tts` (container `doorbell-tts-shim`, :8092); trigger = N
 - The system prompt must stay static (warm spares hold it); per-visit facts go in `_visit_prompt`.
 - Each turn logs `response N.NNs` = visitor's last word to our first: `docker logs doorbell-tts-shim`.
 - Offline replay of a recording, no sound: run the image with `MIC_FILE=... DRY_SPEAK=1 CONVO_PUSHOVER=0`.
+- Test mode: `http://192.168.10.217:1880/doorbell-test` (10 min, then off by itself) skips the
+  front-door hold, the 3 min cooldown and the VLM wait. Step off the doormat and back on to retrigger.
 - Rollback: image `doorbell-tts-shim:rollback-20261216` + `.env.bak-20261216`.
 
 ### Doorbell alert mute ("Disable doorbell alerts?")
