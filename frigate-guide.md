@@ -410,6 +410,7 @@ Code `/home/pi/doorbell_tts` (container `doorbell-tts-shim`, :8092); trigger = N
   own voice leaks into the mic for only the first ~1 s of a clip. Mic lag over RTSP is ~0.3 s. The
   old "2.5 s inherent RTSP latency" was ffmpeg probing plus reopening the stream every turn;
   HTTP-FLV opens slower than RTSP.
+- The doorbell silently drops a clip sent 0.2 s after the previous one ended; `CLIP_GAP_S` (1.0) prevents it.
 - One mic stream stays open per visit. Silero VAD (`shim/mic.py`) replaced webrtcvad, which scored
   porch noise as speech. 450 ms of quiet ends a turn; talking again cancels the pending answer.
 - The system prompt must stay static (warm spares hold it); per-visit facts go in `_visit_prompt`.
