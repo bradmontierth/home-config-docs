@@ -417,6 +417,9 @@ Code `/home/pi/doorbell_tts` (container `doorbell-tts-shim`, :8092); trigger = N
   before the next clip (`CUT_GAP_S`). Whether clips play sooner after a cut is unproven: the doorbell's
   own mic can't confirm playback, a person has to listen. One always-open speaker channel (go2rtc
   pulling an endless mu-law WAV over HTTP) connects, but nobody has confirmed it is audible.
+- Turn-taking: Claude answers `<wait>` to a sentence that breaks off, and we then listen up to 3 s
+  (`UNFINISHED_WAIT_S`) for the rest. Talking over a reply within 2 s of its start (`REJOIN_S`)
+  withdraws it and joins both halves of what the visitor said.
 - One mic stream stays open per visit. Silero VAD (`shim/mic.py`) replaced webrtcvad, which scored
   porch noise as speech. 450 ms of quiet ends a turn; talking again cancels the pending answer.
 - The system prompt must stay static (warm spares hold it); per-visit facts go in `_visit_prompt`.
