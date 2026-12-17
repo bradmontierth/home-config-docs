@@ -411,6 +411,12 @@ Code `/home/pi/doorbell_tts` (container `doorbell-tts-shim`, :8092); trigger = N
   old "2.5 s inherent RTSP latency" was ffmpeg probing plus reopening the stream every turn;
   HTTP-FLV opens slower than RTSP.
 - The doorbell silently drops a clip sent 0.2 s after the previous one ended; `CLIP_GAP_S` (1.0) prevents it.
+- Echo: a faint trace of its own voice (~25 RMS) survives the doorbell's canceller and transcribes as
+  words. Until 1 s after our last word, speech must also be visitor-loud (`ECHO_RMS` in `mic.py`).
+- Interruptions: loud clear speech over a line cuts it off (go2rtc POST with empty `src`), then 2 s
+  before the next clip (`CUT_GAP_S`). Whether clips play sooner after a cut is unproven: the doorbell's
+  own mic can't confirm playback, a person has to listen. One always-open speaker channel (go2rtc
+  pulling an endless mu-law WAV over HTTP) connects, but nobody has confirmed it is audible.
 - One mic stream stays open per visit. Silero VAD (`shim/mic.py`) replaced webrtcvad, which scored
   porch noise as speech. 450 ms of quiet ends a turn; talking again cancels the pending answer.
 - The system prompt must stay static (warm spares hold it); per-visit facts go in `_visit_prompt`.
