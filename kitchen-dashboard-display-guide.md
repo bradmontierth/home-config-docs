@@ -162,6 +162,12 @@ mics only, silent turn). The viewer page is served `no-cache` and the iframe src
 gets a per-load `?v=` because the kiosk once kept a stale cached viewer across
 a relaunch.
 
+Slideshow videos on/off (2026-12-18): toggle at `http://192.168.10.217:9021/settings`
+(deliberately not on the kitchen screen; currently off). Saved in the slideshow
+DB, it overrides the `SHOW_VIDEOS` env default. API: `GET/POST /api/settings`
+with `{"videos": true|false}`. The viewer polls every 15 s: off stops a playing
+clip and purges queued ones, on refills the queue. No restart needed.
+
 For live debugging, add `--remote-debugging-port=9222` (localhost-only on
 display-pi; tunnel with `ssh -f -N -L 9223:127.0.0.1:9222 display-pi`). A CDP
 driver that can evaluate JS and dispatch real touch taps/swipes lives in the
