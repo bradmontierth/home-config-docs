@@ -120,6 +120,10 @@ on every refresh; a second refresher would break the live proxy.
   weekly miles and the Monday check count it; no speed samples, so fitness/paces/bests never see it. A real distance
   from a later re-import replaces the credit. Runs with a measured distance can't be changed. Note gate is now
   2 mi, or 20+ min with no recorded distance. Why: Adrienne's 2026-12-03 treadmill hour came in as 0 miles.
+  **GPS drift indoors (2026-12-18):** a 10+ min recording with under 0.25 mi and at most 10 % of it "moving" is drift,
+  not a distance. `distcredit.without_drift` (called by `runstore.upsert_run`) stores it like a run with no GPS: 0 mi,
+  full recording time, treadmill label, no places/speeds/splits; Strava's numbers stay in `detail_json.gps_drift`.
+  With no stated miles, drift runs are estimated only at a heart rate they really run at (a watch left on isn't a run).
 - Race messages (`raceeve.py`, table `race_messages`, column `kind`): **race-week note** (`kind='week'`, prompt
   `coach/prompts/race_week_v1.md`) on the Monday of a race week for races Tue–Sun, sent in the Monday push hours;
   once pushed it replaces that Monday's plan push. **Race-eve plan** (`kind='eve'`, `race_eve_v2.md`) 18:00–22:00
