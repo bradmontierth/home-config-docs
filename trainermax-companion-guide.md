@@ -168,6 +168,18 @@ on every refresh; a second refresher would break the live proxy.
   unless pref `flexDay` is false. Plan-tab "build setup" card (`/api/portal/{a}/build-setup`, meta `build_setup:{a}`)
   asks runs a week, days, long-run day and the optional day until answered.
 
+- Marathon build shape (2026-12-19, trainer_max 92138cb): long runs follow `planner.MARATHON_LADDER`, counted back
+  from the taper in normal (not easier) weeks: 16, 18, 14, 18, 14, then the longest three weeks out. Limits: 3:00
+  per run (3:15 for the one longest), 52 % of the week on the 16+ weeks (45 % otherwise), and at most 2 mi past the
+  longest run already built, so low weekly miles shorten the ladder. Marathon-pace miles finish two medium long runs
+  (4, then 8); from nine weeks out the midweek 5K-pace reps become a marathon-pace run (`MARATHON_MIDWEEK_MP`).
+  A tune-up race over 25 km gets a lighter race week, a long run of at most 65 % of it the week before, the day after
+  off and an easy-only week after. Races have a `trail` flag ("On trail" in the race form, `trail` in the coach's
+  raceEdit): before a long trail race every second long run in the ten weeks before is on trail or hills, by time.
+  The weekly peak is per athlete (profile `maxWeeklyMi`): Brad 38, Adrienne 32, Rachel the default 42.
+  Rollback: image `strava-proxy-strava-proxy:pre-ladder-20261219`; stored plans, profiles and races from before
+  the change are in `/home/pi/trainer_max-backups/plan-backup-20261219-pre-ladder.json`.
+
 ## Who rides, who runs (per-athlete setting)
 
 **Deployed 2026-11-20** (trainer_max b1c6deb). Each athlete has cycling and running on or off:
