@@ -204,11 +204,11 @@ The Frigate UI is exposed at:
 http://192.168.123.47:8971/
 ```
 
-The generated Frigate admin login from the 2026-06-28 install was:
+The generated Frigate admin login from the 2026-06-28 install is stored on the
+Beelink (user `admin`; verified working 2026-12-18):
 
 ```text
-user: admin
-password: <redacted>
+/home/pi/cecret_lake/frigate_dad/login.env
 ```
 
 Change this in Frigate's user settings if retaining authenticated UI access.
