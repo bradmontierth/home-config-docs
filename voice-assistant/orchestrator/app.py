@@ -785,6 +785,28 @@ async def handle_command(command: str, followup: bool = False,
         if decision == "no":
             return await _finalize({"intent": "none", "response": "Okay, I left the thermostat alone.", "ok": True}, "none")
         pending = None
+    if pending and pending["op"] == "tree_color":
+        # "Did you mean red?" Yes sets it, another color replaces the guess,
+        # and anything else (or a fresh wake) is handled as a new command.
+        session_clear_pending()
+        colors = None
+        if followup:
+            said = home_mod.tree.reply_color(command)
+            decision = _affirmation(command)
+            if said:
+                colors = {part: said for part in pending["colors"]}
+            elif decision == "yes":
+                colors = pending["colors"]
+            elif decision == "no":
+                return await _finalize(
+                    {"intent": "none", "response": "Okay, I left it.", "ok": True},
+                    "none")
+        if colors:
+            await _turn_event("transcript", text=command)
+            result = await home_mod.tree.handle(colors)
+            return await _finalize({"intent": "home_control", **result},
+                                   "home_control")
+        pending = None
     if pending and pending["op"] == "find_phone":
         session_clear_pending()
         entry = phone_mod.resolve(command)
@@ -1405,6 +1427,11 @@ async def handle_command(command: str, followup: bool = False,
             if proposal is not None:
                 session = _session()
                 session["pending"] = {"op": "main_comfort", "proposal": proposal}
+                session["ts"] = time.time()
+            guess = hc_result.pop("_tree_guess", None)
+            if guess is not None:
+                session = _session()
+                session["pending"] = {"op": "tree_color", "colors": guess}
                 session["ts"] = time.time()
             result.update(hc_result)
         else:

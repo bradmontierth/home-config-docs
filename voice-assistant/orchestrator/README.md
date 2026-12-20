@@ -180,3 +180,11 @@ loads the prompt while the user is still speaking. Measured on the live model:
 cold parse. Failures are logged (`intent prewarm ... failed`) and never reach
 the turn. Off switch: `INTENT_PREWARM=0` in the compose file, then
 `docker compose up -d --no-build`. Tests: `test_prewarm.py`.
+
+## Tree and star colors the ASR misheard
+
+`tree.py` takes a known color said right after "to" and ignores trailing talk.
+Otherwise `color_sound.py` compares the word's phonemes (CMU Pronouncing
+Dictionary) with 15 everyday colors: a clear match is set ("bloom" -> blue), a
+weaker one is asked ("Did you mean red?", answered by yes, no or a color), and
+anything else is refused. Tests: `test_tree.py`.

@@ -531,6 +531,8 @@ async def handle(parsed: dict, command: str,
         return await chaos.handle(colors)
     tree_colors = tree.parse(command)
     if tree_colors is not None:
+        if None in tree_colors.values() and (guess := tree.suggest(command)):
+            return tree.ask(guess)
         return await tree.handle(tree_colors)
     query = (parsed.get("query") or command or "").strip().lower()
     # Check the original too: a classifier can omit the number in its query.

@@ -20,6 +20,7 @@ import re
 
 import httpx
 
+from . import color_sound
 from .chaos import COLORS, _LOOKUP
 
 log = logging.getLogger("orchestrator.tree")
@@ -36,19 +37,76 @@ _REQUEST = re.compile(
 # gold", "the star's color to blue", "the tree lights to white".
 _CLAUSE = re.compile(
     r"^(?:the\s+)?(?:colou?r\s+of\s+(?:the\s+)?)?(?:christmas\s+)?"
-    r"(?P<part>tree|star)(?:'s|s)?(?:\s+(?:lights?|colou?r))?"
+    r"(?:tree\s+(?=star\b))?"                       # "christmas tree star"
+    r"(?P<part>tree|star)(?:'s|s)?"
+    r"(?:(?<=star)\s+(?:on|of)\s+(?:the\s+)?(?:christmas\s+)?tree)?"
+    r"(?:\s+(?:lights?|colou?r))?"
     r"(?:\s+(?:to|into)(?:\s+be)?)?(?:\s+(?:the\s+)?colou?r)?"
     r"(?:\s+(?P<color>.+))?$")
 _NOT_COLORS = {"on", "off", "up", "down", "brighter", "dimmer", "back"}
 _SPLIT = re.compile(rf"\s+and\s+(?={_PARTS}\b)")
 
 
+_EVERYDAY = set(color_sound.EVERYDAY)
+_CORRECTION = re.compile(r"\b(?:no|i mean|actually|wait|sorry|make (?:it|that))\b")
+
+
+def _color(phrase: str) -> tuple[str | None, bool]:
+    """(color, sure) for the words after "to".
+
+    A known color said first wins and trailing talk is ignored ("red link
+    second", "pink uh pink is not my favorite color"), unless another color
+    follows: "red no blue" takes the correction, "red and green" is unclear.
+    A color said later ("and set the free to red") is only a guess, and so is
+    one that merely sounds close, unless it is very close.
+    """
+    words = re.sub(r"[^a-z' ]", " ", phrase.replace("-", " ")).split()
+    if words[:1] == ["the"]:
+        words = words[1:]
+    if not words:
+        return None, False
+    for n in range(min(4, len(words)), 0, -1):
+        name = _LOOKUP.get("".join(words[:n]))
+        if name is None:
+            continue
+        rest = words[n:]
+        others = [w for w in rest if w in _EVERYDAY and w != name]
+        if not others:
+            return name, True
+        if _CORRECTION.search(" ".join(rest[:rest.index(others[0]) + 1])):
+            return others[-1], True
+        return None, False
+    named = {w for w in words if w in _EVERYDAY}
+    if named:
+        return (named.pop(), False) if len(named) == 1 else (None, False)
+    return color_sound.match(words[0])
+
+
 def parse(command: str) -> dict[str, str | None] | None:
     """{"tree": color, "star": color} for the parts named, or None if unrelated.
 
-    A named part with an unknown color maps to None (the caller asks again).
+    A named part with an unknown color maps to None: suggest() may have a
+    guess worth asking about, otherwise the caller asks again.
     "the tree and star to red" — a clause with no color takes the next one's.
     """
+    heard = _hear(command)
+    if heard is None:
+        return None
+    return {part: name if sure else None for part, (name, sure) in heard.items()}
+
+
+def suggest(command: str) -> dict[str, str] | None:
+    """The full request with its guesses filled in, when parse() left a part
+    unsure and every part has at least a guess. For "Did you mean red?"."""
+    heard = _hear(command) or {}
+    if all(sure for _, sure in heard.values()) or not all(
+            name for name, _ in heard.values()):
+        return None
+    return {part: name for part, (name, _) in heard.items()}
+
+
+def _hear(command: str) -> dict[str, tuple[str | None, bool]] | None:
+    """{part: (color, sure)}, or None if the command is unrelated."""
     text = " ".join((command or "").lower().replace(",", " ").split())
     m = _REQUEST.fullmatch(text)
     if not m:
@@ -67,11 +125,21 @@ def parse(command: str) -> dict[str, str | None] | None:
     for i in range(len(parsed) - 2, -1, -1):
         if parsed[i][1] is None:
             parsed[i][1] = parsed[i + 1][1]
-    out: dict[str, str | None] = {}
-    for part, color in parsed:
-        key = re.sub(r"^the |[\s-]", "", color.strip())
-        out[part] = _LOOKUP.get(key)
-    return out
+    return {part: _color(color) for part, color in parsed}
+
+
+def reply_color(reply: str) -> str | None:
+    """A color given in answer to "Did you mean red?" ("no, blue", "blue")."""
+    text = " ".join(re.sub(r"[^a-z' ]", " ", (reply or "").lower()).split())
+    text = re.sub(r"^(?:(?:no|nope|nah|yes|yeah|yep|i (?:said|meant))\s+)+", "", text)
+    return _LOOKUP.get(re.sub(r"^the |\s", "", text))
+
+
+def ask(guess: dict[str, str]) -> dict:
+    """Read the guess back; app.py holds it until a yes, a no or a color."""
+    names = " and ".join(dict.fromkeys(guess.values()))
+    return {"ok": True, "response": f"Did you mean {names}?",
+            "awaiting_slot": True, "_tree_guess": guess}
 
 
 def rgbw(name: str) -> list[int]:

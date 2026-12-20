@@ -110,6 +110,94 @@ class TreeDispatchTest(_SlotTestBase):
         with patch.object(tree.httpx, "AsyncClient") as client, \
                 patch.object(app.broadcast_mod, "send", AsyncMock()), \
                 patch.object(app.intent_mod, "parse", AsyncMock()):
-            result = self._run("set the star to plaid")
+            result = self._run("set the star to tuesday")
+            # Something that resembles a color may be asked about, never set.
+            asked = self._run("set the star to plaid")
         client.assert_not_called()
+        self.assertTrue(asked["response"].startswith("Did you mean "))
         self.assertFalse(result["ok"])
+
+
+class TreeMisheardTest(_SlotTestBase):
+    _client = TreeDispatchTest._client
+
+    def test_color_in_the_words(self):
+        for phrase, want in [
+            ("set the christmas tree star to red", {"star": "red"}),
+            ("make the star on the christmas tree red", {"star": "red"}),
+            ("set the star to red link second", {"star": "red"}),
+            ("set the tree to pink uh pink is not my favorite color",
+             {"tree": "pink"}),
+            ("set the tree to red no blue", {"tree": "blue"}),
+            ("set the tree to hot pink", {"tree": "hot pink"}),
+            ("set the tree to dark red please", {"tree": "dark red"}),
+            # Two colors for one part: do not silently drop one.
+            ("set the tree to red and green", {"tree": None}),
+        ]:
+            with self.subTest(phrase=phrase):
+                self.assertEqual(tree.parse(phrase), want)
+
+    def test_color_by_sound(self):
+        for phrase, want in [("set the tree to siam", {"tree": "cyan"}),
+                             ("set the tree to bloom", {"tree": "blue"})]:
+            with self.subTest(phrase=phrase):
+                self.assertEqual(tree.parse(phrase), want)
+
+    def test_unsure_is_a_question(self):
+        for phrase, want in [
+            ("set the star to redeem", {"star": "red"}),
+            ("set the star to lag", {"star": "red"}),
+            ("set the star and set the free to red", {"star": "red"}),
+        ]:
+            with self.subTest(phrase=phrase):
+                self.assertIn(None, tree.parse(phrase).values())
+                self.assertEqual(tree.suggest(phrase), want)
+
+    def test_no_guess(self):
+        for phrase in ["set the star to zzyzx",
+                       "set the star to tuesday", "set the tree to red and green",
+                       "set the star to red", "play some jazz", ""]:
+            with self.subTest(phrase=phrase):
+                self.assertIsNone(tree.suggest(phrase))
+
+    def _ask_then(self, reply, followup=True, parsed="none"):
+        posts = []
+
+        def respond(request):
+            if request.method == "GET":
+                return httpx.Response(200, json=_STATE)
+            posts.append(json.loads(request.content))
+            return httpx.Response(200, json={"success": True})
+
+        with self._client(respond), \
+                patch.object(app.broadcast_mod, "send", AsyncMock()), \
+                patch.object(app.intent_mod, "parse", AsyncMock(
+                    return_value=app.intent_mod.validate({"intent": parsed}))):
+            asked = self._run("set the star to lag")
+            self.assertEqual(asked["response"], "Did you mean red?")
+            self.assertTrue(asked["awaiting_slot"])
+            self.assertNotIn("_tree_guess", asked)
+            self.assertEqual(posts, [])
+            answer = self._run(reply, followup=followup)
+        self.assertIsNone(app.session_pending())
+        return answer, posts
+
+    def test_yes_sets_the_guess(self):
+        answer, posts = self._ask_then("Yes.")
+        self.assertEqual(answer["response"], "Setting the star to red.")
+        self.assertEqual(len(posts), 1)
+
+    def test_another_color_replaces_the_guess(self):
+        for reply in ("No, blue.", "blue"):
+            with self.subTest(reply=reply):
+                answer, posts = self._ask_then(reply)
+                self.assertEqual(answer["response"], "Setting the star to blue.")
+                self.assertEqual(posts[0]["seg"][0]["col"], [[0, 0, 255, 0]])
+
+    def test_no_and_chatter_change_nothing(self):
+        for reply in ("no", "they went outside"):
+            with self.subTest(reply=reply):
+                self.assertEqual(self._ask_then(reply)[1], [])
+
+    def test_yes_after_a_fresh_wake_is_not_an_answer(self):
+        self.assertEqual(self._ask_then("yes", followup=False)[1], [])
