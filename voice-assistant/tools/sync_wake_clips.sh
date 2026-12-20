@@ -26,6 +26,11 @@ ARCHIVE="${WAKE_CORPUS_DIR:-/home/pi/wake-corpus}"
 REMOTE="${WAKE_CORPUS_REMOTE:-dgx:/home/pi/wake-corpus}"
 ORCH_DB="${ORCH_DB:-/home/pi/voice-pipeline/data/orchestrator.db}"
 LOG="$ARCHIVE/sync.log"
+# Every recording the orchestrator receives (audio_archive.py): the only copy
+# of bridge rooms' audio (Echo Dot, Voice PEs) and of every command clip.
+ORCH_AUDIO="${ORCH_AUDIO:-/home/pi/voice-pipeline/data/audio}"
+PUSHOVER_ENV="${PUSHOVER_ENV:-/home/pi/cecret_lake/pushover/.env}"
+ALERT_DRY="${WAKE_ARCHIVE_ALERT_DRY:-0}"   # 1 = print the alert, do not send
 
 # room -> ssh host. Room name is the archive subdirectory, so clips keep their
 # provenance: every satellite names its files verify-ok-<timestamp>.wav and two
@@ -48,6 +53,7 @@ flock -n 9 || { echo "$(date -Is) another sync still running, skipping" >>"$LOG"
 say() { echo "$(date -Is) $*" | tee -a "$LOG"; }
 
 failures=0
+problems=()
 say "sync start -> archive=$ARCHIVE remote=$REMOTE"
 
 for entry in "${ROOMS[@]}"; do
@@ -69,6 +75,7 @@ for entry in "${ROOMS[@]}"; do
        "$host:$SAT_DATA/clips/" "$dest/clips/" >>"$LOG" 2>&1; then
     say "  $room: CLIP PULL FAILED (host down?)"
     failures=$((failures + 1))
+    problems+=("$room: cannot reach $host")
     continue
   fi
 
@@ -84,7 +91,28 @@ for entry in "${ROOMS[@]}"; do
   ok=$(find "$dest/clips" -name 'verify-ok-*.wav' | wc -l)
   rej=$(find "$dest/clips" -name 'verify-rej-*.wav' | wc -l)
   say "  $room: +$((after - before)) new, $after total ($ok ok / $rej rej)"
+  # A busy room's mic fires dozens of times a day. Nothing new means the pull
+  # is pointed at the wrong box (the kitchen did this silently for two months)
+  # or the satellite stopped listening.
+  [ "$after" -gt "$before" ] || problems+=("$room: no new clips in a day")
 done
+
+# Orchestrator-side recordings. Plain -a (no --ignore-existing): today's
+# index.jsonl keeps growing after this run. WAVs never change, so this is cheap.
+if [ -d "$ORCH_AUDIO" ]; then
+  o_before=$(find "$ARCHIVE/orchestrator-audio" -name '*.wav' 2>/dev/null | wc -l)
+  if rsync -a --timeout=300 "$ORCH_AUDIO/" "$ARCHIVE/orchestrator-audio/" >>"$LOG" 2>&1; then
+    o_after=$(find "$ARCHIVE/orchestrator-audio" -name '*.wav' | wc -l)
+    say "  orchestrator audio: +$((o_after - o_before)) new, $o_after total"
+    [ "$o_after" -gt "$o_before" ] || problems+=("orchestrator: no recordings in a day")
+  else
+    say "  orchestrator audio COPY FAILED"
+    failures=$((failures + 1))
+    problems+=("orchestrator audio copy failed")
+  fi
+else
+  problems+=("orchestrator audio dir missing: $ORCH_AUDIO")
+fi
 
 # The join key. stage1_score and wake_model live only in the orchestrator's turns
 # table, not in the clip name or the satellite's events file, so without this the
@@ -116,18 +144,45 @@ fi
 if rsync -a --ignore-existing --timeout=300 \
      -e 'ssh -o BatchMode=yes -o ConnectTimeout=10' \
      --exclude='sync.log' --exclude='.sync.lock' --exclude='orchestrator-snapshot.db' \
+     --exclude='orchestrator-audio/' \
      "$ARCHIVE/" "$REMOTE/" >>"$LOG" 2>&1; then
   # The snapshot is the one file that must overwrite, so it goes separately —
   # --ignore-existing would freeze it at whatever the first run captured.
   rsync -a --timeout=300 -e 'ssh -o BatchMode=yes -o ConnectTimeout=10' \
     "$ARCHIVE/orchestrator-snapshot.db" "$REMOTE/" >>"$LOG" 2>&1 \
     || { say "  push: turns snapshot failed"; failures=$((failures + 1)); }
+  rsync -a --timeout=600 -e 'ssh -o BatchMode=yes -o ConnectTimeout=10' \
+    "$ARCHIVE/orchestrator-audio" "$REMOTE/" >>"$LOG" 2>&1 \
+    || { say "  push: orchestrator audio failed"; failures=$((failures + 1));
+         problems+=("push of orchestrator audio to GX10 failed"); }
   say "pushed to $REMOTE"
 else
   say "PUSH TO $REMOTE FAILED"
   failures=$((failures + 1))
+  problems+=("push to GX10 failed")
 fi
 
 total=$(find "$ARCHIVE" -name 'verify-*.wav' | wc -l)
 say "sync done: $total verify clips archived, $(du -sh "$ARCHIVE" | cut -f1) on disk, failures=$failures"
+
+# Loud, not just logged: for months this log said "CLIP PULL FAILED" every
+# night and nobody read it. Device name from Node-RED (one place to change it);
+# if that lookup fails, omit device so it goes to every phone.
+if [ ${#problems[@]} -gt 0 ]; then
+  msg=$(printf '%s\n' "${problems[@]}")
+  say "ALERT: ${problems[*]}"
+  if [ "$ALERT_DRY" = 1 ]; then
+    echo "DRY RUN - would send Pushover: $msg"
+  else
+    device=$(curl -s -m 5 http://127.0.0.1:1880/pushover/device/brad \
+      | python3 -c 'import json,sys; print(json.load(sys.stdin).get("device") or "")' 2>/dev/null)
+    [ -n "$device" ] || say "  pushover: no device from Node-RED, sending to all devices"
+    ( set -a; . "$PUSHOVER_ENV"; set +a
+      curl -s -m 15 -o /dev/null -w '%{http_code}' https://api.pushover.net/1/messages.json \
+        --form-string "token=$PUSHOVER_API" --form-string "user=$PUSHOVER_USER" \
+        ${device:+--form-string "device=$device"} \
+        --form-string "title=Voice clip archive needs attention" \
+        --form-string "message=$msg" ) | { read -r code; say "  pushover sent: HTTP $code"; }
+  fi
+fi
 exit $((failures > 0))

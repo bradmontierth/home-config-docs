@@ -60,6 +60,9 @@ LLM_MAX_TOKENS = int(os.getenv("LLM_MAX_TOKENS", "600"))
 # a wake is verified, while the user is still talking (intent.prewarm). Any
 # three other requests to that server evict it, and a cold prompt costs ~2.9 s.
 # Off by default so tests never reach the live model; compose turns it on.
+# Every recording the orchestrator receives, kept forever (audio_archive.py).
+# Empty = off, which is the default so tests never write outside a temp dir.
+AUDIO_ARCHIVE_DIR = os.getenv("AUDIO_ARCHIVE_DIR", "")
 INTENT_PREWARM = os.getenv("INTENT_PREWARM", "0") == "1"
 INTENT_PREWARM_TIMEOUT_S = float(os.getenv("INTENT_PREWARM_TIMEOUT_S", "10"))
 # TTS router (Beelink) → Kokoro fast path. OpenAI /audio/speech shape.

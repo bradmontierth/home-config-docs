@@ -54,6 +54,7 @@ from . import sports as sports_mod
 from . import weather as weather_mod
 from . import clients, config, events, format as fmt, intent as intent_mod, verify
 from . import loudness, timing, turns as turns_mod, zones, quality
+from .audio_archive import archived
 from .timers import RINGING, TimerEngine
 
 logging.basicConfig(
@@ -1711,6 +1712,7 @@ async def session_idle(sat: str | None = None) -> dict:
 
 
 @app.post("/wake")
+@archived("wake")
 async def wake(request: Request) -> dict:
     """Satellite posts the raw WAV utterance (pre-roll + speech)."""
     wav = await request.body()
@@ -1784,6 +1786,7 @@ def _wake_timings() -> dict[str, int]:
 
 
 @app.post("/verify/probe")
+@archived("probe")
 async def verify_wake_probe(request: Request, sat: str = "kitchen") -> dict:
     """Silent stage-2 diagnostic: ASR only, with no claim/events/amp wake."""
     decision = await policy_mod.evaluate(sat)
@@ -1805,6 +1808,7 @@ async def verify_wake_probe(request: Request, sat: str = "kitchen") -> dict:
 
 
 @app.post("/verify")
+@archived("verify")
 async def verify_wake(request: Request, sat: str = "kitchen",
                       peak: float | None = None) -> dict:
     """Phase 1: stage-2 verification on the pre-roll (wake phrase audio only).
@@ -1922,6 +1926,7 @@ async def verify_wake(request: Request, sat: str = "kitchen",
 
 
 @app.post("/command/audio")
+@archived("command")
 async def command_audio(request: Request, followup: bool = False,
                         stitched: bool = False, sat: str = "kitchen",
                         turn_id: str | None = None) -> dict:
@@ -2164,6 +2169,7 @@ async def satellite_play(request: Request, alarm: int = 0) -> dict:
 
 
 @app.post("/command/shadow")
+@archived("shadow")
 async def command_shadow(request: Request, sat: str = "unknown",
                          arb_turn_id: str | None = None,
                          turn_id: str | None = None) -> dict:
@@ -2293,6 +2299,7 @@ async def command_rescue(sat: str = "kitchen", turn_id: str | None = None) -> di
 
 
 @app.post("/command/salvage")
+@archived("salvage")
 async def command_salvage(request: Request, sat: str = "kitchen",
                           turn_id: str | None = None) -> dict:
     """The winner's VAD (ch0, clamped by the XVF3800 right after the chime)

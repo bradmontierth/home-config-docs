@@ -188,3 +188,15 @@ Otherwise `color_sound.py` compares the word's phonemes (CMU Pronouncing
 Dictionary) with 15 everyday colors: a clear match is set ("bloom" -> blue), a
 weaker one is asked ("Did you mean red?", answered by yes, no or a color), and
 anything else is refused. Tests: `test_tree.py`.
+
+## Audio archive (2026-12-20)
+
+Every recording received on /wake, /verify, /verify/probe, /command/audio,
+/command/shadow and /command/salvage is written to `AUDIO_ARCHIVE_DIR`
+(`/data/audio` in compose, i.e. `~/voice-pipeline/data/audio`) as
+`YYYY-MM-DD/<sat>/HHMMSS-mmm-<kind>-<turn_id>.wav` with a per-day `index.jsonl`
+holding the reply fields. It is the only copy of the Echo Dot and Voice PE
+rooms' audio. Writes are fire-and-forget and never fail a turn; nothing is
+pruned. `tools/sync_wake_clips.sh` copies it nightly to the wake corpus and the
+GX10 and sends a Pushover alert when a room or the archive goes quiet.
+Tests: `test_audio_archive.py`.
