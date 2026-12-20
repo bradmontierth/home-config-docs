@@ -169,3 +169,14 @@ The dashboard's persistent animals directory is bind-mounted read-only into this
 container. Inode/mtime/size checks hot-reload atomic catalog replacements for
 both exact matching and the classifier prompt. Add clips or aliases at
 `http://192.168.10.217:8777/animals`; no code or container restart is needed.
+
+## Intent prompt preload (2026-12-19)
+
+The GX10 LLM's prefix cache drops the ~6.7k-token intent prompt after about
+three other requests of any size, and a cold prompt adds ~2.5-2.9 s to
+classification. A verified wake therefore starts `intent.prewarm()`, which
+loads the prompt while the user is still speaking. Measured on the live model:
+3.1 s without it, 0.65 s with 2.7 s or more of speech; with no gap it matches a
+cold parse. Failures are logged (`intent prewarm ... failed`) and never reach
+the turn. Off switch: `INTENT_PREWARM=0` in the compose file, then
+`docker compose up -d --no-build`. Tests: `test_prewarm.py`.

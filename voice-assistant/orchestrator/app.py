@@ -1864,6 +1864,7 @@ async def verify_wake(request: Request, sat: str = "kitchen",
         # sats in a loudness group; everyone else keeps it off the chime path.
         rms = loudness.peak_window_dbfs(wav) if _in_loudness_group(sat) else None
         _arb_claim(sat, peak, rms)
+        intent_mod.prewarm(sat)
         # Zone-routed satellites answer through the whole-home amp, which needs
         # ~3s to come out of standby. Start that now so it finishes under the
         # ASR + intent + TTS that follows, instead of eating the reply's first

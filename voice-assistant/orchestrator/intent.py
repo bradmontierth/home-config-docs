@@ -7,9 +7,11 @@ the timer intents for this slice; the schema leaves room for the rest
 
 from __future__ import annotations
 
+import asyncio
 import logging
 import json
 import re
+import time
 
 from . import camera, clients, climate, clock, config, covers, home_status, moon, nap_status, sun, zones
 from .intent_schema import INTENTS
@@ -1475,6 +1477,34 @@ def is_camera_back(command: str) -> bool:
     """A bare "go back"-style dismissal, which means close the camera only when
     one is up. The caller checks the display; this is just the phrase match."""
     return _fast_clean(command) in CAMERA_BACK_PHRASES
+
+
+_prewarm_task: asyncio.Task | None = None
+
+
+def prewarm(sat: str | None = None) -> None:
+    """Start loading the intent prompt into the LLM's cache; returns at once.
+
+    Called on a verified wake. The classifier runs a median 4.6 s later, longer
+    than the ~2.9 s a cold prompt takes. If the command arrives first it queues
+    behind this load and then reuses it, so it is no later than a cold parse.
+    Nothing here may reach the turn: every failure is logged and dropped."""
+    global _prewarm_task
+    if not config.INTENT_PREWARM:
+        return
+    if _prewarm_task is not None and not _prewarm_task.done():
+        return
+    _prewarm_task = asyncio.create_task(_prewarm(sat))
+
+
+async def _prewarm(sat: str | None) -> None:
+    t0 = time.perf_counter()
+    try:
+        await clients.prewarm_prompt(_system(sat))
+        log.info("intent prewarm sat=%s %d ms", sat,
+                 round((time.perf_counter() - t0) * 1000))
+    except Exception as exc:  # noqa: BLE001 - best effort by design
+        log.warning("intent prewarm sat=%s failed: %r", sat, exc)
 
 
 async def parse(command: str, context: str | None = None,

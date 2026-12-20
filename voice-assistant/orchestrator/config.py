@@ -56,6 +56,12 @@ LLM_MODEL = os.getenv("LLM_MODEL", "qwen3-next")
 # 500ing the turn (2026-08-06). Local model, so headroom is free; the parse
 # stops at the closing brace long before this bites.
 LLM_MAX_TOKENS = int(os.getenv("LLM_MAX_TOKENS", "600"))
+# Reload the ~6.7k-token intent prompt into the GX10's prefix cache the moment
+# a wake is verified, while the user is still talking (intent.prewarm). Any
+# three other requests to that server evict it, and a cold prompt costs ~2.9 s.
+# Off by default so tests never reach the live model; compose turns it on.
+INTENT_PREWARM = os.getenv("INTENT_PREWARM", "0") == "1"
+INTENT_PREWARM_TIMEOUT_S = float(os.getenv("INTENT_PREWARM_TIMEOUT_S", "10"))
 # TTS router (Beelink) → Kokoro fast path. OpenAI /audio/speech shape.
 TTS_URL = os.getenv("TTS_URL", "http://192.168.10.217:8891/v1/audio/speech")
 TTS_VOICE = os.getenv("TTS_VOICE", "fast:doorbell")

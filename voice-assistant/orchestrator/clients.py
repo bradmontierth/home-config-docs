@@ -267,6 +267,27 @@ async def parse_intent_raw(messages: list[dict]) -> str:
     return _THINK_RE.sub("", content).strip()
 
 
+async def prewarm_prompt(system: str) -> None:
+    """Have the LLM server process `system` and cache it; the one-token answer
+    is discarded. Not timed as "classify": nobody is waiting on it.
+
+    The user message stays minimal on purpose. The server caches whole
+    832-token blocks, so the text it shares with a real command must be all
+    but the last few tokens."""
+    body = {
+        "model": config.LLM_MODEL,
+        "messages": [{"role": "system", "content": system},
+                     {"role": "user", "content": "ok"}],
+        "temperature": 0,
+        "max_tokens": 1,
+        "chat_template_kwargs": {"enable_thinking": False},
+    }
+    async with httpx.AsyncClient(
+            timeout=config.INTENT_PREWARM_TIMEOUT_S) as client:
+        r = await client.post(config.LLM_URL, json=body)
+    r.raise_for_status()
+
+
 async def synthesize(text: str, voice: str | None = None) -> bytes:
     """TTS router → WAV bytes."""
     payload = {
