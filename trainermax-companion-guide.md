@@ -103,6 +103,13 @@ on every refresh; a second refresher would break the live proxy.
 
 - Coach (2026-09-27): `coachfacts.py` in the container (facts + `coach_messages`/`coach_run_class` tables), host generator `trainer_max/companion/coach/coach.py` using the machine `claude` login; grading page `/coach`. Replay: `coach/coach.py replay --athlete brad --start 2025-01-01 --end 2025-05-10 --batch <tag>`. Rollback tag `strava-proxy-strava-proxy:pre-coach-20260928t013446z`. Tests: `test_coach.py` (run alone, temp RUNS_DB).
 
+- Run sheet charts (`runtrace.py`, 2026-12-20, trainer_max 901e38e): the portal day sheet draws pace (+ hill-adjusted),
+  heart rate (zone bands, hrcheck misreads hatched), elevation and cadence with one scrub cursor, a Distance/Time
+  toggle, and tapping a mile/lap row lights up its stretch. Data: `GET /api/portal/{a}/run/{id}?trace=1` (~5 s
+  buckets, 6-40 KB); the `?trace=1` form reuses the run path the gate already forwards for teammates, so no gate
+  change. Treadmill = no elevation and a "rough pace" note; phone-indoors runs (no speed) = HR only on a time axis.
+  Adrienne's vívoactive 3 smart-records (~7 s), so her lines are smoother than Brad's/Rachel's 1 Hz. Tests:
+  `test_runtrace.py`.
 - Race check (`racecheck.py`, table `race_checks`, 2026-12-03): every imported run is looked at once. Candidates:
   a race on the athlete's calendar that day (every run of the day is asked about), or no calendar race but the whole
   run within 5 % of predicted race pace. notifyd asks Claude yes/no (`coach/prompts/race_check_v1.md`,
