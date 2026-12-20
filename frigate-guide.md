@@ -435,6 +435,11 @@ Code `/home/pi/doorbell_tts` (container `doorbell-tts-shim`, :8092); trigger = N
   The token in the URL is the only protection (LAN/WireGuard only).
 - Test mode: `http://192.168.10.217:1880/doorbell-test` (10 min, then off by itself) skips the
   front-door hold, the 3 min cooldown and the VLM wait. Step off the doormat and back on to retrigger.
+  Live video on that page: WebRTC of Lookout's `doorbell_hd` (reads the main-stream connection
+  Lookout's recorder already holds, so no extra camera connection), signalled via the shim with
+  the Lookout token in `cecret_lake/doorbell_tts/lookout_token` (role `doorbell`: doorbell only,
+  no history; added to `cecret_lake/lookout/auth.json` on both the beelink and the Optiplex,
+  backups `auth.json.bak-20261220`).
   The page also shows the live state: doormat zone, why a trigger was blocked, phase, speech meter and
   a turn log (from `/doorbell-test/status` in Node-RED and `:8092/debug` in the shim).
 - Rollback: image `doorbell-tts-shim:rollback-20261216` + `.env.bak-20261216`.
