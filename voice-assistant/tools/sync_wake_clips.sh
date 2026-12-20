@@ -31,9 +31,12 @@ LOG="$ARCHIVE/sync.log"
 # provenance: every satellite names its files verify-ok-<timestamp>.wav and two
 # mics in the same open room WILL collide on the same second.
 ROOMS=(
-  "kitchen:big-speaker-mini-pc"
+  # Kitchen moved from the .150 mini PC to the .251 Pi on 2026-10-26; the old
+  # host kept answering, so this pulled "+0 new" for two months unnoticed.
+  "kitchen:kitchen"
   "familyroom:pw-poller-pi"
-  "master:master-closet-assist"
+  # master: the closet Pi (.24) retired 2026-08-31. The Echo Dot that replaced
+  # it, and the kid-room Voice PEs, keep no audio on any disk we can pull.
 )
 
 SAT_DATA="voice-pipeline/data"
@@ -57,9 +60,11 @@ for entry in "${ROOMS[@]}"; do
 
   # verify-* is the labeled wake corpus; mark-* is a hand-tagged miss (a false
   # negative someone tapped in on /review), which is the rarest and most
-  # valuable label of all. cmd-* is command audio, rotates at 80, not wake data.
+  # valuable label of all. cmd-* (command audio, capped at 80 on the satellite)
+  # and miss-* (kitchen misses, capped at 60) are the ASR test set: keep them all.
   if ! rsync -a --ignore-existing --timeout=120 \
-       --include='verify-*.wav' --include='mark-*.wav' --include='near-*.wav' --exclude='*' \
+       --include='verify-*.wav' --include='mark-*.wav' --include='near-*.wav' \
+       --include='cmd-*.wav' --include='miss-*.wav' --exclude='*' \
        -e 'ssh -o BatchMode=yes -o ConnectTimeout=10' \
        "$host:$SAT_DATA/clips/" "$dest/clips/" >>"$LOG" 2>&1; then
     say "  $room: CLIP PULL FAILED (host down?)"
