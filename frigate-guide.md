@@ -424,7 +424,15 @@ Code `/home/pi/doorbell_tts` (container `doorbell-tts-shim`, :8092); trigger = N
   porch noise as speech. 450 ms of quiet ends a turn; talking again cancels the pending answer.
 - The system prompt must stay static (warm spares hold it); per-visit facts go in `_visit_prompt`.
 - Each turn logs `response N.NNs` = visitor's last word to our first: `docker logs doorbell-tts-shim`.
-- Offline replay of a recording, no sound: run the image with `MIC_FILE=... DRY_SPEAK=1 CONVO_PUSHOVER=0`.
+- Offline replay of a recording, no sound: run the image with `MIC_FILE=... DRY_SPEAK=1 CONVO_ALERT=0`.
+- Alert and live page (2026-12-20): no end-of-visit summary any more. The first real visitor words
+  send one Pushover alert (device from `GET :1880/pushover/device/brad`) linking to
+  `:8092/v/<token>`: transcript, camera still (Frigate latest.jpg), Lookout links, quick replies and a
+  text box that speak through the doorbell. Claude's `<notify>` tag (signature, asking for someone,
+  urgent) sends one priority-1 alert. Once the household speaks the doorman stays quiet until "Let it
+  answer", and the visit stays open while they keep talking (`OWNER_HOLD_S` 60). They can still talk
+  for 10 min after it ends. Records: `/home/pi/doorbell_tts/data/visits/<token>.json`, 14 days.
+  The token in the URL is the only protection (LAN/WireGuard only).
 - Test mode: `http://192.168.10.217:1880/doorbell-test` (10 min, then off by itself) skips the
   front-door hold, the 3 min cooldown and the VLM wait. Step off the doormat and back on to retrigger.
   The page also shows the live state: doormat zone, why a trigger was blocked, phase, speech meter and
