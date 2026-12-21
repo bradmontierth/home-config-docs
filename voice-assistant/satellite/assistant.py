@@ -900,7 +900,10 @@ class SileroVad:
 # What the last capture_command did, for the caller that needs to know whether
 # the re-wake chime already played (run_followups must not ding twice).
 LAST_CAPTURE: dict = {"reason": "", "rewake_dinged": False, "yield_to": None,
-                      "miss_ch0": b"", "miss_ch1": b""}
+                      "miss_ch0": b"", "miss_ch1": b"",
+                      # ch0 of a SUCCESSFUL two-stream capture and the wall
+                      # clock of its first sample, for _persist_duo.
+                      "ch0": b"", "origin": None}
 
 
 def _rewake_chime() -> None:
@@ -946,7 +949,8 @@ def capture_command(stdout, vad, min_capture_ms: int = MIN_CAPTURE_MS,
     frame_bytes = SileroVad.CHUNK * 2   # 512 samples * int16
     vad.reset()                         # fresh recurrent state per utterance
     frames: list[bytes] = []
-    frames0: list[bytes] = []           # ch0 alongside, kept only for miss clips
+    frames0: list[bytes] = []           # ch0 alongside, for miss-* and duo-* clips
+    origin = float("inf")               # wall clock of buffer position 0
     two_stream = getattr(stdout, "use_side", False)
     speech = False
     speech_t0 = 0.0
@@ -975,6 +979,9 @@ def capture_command(stdout, vad, min_capture_ms: int = MIN_CAPTURE_MS,
             reason = "stream_end"
             break
         total_ms += VAD_FRAME_MS
+        # The buffer opens with a backlog, so its start time is only knowable
+        # from frames read live: the smallest (now - position) is the truth.
+        origin = min(origin, time.time() - total_ms / 1000)
         # Command bytes come from the side channel when there is one (see
         # MIC_CHANNELS); the VAD below keeps judging the processed channel.
         frames.append(stdout.last_side if two_stream else b)
@@ -1111,7 +1118,10 @@ def capture_command(stdout, vad, min_capture_ms: int = MIN_CAPTURE_MS,
     LAST_CAPTURE["reason"] = reason
     LAST_CAPTURE["rewake_dinged"] = dinged
     LAST_CAPTURE["yield_to"] = PARTIALS.yield_to if rewake_on else None
+    LAST_CAPTURE["origin"] = origin if total_ms else None
+    LAST_CAPTURE["ch0"] = b""
     if voiced_ms >= MIN_VOICED_MS:
+        LAST_CAPTURE["ch0"] = b"".join(frames0)
         LAST_CAPTURE["miss_ch0"] = LAST_CAPTURE["miss_ch1"] = b""
         return b"".join(frames)
     # Empty capture: keep what the mic actually heard, both channels, for
@@ -1233,6 +1243,7 @@ def run_turn(preroll_pcm: bytes, stdout, vad, trigger_t0: float,
         cmd_pcm = capture_command(stdout, vad, min_capture_ms=WAKE_MIN_CAPTURE_MS,
                                   onset_ms=WAKE_ONSET_MS, partials=False)
         if cmd_pcm:
+            save_duo("shadow", preroll_pcm, cmd_pcm, turn_id=v.get("turn_id"))
             try:
                 shadow_path = sat_path("/command/shadow")
                 if v.get("arb_turn_id") and v.get("turn_id"):
@@ -1282,7 +1293,9 @@ def run_turn(preroll_pcm: bytes, stdout, vad, trigger_t0: float,
     # jukebox session, both satellites ducking the same kitchen queue).
     duck_music()
     try:
+        chime = [time.time()]
         play_file(SOUNDS_DIR / "wake.wav")
+        chime.append(time.time())
         # Deliberately NO drain: the buffered audio holds a run-together command
         # ("okay computer, download a car") spoken without waiting for the chime.
         # capture_command still processes it (Silero catches the speech in it); the
@@ -1292,6 +1305,7 @@ def run_turn(preroll_pcm: bytes, stdout, vad, trigger_t0: float,
             onset_ms=WAKE_ONSET_MS, partials=True,
             spurious_window_ms=max(SPURIOUS_ONSET_WINDOW_MS,
                                    chime_ms + LATE_CHIME_TAIL_MS))
+        save_duo("wake", preroll_pcm, cmd_pcm, chime, turn_id)
         if not cmd_pcm:
             play_file(SOUNDS_DIR / "vad.wav")
             log("no command captured")
@@ -1359,7 +1373,9 @@ def run_manual_turn(stdout, vad) -> None:
     append_event({"type": "trigger", "mode": "active", "model": "manual"})
     log("manual trigger (button)")
     drain_input(stdout)             # start on live audio, not pre-tap backlog
+    chime = [time.time()]
     play_file(SOUNDS_DIR / "wake.wav")
+    chime.append(time.time())
     try:
         post_json(sat_path("/session/listening"), {}, timeout=2)
     except Exception:  # noqa: BLE001
@@ -1370,6 +1386,7 @@ def run_manual_turn(stdout, vad) -> None:
         play_file(SOUNDS_DIR / "vad.wav")
         log("manual turn: no command captured")
         return
+    save_duo("manual", b"", cmd_pcm, chime)
     try:
         resp = post_command_with_chirp(sat_path("/command/audio"), wrap_wav(cmd_pcm))
     except Exception as exc:  # noqa: BLE001
@@ -1470,6 +1487,7 @@ def _run_followups(stdout, vad, awaiting: bool) -> None:
             return                          # a peer mic owns this wake
         if not cmd:
             return                          # quiet window -> conversation over
+        save_duo("followup", b"", cmd)
         try:
             resp = post_wav(sat_path("/command/audio?followup=1"), wrap_wav(cmd),
                             timeout=COMMAND_TIMEOUT_S)
@@ -1734,6 +1752,49 @@ def _persist_cmd(pcm: bytes, clip_name: str) -> None:
             old.unlink(missing_ok=True)
     except Exception as exc:  # noqa: BLE001
         log(f"cmd clip persist failed: {exc}")
+
+
+DUO_CLIPS_KEEP = int(os.getenv("DUO_CLIPS_KEEP", "2000"))
+
+
+def save_duo(kind: str, preroll: bytes, cmd: bytes, chime: list | None = None,
+             turn_id: str | None = None) -> None:
+    """Both mic channels of the command just captured (2026-12-20), as
+    duo-<ts>.wav + .json: L = ch0 processed, R = ch1, the bytes the ASR got.
+    Evidence for splicing back to ch0 once the post-chime clamp lifts; it does
+    not change what is sent. Snapshot here, write on a thread. No-op on mono
+    satellites and on empty captures (those are miss-*)."""
+    ch0, origin = LAST_CAPTURE["ch0"], LAST_CAPTURE["origin"]
+    if not cmd or not ch0:
+        return
+    pre_ms = len(preroll) / 2 / SAMPLE_RATE * 1000
+    # Times are positions in this file. The chime end is when aplay returned.
+    t0, t1 = ([round(pre_ms + (t - origin) * 1000) for t in chime]
+              if chime and origin else (None, None))
+    meta = {"kind": kind, "turn_id": turn_id, "preroll_ms": round(pre_ms),
+            "chime_start_ms": t0, "chime_end_ms": t1, "cmd_gain": CMD_CHANNEL_GAIN}
+    name = f"duo-{datetime.now().strftime('%Y%m%d-%H%M%S')}"
+    threading.Thread(target=_persist_duo, args=(preroll + ch0, preroll + cmd, meta, name),
+                     daemon=True).start()
+
+
+def _persist_duo(left: bytes, right: bytes, meta: dict, name: str) -> None:
+    try:
+        n = min(len(left), len(right))
+        data = np.column_stack([np.frombuffer(left[:n], dtype=np.int16),
+                                np.frombuffer(right[:n], dtype=np.int16)]).tobytes()
+        with wave.open(str(CLIP_DIR / f"{name}.wav"), "wb") as w:
+            w.setnchannels(2)
+            w.setsampwidth(2)
+            w.setframerate(SAMPLE_RATE)
+            w.writeframes(data)
+        (CLIP_DIR / f"{name}.json").write_text(json.dumps(meta) + "\n")
+        log(f"duo clip {name}: {json.dumps(meta)}")
+        for old in sorted(CLIP_DIR.glob("duo-*.wav"))[:-DUO_CLIPS_KEEP]:
+            old.unlink(missing_ok=True)
+            old.with_suffix(".json").unlink(missing_ok=True)
+    except Exception as exc:  # noqa: BLE001
+        log(f"duo clip persist failed: {exc}")
 
 
 MISS_CLIPS_KEEP = int(os.getenv("MISS_CLIPS_KEEP", "60"))

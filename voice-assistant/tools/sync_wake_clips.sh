@@ -68,9 +68,11 @@ for entry in "${ROOMS[@]}"; do
   # negative someone tapped in on /review), which is the rarest and most
   # valuable label of all. cmd-* (command audio, capped at 80 on the satellite)
   # and miss-* (kitchen misses, capped at 60) are the ASR test set: keep them all.
+  # duo-* = kitchen commands with both mic channels, plus chime timing (.json).
   if ! rsync -a --ignore-existing --timeout=120 \
        --include='verify-*.wav' --include='mark-*.wav' --include='near-*.wav' \
-       --include='cmd-*.wav' --include='miss-*.wav' --exclude='*' \
+       --include='cmd-*.wav' --include='miss-*.wav' \
+       --include='duo-*.wav' --include='duo-*.json' --exclude='*' \
        -e 'ssh -o BatchMode=yes -o ConnectTimeout=10' \
        "$host:$SAT_DATA/clips/" "$dest/clips/" >>"$LOG" 2>&1; then
     say "  $room: CLIP PULL FAILED (host down?)"

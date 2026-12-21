@@ -240,6 +240,26 @@ by adding an onset-position window (`SPURIOUS_ONSET_WINDOW_MS`, 1000) with
 tiny blips (< `MIN_VOICED_MS`) still spurious anywhere; deployed to the
 kitchen and family room 2026-08-26 21:24.
 
+### Both channels saved for every command (2026-12-20, kitchen only)
+
+Evidence for a possible splice: ch1 only while the ding's clamp is on ch0,
+then back to ch0 (beamformed, denoised) for the rest. **Recording only; the
+ASR still gets ch0 pre-roll + ch1 command.** Successful captures used to throw
+ch0 away, so no older clip can test this.
+
+Each wake, follow-up, manual or shadow command writes `duo-<ts>.wav` (L = ch0,
+R = the exact bytes the ASR got, both opening with the ch0 pre-roll) and
+`duo-<ts>.json`: `kind`, `turn_id`, `preroll_ms`, `chime_start_ms`,
+`chime_end_ms` (positions in the file; end = when aplay returned; null for
+follow-ups and shadows). Last 2000 kept on the Pi (`DUO_CLIPS_KEEP`); the
+nightly `sync_wake_clips.sh` archives them for good. Empty captures are still
+`miss-*`. The clip browser does not list `duo-*`.
+Rollback: `~/voice-pipeline/assistant.py.pre-duo-20261220` + restart.
+
+Next: compare ch1 / ch0 / splice / decode-both offline. Score after the same
+wake-phrase strip the live path applies (Brad's labels are the stripped text).
+The cutover should follow ch0's recovery relative to ch1, not a fixed 1.5 s.
+
 ### Alarm branch on ch1 (SHIPPED 2026-10-14 20:44, kitchen only)
 
 Same clamp, third victim. The stop model, the dismiss ASR and the ring
