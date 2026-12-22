@@ -13,13 +13,14 @@ clocks and every leaf cgroup's cpu.stat, then (class Rules):
     cgroup to THROTTLE_CORES, another every ESCALATE_S (max MAX_CAPS).
   RUNAWAY (load1 > RUNAWAY_LOAD, any temperature): after HOT_S cap the busiest
     unprotected cgroup the same way. Nothing is shed.
-  BUSY but cool (load1 > HOT_LOAD or pressure > HOT_PSI): real work. Never capped;
+  BUSY but cool (load1 > HOT_LOAD): real work. Never capped;
     one Pushover after BUSY_ALERT_S. (2026-12-21: a film render at load 19 and
     66 C got ten bystanders capped, voice bridges included.)
 Capping never kills or restarts anything. Each action writes a snapshot to LOG_DIR.
 After RELEASE_S calm every cap is restored. Pressure is ignored while caps are
 on: capped tasks count as waiting, which held it at ~74% on an idle box and
-would have kept the caps on forever.
+would have kept the caps on forever. Pressure never triggers an alert either: a
+render held to 2 cores by its own CPUQuota reads 87% with load only 10-14.
 
 Protected (never capped): every container in PROTECTED, and every non-docker
 cgroup in system.slice (sshd, dockerd, containerd, tailscaled, journald, cron,
@@ -46,7 +47,6 @@ DOCKER_DIR = Path("/var/lib/docker/containers")
 NCPU = os.cpu_count() or 4
 SAMPLE_S = 15
 HOT_LOAD = max(16.0, 4.0 * NCPU)       # load1 above this = overloaded
-HOT_PSI = 85.0                         # or cpu "some" avg60 above this
 CALM_LOAD = 2.0 * NCPU
 CALM_PSI = 60.0                        # normal idle on this box is ~35-40
 HOT_S = 180
@@ -93,7 +93,7 @@ class Rules:
              capped: bool) -> list[str]:
         self.thermal = l1 > NCPU and (temp >= THERMAL_C or (0 < mhz < SLOW_MHZ and cores > NCPU / 2))
         emergency = self.thermal or l1 > RUNAWAY_LOAD
-        busy = l1 > HOT_LOAD or (psi > HOT_PSI and not capped)
+        busy = l1 > HOT_LOAD
         calm = l1 < CALM_LOAD and temp < THERMAL_C - 10 and (capped or psi < CALM_PSI)
         self.thermal_since = (self.thermal_since or now) if self.thermal else None
         self.emerg_since = (self.emerg_since or now) if emergency else None
@@ -317,7 +317,7 @@ def main() -> None:
     rules = Rules()
     alerted = False
     log(f"up: shed/cap if >={THERMAL_C}C or <{SLOW_MHZ}MHz busy, cap if load>{RUNAWAY_LOAD:g}; "
-        f"alert only if load>{HOT_LOAD:g} or psi>{HOT_PSI:g} for {BUSY_ALERT_S}s; ncpu={NCPU}")
+        f"alert only if load>{HOT_LOAD:g} for {BUSY_ALERT_S}s; ncpu={NCPU}")
     while True:
         time.sleep(SAMPLE_S)
         now_t, now = time.monotonic(), time.time()

@@ -17,6 +17,7 @@ def names(got):
 
 COOL = dict(temp=66, mhz=2900, cores=4.0)
 assert run(6, l1=19, psi=80, **COOL)[1] == [], "2026-12-21 render: no action"
+assert run(30, l1=14, psi=87, temp=60, mhz=2900, cores=3.0)[1] == [], "quota-limited render: silent"
 r, got = run(60, l1=19, psi=95, **COOL)
 assert got == [(600, "busy")] and r.emerg_since is None, "long cool render: one alert, tank not triggered"
 _, got = run(8, l1=150, psi=94, temp=97, mhz=200, cores=3.9)
