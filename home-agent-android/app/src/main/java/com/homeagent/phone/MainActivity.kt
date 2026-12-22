@@ -1484,7 +1484,7 @@ fun SettingsDialog(
                         title = "Claude model",
                         selected = claudeModel,
                         models = claudeModels,
-                        fallbackModelId = "claude-fable-5",
+                        fallbackModelId = "opus",
                         onSelected = onClaudeModel,
                         onRefresh = onRefreshClaudeModels
                     )

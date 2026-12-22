@@ -51,8 +51,12 @@ CLAUDE_BIN = (
 )
 CLAUDE_MODELS = os.environ.get(
     "HOME_AGENT_CLAUDE_MODELS",
-    "claude-fable-5-1:Fable 5.1,claude-opus-5:Opus 5,claude-sonnet-5:Sonnet 5,claude-haiku-4-5:Haiku 4.5",
+    "claude-opus-5-6:Opus 5.6,claude-sonnet-5-6:Sonnet 5.6,claude-haiku-5-5:Haiku 5.5",
 )
+# Model the picker marks as default when the CLI offers it, overriding the CLI's
+# own default (2.1.354 still defaults to Opus 5.5). Matched against each entry's
+# resolvedModel, ignoring any "[1m]" suffix. Empty = keep the CLI default.
+CLAUDE_PREFERRED_DEFAULT = os.environ.get("HOME_AGENT_CLAUDE_PREFERRED_DEFAULT", "claude-opus-5-6").strip()
 # How long a Claude session may sit idle waiting on background work (background
 # Bash, Monitor, subagents, ScheduleWakeup) before the runner closes stdin and
 # lets the CLI wind the session down. ScheduleWakeup can legitimately sleep up
@@ -920,6 +924,15 @@ def claude_models_from_cli() -> list[CodexModelInfo]:
                 and not any(m.is_default for m in models),
             )
         )
+    preferred = next(
+        (m for m in models
+         if CLAUDE_PREFERRED_DEFAULT
+         and _claude_resolved_models.get(m.model_id, "").split("[")[0] == CLAUDE_PREFERRED_DEFAULT),
+        None,
+    )
+    if preferred:
+        for m in models:
+            m.is_default = m is preferred
     return models
 
 
