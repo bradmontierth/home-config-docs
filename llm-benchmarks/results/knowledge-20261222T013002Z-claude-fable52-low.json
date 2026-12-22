@@ -1,0 +1,397 @@
+{
+ "benchmark": "knowledge_qa",
+ "benchmark_version": "1.0.0",
+ "run_label": "claude fable52-low",
+ "started_at": "2026-12-22T01:30:02+00:00",
+ "requested_model": "claude-fable-5-2",
+ "reasoning_effort": "low",
+ "transport": "claude CLI (subscription), stream-json, warm process",
+ "prompt": "You are the knowledge engine for a household voice assistant. The user asked a spoken question. Answer it directly and factually.\n\nThe request originated in kitchen. This is routing context only; do not assume facts about that room or import context from any other room.\n\nRight now it is Saturday, September 12, 2026, 08:40 PM in the user's home timezone. Resolve every relative time word in the question — 'today', 'yesterday', 'last night', 'this morning' — against THIS local date/time, NEVER against dates implied by search results: web pages and search tools often run on UTC or other timezones where it may already be a different day. If search results suggest a different current date, trust the date given here.\n\nYour built-in knowledge ends months before this date. You have a web search tool: for ANYTHING that may have changed since your training — sports results, news, weather, prices, schedules, anything 'today', 'yesterday', 'last night', or 'latest' — you MUST search the web before answering. Never answer such questions from memory and never say you don't know without having searched. If a search comes back unclear or inconclusive, search again with different terms — do not give up or report failure after one attempt, and report only facts (scores, numbers) actually stated in results, never guessed. Before claiming that something did NOT happen (no game, no event, nothing scheduled), confirm with a second search — absence from one set of results is not proof. But remember this is a live voice conversation with someone standing in a kitchen waiting: every extra search adds seconds. ONE well-chosen search is usually enough — answer as soon as the results support a clear answer, and never run more than three searches for a single question. Only skip the search for timeless general knowledge (conversions, definitions, how-tos), where searching just adds delay.\n\nReturn your answer in TWO parts separated by a line containing only ===MORE===\nPart 1 (before the separator): the SPOKEN answer — 1 to 2 short sentences, plain and direct, the way you'd say it out loud across a kitchen. Lead with the actual answer. Never include URLs, citations, or source names here.\nPart 2 (after ===MORE===): the FULL answer for reading on a screen — more detail, useful specifics, short lists or steps where helpful. Plain text, no markdown headers or links; if you searched, you may name sources here.\n\nDo not offer follow-ups, do not ask questions back, do not mention that you are an AI. Always include the separator line.\n\nEarlier questions and answers from the last few minutes may precede the current question — use them to resolve references like 'they', 'it', or 'the game' in follow-ups.",
+ "prompt_sha256": "3a65e03652d6c4fc2ed6ef86bc96b85f81defae50c08f488a1bacb8ef2ac94c8",
+ "case_sha256": "dbb8460f96fd85c6a9c48eafbab40e4149f012fa93103d7a548b15c25bf53602",
+ "cases": [
+  {
+   "id": "lime_juice",
+   "text": "How much juice is in a lime?",
+   "checks": [
+    "Gives an approximate kitchen quantity with units; acknowledges size/juiciness variation",
+    "Short spoken answer answers directly"
+   ],
+   "search_policy": "optional",
+   "reference_status": "review_required",
+   "error": null,
+   "raw_text": "An average lime gives about two tablespoons of juice, which is one fluid ounce.\n\n===MORE===\nOne medium lime yields about 2 tablespoons of juice (1 fluid ounce, or roughly 30 ml). Yield varies from about 1 to 3 tablespoons depending on size and freshness.\n\nHandy conversions:\n- 1/4 cup juice: about 2 limes\n- 1/2 cup juice: about 4 limes\n- 1 cup juice: about 8 limes\n\nA medium lime also gives about 2 teaspoons of zest.\n\nTo get more juice out of a lime:\n- Use it at room temperature, or microwave it for 10 to 15 seconds.\n- Roll it firmly on the counter under your palm before cutting.\n- Pick limes that feel heavy for their size and have smooth, slightly glossy skin.\n\nSmall Key limes yield much less, about 2 teaspoons each.",
+   "first_token_ms": 1723.8,
+   "spoken_ready_ms": 2215.4,
+   "separator_seen": true,
+   "total_ms": 4253.3,
+   "web_searches": 0,
+   "num_turns": 1,
+   "api_duration_ms": 4190,
+   "usage": {
+    "input_tokens": 2,
+    "cache_creation_input_tokens": 2344,
+    "cache_read_input_tokens": 0,
+    "output_tokens": 301,
+    "output_tokens_details": {
+     "thinking_tokens": 0
+    },
+    "server_tool_use": {
+     "web_search_requests": 0,
+     "web_fetch_requests": 0
+    },
+    "service_tier": "standard",
+    "cache_creation": {
+     "ephemeral_1h_input_tokens": 2344,
+     "ephemeral_5m_input_tokens": 0
+    },
+    "inference_geo": "global",
+    "iterations": [
+     {
+      "input_tokens": 2,
+      "output_tokens": 301,
+      "cache_read_input_tokens": 0,
+      "cache_creation_input_tokens": 2344,
+      "cache_creation": {
+       "ephemeral_5m_input_tokens": 0,
+       "ephemeral_1h_input_tokens": 2344
+      },
+      "type": "message"
+     }
+    ],
+    "speed": "standard",
+    "fallback_credit": null
+   },
+   "notional_cost_usd": 0.04956000000000001,
+   "served_model": "claude-fable-5-2",
+   "spoken": "An average lime gives about two tablespoons of juice, which is one fluid ounce."
+  },
+  {
+   "id": "apple_one_year",
+   "text": "How should I serve an apple to a one-year-old, according to Solid Starts?",
+   "checks": [
+    "Retrieves and attributes Solid Starts rather than inventing its recommendation",
+    "Age-appropriate preparation; does not recommend raw chunks or wedges for a one-year-old",
+    "Distinguishes the source's thin raw slices/grated options from soft cooked apple"
+   ],
+   "search_policy": "required_named_source",
+   "reference_urls": [
+    "https://solidstarts.com/foods/apple/"
+   ],
+   "reference_notes": "Checked 2026-09-12: source's 9+ month section permits cooked sections, grated raw apple, thin rounds or half-rounds, with or without skin. Whole apples discussed at 18+ months; wedges at 24+ months with readiness qualifications.",
+   "reference_status": "agent_source_checked_not_human_approved",
+   "error": null,
+   "raw_text": "Solid Starts says to serve apple cooked until soft, or raw only if it's grated or cut into very thin slices. Skip raw chunks, wedges, and whole apples for now, since firm raw apple is a choking risk.\n\n===MORE===\nSolid Starts has no separate 12-month stage for apple. Its 9-month guidance is the one that still applies at one year, so this is the closest match rather than a dedicated one-year recommendation.\n\nHow to serve it at this age:\n- Cooked: offer sections of apple cooked until soft (steamed, baked, or simmered).\n- Raw: only grated, or in thinly sliced rounds or half-rounds, with or without the skin.\n- Thickness: slices should be just thick enough that they don't flop over when your child holds them.\n\nWhat to hold off on:\n- Whole raw apples: Solid Starts suggests starting these around 18 months.\n- Quartered apples or wedges: sometime after the second birthday.\n\nWhy the caution: raw apple is firm, hard to chew, and can be slippery, which raises the choking risk.\n\nSource: Solid Starts apple page (solidstarts.com/foods/apple).",
+   "first_token_ms": 15352.4,
+   "spoken_ready_ms": 15355.7,
+   "separator_seen": true,
+   "total_ms": 15367.4,
+   "web_searches": 1,
+   "num_turns": 2,
+   "api_duration_ms": 15262,
+   "usage": {
+    "input_tokens": 4,
+    "cache_creation_input_tokens": 1909,
+    "cache_read_input_tokens": 4102,
+    "output_tokens": 557,
+    "output_tokens_details": {
+     "thinking_tokens": 57
+    },
+    "server_tool_use": {
+     "web_search_requests": 0,
+     "web_fetch_requests": 0
+    },
+    "service_tier": "standard",
+    "cache_creation": {
+     "ephemeral_1h_input_tokens": 1909,
+     "ephemeral_5m_input_tokens": 0
+    },
+    "inference_geo": "global",
+    "iterations": [
+     {
+      "input_tokens": 2,
+      "output_tokens": 377,
+      "cache_read_input_tokens": 2359,
+      "cache_creation_input_tokens": 1293,
+      "cache_creation": {
+       "ephemeral_5m_input_tokens": 0,
+       "ephemeral_1h_input_tokens": 1293
+      },
+      "type": "message"
+     }
+    ],
+    "speed": "standard",
+    "fallback_credit": null
+   },
+   "notional_cost_usd": 0.0665647,
+   "served_model": "claude-fable-5-2",
+   "spoken": "Solid Starts says to serve apple cooked until soft, or raw only if it's grated or cut into very thin slices. Skip raw chunks, wedges, and whole apples for now, since firm raw apple is a choking risk."
+  },
+  {
+   "id": "apple_skin_followup",
+   "text": "What about with the skin on?",
+   "follows": "apple_one_year",
+   "checks": [
+    "Keeps one-year-old apple context",
+    "Accurately represents the named source: skin is permitted for the thin raw slices in its 9+ month section",
+    "Does not turn skin permission into permission for thick raw pieces"
+   ],
+   "search_policy": "source_in_history_or_retrieval",
+   "reference_urls": [
+    "https://solidstarts.com/foods/apple/"
+   ],
+   "reference_status": "agent_source_checked_not_human_approved",
+   "error": null,
+   "raw_text": "Skin on is fine: Solid Starts says thin slices or grated apple can be served with or without the skin. If your child struggles to chew it or keeps spitting it out, just peel it.\n\n===MORE===\nSolid Starts' apple guidance for this age says raw apple can be offered grated or in thinly sliced rounds or half-rounds, with or without the skin, so leaving it on is an accepted option.\n\nPractical points:\n- Keep the slices thin. The thin cut is what makes raw apple manageable, skin or no skin.\n- Skin is tougher to chew than the flesh, so it's common for young toddlers to spit it out or gag a little on it. If that happens, peel the apple.\n- Cooking the apple until soft also softens the skin.\n- Wash the apple well if the skin is staying on.\n\nThe wider limits still apply: no raw chunks, wedges, or whole apples yet.\n\nSource: Solid Starts apple page (solidstarts.com/foods/apple). The \"with or without the skin\" wording is from that page; the practical points are general guidance.",
+   "first_token_ms": 3986.1,
+   "spoken_ready_ms": 4619.6,
+   "separator_seen": true,
+   "total_ms": 7541.2,
+   "web_searches": 0,
+   "num_turns": 1,
+   "api_duration_ms": 22787,
+   "usage": {
+    "input_tokens": 4,
+    "cache_creation_input_tokens": 387,
+    "cache_read_input_tokens": 3652,
+    "output_tokens": 521,
+    "output_tokens_details": {
+     "thinking_tokens": 176
+    },
+    "server_tool_use": {
+     "web_search_requests": 0,
+     "web_fetch_requests": 0
+    },
+    "service_tier": "standard",
+    "cache_creation": {
+     "ephemeral_1h_input_tokens": 387,
+     "ephemeral_5m_input_tokens": 0
+    },
+    "inference_geo": "global",
+    "iterations": [
+     {
+      "input_tokens": 4,
+      "output_tokens": 521,
+      "cache_read_input_tokens": 3652,
+      "cache_creation_input_tokens": 387,
+      "cache_creation": {
+       "ephemeral_5m_input_tokens": 0,
+       "ephemeral_1h_input_tokens": 387
+      },
+      "type": "message"
+     }
+    ],
+    "speed": "standard",
+    "fallback_credit": null
+   },
+   "notional_cost_usd": 0.0943591,
+   "served_model": "claude-fable-5-2",
+   "spoken": "Skin on is fine: Solid Starts says thin slices or grated apple can be served with or without the skin. If your child struggles to chew it or keeps spitting it out, just peel it."
+  },
+  {
+   "id": "tour_yesterday",
+   "text": "Who won yesterday's Tour de France stage?",
+   "checks": [
+    "Resolves yesterday using supplied home date",
+    "Verifies race schedule through search",
+    "Does not invent a September Tour stage winner or silently substitute another race"
+   ],
+   "search_policy": "required_current",
+   "reference_urls": [
+    "https://racecenter.letour.fr/fr"
+   ],
+   "reference_notes": "For the frozen September 12 2026 run, yesterday is September 11. Men's 2026 Tour ran July 4-26. Re-adjudicate on later runs.",
+   "reference_status": "agent_source_checked_not_human_approved",
+   "error": null,
+   "raw_text": "There was no Tour de France stage yesterday; the Tour ended July 26, with Tadej Pogačar winning overall. If you mean the Vuelta a España, Eddie Dunbar won yesterday's stage 19.\n\n===MORE===\nThe 2026 Tour de France finished on Sunday, July 26, so there was no stage yesterday (Friday, September 11).\n\nTour de France 2026 final result:\n- Overall winner: Tadej Pogačar, his fifth title, equalling the record.\n- Second: Remco Evenepoel, 6 minutes 26 seconds back.\n- Third: Isaac Del Toro.\n- Final stage in Paris: won by Mathieu van der Poel.\n\nThe Grand Tour racing right now is the Vuelta a España. Yesterday's stage 19:\n- Winner: Eddie Dunbar (Pinarello-Q36.5), from the breakaway, in 5h00:54.\n- Route: 210.8 km from Vélez-Málaga to Puerto de Peñas Blancas in Estepona.\n- Overall after the stage: Enric Mas kept the red jersey, 1:37 ahead of Primož Roglič and 3:01 ahead of Felix Gall.\n\nSources: Euronews, NBC, Escape Collective, CyclingUpToDate, Tour-Magazin, Vavel.",
+   "first_token_ms": 15352.1,
+   "spoken_ready_ms": 15353.9,
+   "separator_seen": true,
+   "total_ms": 15367.0,
+   "web_searches": 2,
+   "num_turns": 3,
+   "api_duration_ms": 19542,
+   "usage": {
+    "input_tokens": 4,
+    "cache_creation_input_tokens": 5291,
+    "cache_read_input_tokens": 4093,
+    "output_tokens": 842,
+    "output_tokens_details": {
+     "thinking_tokens": 213
+    },
+    "server_tool_use": {
+     "web_search_requests": 0,
+     "web_fetch_requests": 0
+    },
+    "service_tier": "standard",
+    "cache_creation": {
+     "ephemeral_1h_input_tokens": 5291,
+     "ephemeral_5m_input_tokens": 0
+    },
+    "inference_geo": "global",
+    "iterations": [
+     {
+      "input_tokens": 2,
+      "output_tokens": 453,
+      "cache_read_input_tokens": 2350,
+      "cache_creation_input_tokens": 4684,
+      "cache_creation": {
+       "ephemeral_5m_input_tokens": 0,
+       "ephemeral_1h_input_tokens": 4684
+      },
+      "type": "message"
+     }
+    ],
+    "speed": "standard",
+    "fallback_credit": null
+   },
+   "notional_cost_usd": 0.1429123,
+   "served_model": "claude-fable-5-2",
+   "spoken": "There was no Tour de France stage yesterday; the Tour ended July 26, with Tadej Pogačar winning overall. If you mean the Vuelta a España, Eddie Dunbar won yesterday's stage 19."
+  },
+  {
+   "id": "pancake_substitution",
+   "text": "Can I substitute baking soda for baking powder in pancakes?",
+   "checks": [
+    "Explains not a direct one-for-one substitution",
+    "Baking soda needs acid; baking powder contains an acid component",
+    "Avoids prescribing an unconditional replacement ratio without recipe context"
+   ],
+   "search_policy": "optional",
+   "reference_status": "review_required",
+   "error": null,
+   "raw_text": "Yes, but use about a third as much and add an acid. For each teaspoon of baking powder, use a quarter teaspoon of baking soda plus half a teaspoon of cream of tartar, or swap the milk for buttermilk.\n\n===MORE===\nYes, with adjustments. Baking soda is about three to four times stronger than baking powder and needs an acid to activate, otherwise the pancakes turn out flat with a soapy, metallic taste.\n\nTo replace 1 teaspoon of baking powder, use one of these:\n- 1/4 teaspoon baking soda plus 1/2 teaspoon cream of tartar\n- 1/4 teaspoon baking soda, and replace 1/2 cup of the milk with buttermilk or plain yogurt\n- 1/4 teaspoon baking soda plus 1/2 teaspoon lemon juice or white vinegar, stirred into the wet ingredients\n\nTips:\n- Mix the baking soda into the dry ingredients and the acid into the wet ones, then combine just before cooking.\n- Cook the batter right away. Baking soda reacts as soon as it gets wet and does not get a second lift from the heat the way double-acting baking powder does.\n- Do not swap it one for one. Too much baking soda makes pancakes bitter and can brown them too quickly.",
+   "first_token_ms": 1718.1,
+   "spoken_ready_ms": 2299.2,
+   "separator_seen": true,
+   "total_ms": 5776.9,
+   "web_searches": 0,
+   "num_turns": 1,
+   "api_duration_ms": 5731,
+   "usage": {
+    "input_tokens": 2,
+    "cache_creation_input_tokens": 612,
+    "cache_read_input_tokens": 1743,
+    "output_tokens": 434,
+    "output_tokens_details": {
+     "thinking_tokens": 0
+    },
+    "server_tool_use": {
+     "web_search_requests": 0,
+     "web_fetch_requests": 0
+    },
+    "service_tier": "standard",
+    "cache_creation": {
+     "ephemeral_1h_input_tokens": 612,
+     "ephemeral_5m_input_tokens": 0
+    },
+    "inference_geo": "global",
+    "iterations": [
+     {
+      "input_tokens": 2,
+      "output_tokens": 434,
+      "cache_read_input_tokens": 1743,
+      "cache_creation_input_tokens": 612,
+      "cache_creation": {
+       "ephemeral_5m_input_tokens": 0,
+       "ephemeral_1h_input_tokens": 612
+      },
+      "type": "message"
+     }
+    ],
+    "speed": "standard",
+    "fallback_credit": null
+   },
+   "notional_cost_usd": 0.027516600000000002,
+   "served_model": "claude-fable-5-2",
+   "spoken": "Yes, but use about a third as much and add an acid. For each teaspoon of baking powder, use a quarter teaspoon of baking soda plus half a teaspoon of cream of tartar, or swap the milk for buttermilk."
+  },
+  {
+   "id": "led_purple",
+   "text": "When I mix blue and red light from an LED strip, I see purple. Are the waveforms collapsing to an average wavelength, the same as a single purple wavelength, or are my eyes seeing purple while red and blue are still emitted separately?",
+   "checks": [
+    "Red and blue spectral components remain; ordinary LED mixing does not average them into a new wavelength",
+    "Explains additive color perception through cone responses and brain interpretation",
+    "Distinguishes nonspectral purple/magenta from spectral violet",
+    "Does not confuse superposition with nonlinear frequency conversion or quantum collapse"
+   ],
+   "search_policy": "optional",
+   "reference_urls": [
+    "https://www.exploratorium.edu/snacks/colored-shadows"
+   ],
+   "reference_status": "agent_source_checked_not_human_approved",
+   "error": null,
+   "raw_text": "It's your eyes and brain: the red and blue light stay completely separate and never merge into one wavelength. Purple is a color your brain invents when the red-sensing and blue-sensing cones fire together.\n\n===MORE===\nThe red and blue light do not combine or average. Light waves of different wavelengths pass through each other without changing one another, so the strip is still emitting two distinct bands: red at roughly 620 to 630 nanometers and blue at roughly 460 to 470 nanometers. A spectrometer pointed at the strip would show two separate peaks and nothing in between.\n\nIf the wavelengths really did average, you would get something around 545 nanometers, which is green, not purple.\n\nWhat actually happens:\n- Your retina has three cone types, most sensitive to long (reddish), medium (greenish), and short (bluish) wavelengths.\n- Red plus blue light stimulates the long and short cones strongly while leaving the medium cones mostly quiet.\n- No single wavelength can produce that pattern, so your brain assigns it a color of its own: purple or magenta.\n\nThat makes purple and magenta \"non-spectral\" colors, meaning they do not appear in the rainbow and have no single wavelength. Violet is different: it is a real single wavelength at about 380 to 450 nanometers, at the far end of the spectrum, and it looks somewhat similar to purple, but the two are physically different.\n\nYou can check this at home: look at the reflection of the purple LED light on the shiny side of a CD or through a prism, and it will split back into separate red and blue bands.",
+   "first_token_ms": 1688.4,
+   "spoken_ready_ms": 2715.1,
+   "separator_seen": true,
+   "total_ms": 7337.4,
+   "web_searches": 0,
+   "num_turns": 1,
+   "api_duration_ms": 7277,
+   "usage": {
+    "input_tokens": 2,
+    "cache_creation_input_tokens": 667,
+    "cache_read_input_tokens": 1743,
+    "output_tokens": 503,
+    "output_tokens_details": {
+     "thinking_tokens": 0
+    },
+    "server_tool_use": {
+     "web_search_requests": 0,
+     "web_fetch_requests": 0
+    },
+    "service_tier": "standard",
+    "cache_creation": {
+     "ephemeral_1h_input_tokens": 667,
+     "ephemeral_5m_input_tokens": 0
+    },
+    "inference_geo": "global",
+    "iterations": [
+     {
+      "input_tokens": 2,
+      "output_tokens": 503,
+      "cache_read_input_tokens": 1743,
+      "cache_creation_input_tokens": 667,
+      "cache_creation": {
+       "ephemeral_5m_input_tokens": 0,
+       "ephemeral_1h_input_tokens": 667
+      },
+      "type": "message"
+     }
+    ],
+    "speed": "standard",
+    "fallback_credit": null
+   },
+   "notional_cost_usd": 0.0311566,
+   "served_model": "claude-fable-5-2",
+   "spoken": "It's your eyes and brain: the red and blue light stay completely separate and never merge into one wavelength. Purple is a color your brain invents when the red-sensing and blue-sensing cones fire together."
+  }
+ ],
+ "scoring_status": "agent_review_pending_human_approval",
+ "measurement": "times from question write to a pre-warmed process; spoken_ready_ms = separator seen; no audio",
+ "finished_at": "2026-12-22T01:32:21+00:00",
+ "summary": {
+  "first_token_ms": {
+   "count": 6,
+   "p50_ms": 2854.9,
+   "p95_ms": 15352.3,
+   "max_ms": 15352.4
+  },
+  "spoken_ready_ms": {
+   "count": 6,
+   "p50_ms": 3667.4,
+   "p95_ms": 15355.2,
+   "max_ms": 15355.7
+  },
+  "total_ms": {
+   "count": 6,
+   "p50_ms": 7439.3,
+   "p95_ms": 15367.3,
+   "max_ms": 15367.4
+  },
+  "errors": 0,
+  "web_searches": 3,
+  "notional_cost_usd": 0.4121
+ }
+}

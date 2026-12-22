@@ -61,10 +61,12 @@ log = logging.getLogger("knowledge")
 HOST = os.getenv("KNOWLEDGE_HOST", "127.0.0.1")
 PORT = int(os.getenv("KNOWLEDGE_PORT", "8816"))
 CLAUDE = os.getenv("CLAUDE_BIN", str(Path.home() / ".local/bin/claude"))
-# model:effort, tried in order (benchmark 2026-11-20: Fable 5.2 low was the
-# most accurate and as fast as anything; Opus 5.5 low is the fallback).
+# model:effort, tried in order (benchmark 2026-12-21: Opus 5.6 low matched
+# Fable 5.2 low on the facts and reached the spoken answer in about half the
+# time, ~1.3 s vs ~3 s p50; it once skipped naming the source the question asked
+# for, Fable never did. Fable 5.2 low is the fallback).
 MODELS = [tuple(m.split(":")) for m in os.getenv(
-    "KNOWLEDGE_MODELS", "claude-fable-5-2:low,claude-opus-5-5:low").split(",")]
+    "KNOWLEDGE_MODELS", "claude-opus-5-6:low,claude-fable-5-2:low").split(",")]
 STATE_DIR = Path(os.getenv("KNOWLEDGE_STATE_DIR",
                            str(Path.home() / ".cache/claude-knowledge")))
 SPARE_MAX_AGE_S = float(os.getenv("KNOWLEDGE_SPARE_MAX_AGE_S", "1200"))
@@ -73,14 +75,14 @@ TOTAL_TIMEOUT_S = float(os.getenv("KNOWLEDGE_TOTAL_TIMEOUT_S", "120"))
 # Vision lane (doorbell): no tools, short timeouts (Node-RED gives up at 6.5 s
 # and uses its local VLM, so a slow answer is worthless).
 VISION_MODELS = [tuple(m.split(":")) for m in os.getenv(
-    "VISION_MODELS", "claude-fable-5-2:low,claude-haiku-5-5:low").split(",")]
+    "VISION_MODELS", "claude-opus-5-6:low,claude-haiku-5-5:low").split(",")]
 VISION_FIRST_TEXT_TIMEOUT_S = float(os.getenv("VISION_FIRST_TEXT_TIMEOUT_S", "5"))
 VISION_TOTAL_TIMEOUT_S = float(os.getenv("VISION_TOTAL_TIMEOUT_S", "10"))
 
 # Doorbell lane: a visitor is standing there, so give up fast (the shim then
 # uses its local Qwen fallback).
 DOORBELL_MODELS = [tuple(m.split(":")) for m in os.getenv(
-    "DOORBELL_MODELS", "claude-opus-5-5:low,claude-haiku-5-5:low").split(",")]
+    "DOORBELL_MODELS", "claude-opus-5-6:low,claude-haiku-5-5:low").split(",")]
 DOORBELL_FIRST_TEXT_TIMEOUT_S = float(os.getenv("DOORBELL_FIRST_TEXT_TIMEOUT_S", "4"))
 DOORBELL_TOTAL_TIMEOUT_S = float(os.getenv("DOORBELL_TOTAL_TIMEOUT_S", "8"))
 

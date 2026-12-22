@@ -5,7 +5,7 @@ After=network-online.target
 [Service]
 Type=simple
 WorkingDirectory=/home/pi/home_config/voice-assistant/knowledge-service
-Environment=KNOWLEDGE_MODELS=claude-fable-5-2:low,claude-opus-5-5:low
+Environment=KNOWLEDGE_MODELS=claude-opus-5-6:low,claude-fable-5-2:low
 Environment=PATH=/home/pi/.local/bin:/usr/local/bin:/usr/bin:/bin
 ExecStart=/usr/bin/python3 /home/pi/home_config/voice-assistant/knowledge-service/server.py
 Restart=always
