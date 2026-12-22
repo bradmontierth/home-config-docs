@@ -6,15 +6,20 @@ beelink; HA stopped recording, AdGuard DNS timed out, voice bridges dropped, for
 4 h with nobody told. This loop runs at top CPU weight and nice -15, so it still
 gets scheduled during an overload.
 
-Every SAMPLE_S seconds it reads /proc/loadavg, /proc/pressure/cpu and every leaf
-cgroup's cpu.stat (cores used per cgroup since the last sample). When the host
-is overloaded for HOT_S seconds it:
-  1. writes a forensic snapshot (top cgroups + top threads) to LOG_DIR
-  2. caps the busiest NON-protected cgroup at THROTTLE_CORES via cpu.max
-     (no kill, no restart; a container keeps running, just slower)
-  3. sends a Pushover alert (direct, with a 1.1.1.1 DNS fallback, not via NR)
-If still overloaded ESCALATE_S later it caps the next offender (max MAX_CAPS).
-After the host is calm for RELEASE_S it restores every cap it set.
+Every SAMPLE_S seconds it reads load, CPU pressure, package temperature, core
+clocks and every leaf cgroup's cpu.stat, then (class Rules):
+  THERMAL (>= THERMAL_C, or clocks < SLOW_MHZ while the CPU is busy): after SHED_S
+    cap the SHED list to SHED_CORES; after HOT_S also cap the busiest unprotected
+    cgroup to THROTTLE_CORES, another every ESCALATE_S (max MAX_CAPS).
+  RUNAWAY (load1 > RUNAWAY_LOAD, any temperature): after HOT_S cap the busiest
+    unprotected cgroup the same way. Nothing is shed.
+  BUSY but cool (load1 > HOT_LOAD or pressure > HOT_PSI): real work. Never capped;
+    one Pushover after BUSY_ALERT_S. (2026-12-21: a film render at load 19 and
+    66 C got ten bystanders capped, voice bridges included.)
+Capping never kills or restarts anything. Each action writes a snapshot to LOG_DIR.
+After RELEASE_S calm every cap is restored. Pressure is ignored while caps are
+on: capped tasks count as waiting, which held it at ~74% on an idle box and
+would have kept the caps on forever.
 
 Protected (never capped): every container in PROTECTED, and every non-docker
 cgroup in system.slice (sshd, dockerd, containerd, tailscaled, journald, cron,
@@ -45,6 +50,8 @@ HOT_PSI = 85.0                         # or cpu "some" avg60 above this
 CALM_LOAD = 2.0 * NCPU
 CALM_PSI = 60.0                        # normal idle on this box is ~35-40
 HOT_S = 180
+RUNAWAY_LOAD = 15.0 * NCPU             # 60: capped even when cool (bad nights: 150-400)
+BUSY_ALERT_S = 600
 ESCALATE_S = 120
 RELEASE_S = 1800
 THROTTLE_CORES = 1.0
@@ -56,22 +63,61 @@ PROTECTED = {
     "zigbee2mqtt", "zwave-js-ui", "caseta2mqtt", "homebridge-homebridge-1",
     "voice-orchestrator", "snapserver", "music-assistant-server",
     "tts-router-wyoming_openai-1", "tts_router_new-wyoming_openai-1",
+    "realtime",   # the roofline light show
 }
 
 
 # Shed first, before hunting an offender: least important, Brad's order
 # (2026-11-30: "it's 4 a.m., I don't need a voice pipeline in my kids' rooms").
-# Capped to SHED_CORES (effectively paused) as soon as the box is hot or the CPU
-# is thermally throttled; restored with the other caps after 30 min calm.
+# Capped to SHED_CORES (effectively paused) only when the CPU is in thermal trouble; restored with the other caps after 30 min calm.
 SHED = [
     "claire-voice-bridge", "simon-voice-bridge", "master-echo-dot-bridge",
     "roofline-stems.service", "pixel-monitor.service", "realtime-media-worker-1",
     "immich_machine_learning", "stirling-pdf", "loki", "spotiflac-web",
 ]   # NOT home-agent-runner / claude-knowledge: Brad's phone + voice agents (offender cap only)
 SHED_CORES = 0.05
-SHED_S = 60                            # hot (or throttled) this long -> shed
+SHED_S = 60                            # in thermal trouble this long -> shed
 THERMAL_C = 90                         # package temp at/above = throttling territory
 SLOW_MHZ = 1000                        # average core clock below = throttled
+
+
+class Rules:
+    """Timers and decisions only (no I/O), so test_rules.py can replay a night."""
+
+    def __init__(self) -> None:
+        self.thermal_since = self.emerg_since = self.busy_since = self.calm_since = None
+        self.last_cap = None
+        self.shed_done = self.busy_alerted = False
+
+    def step(self, now: float, l1: float, psi: float, temp: int, mhz: int, cores: float,
+             capped: bool) -> list[str]:
+        self.thermal = l1 > NCPU and (temp >= THERMAL_C or (0 < mhz < SLOW_MHZ and cores > NCPU / 2))
+        emergency = self.thermal or l1 > RUNAWAY_LOAD
+        busy = l1 > HOT_LOAD or (psi > HOT_PSI and not capped)
+        calm = l1 < CALM_LOAD and temp < THERMAL_C - 10 and (capped or psi < CALM_PSI)
+        self.thermal_since = (self.thermal_since or now) if self.thermal else None
+        self.emerg_since = (self.emerg_since or now) if emergency else None
+        self.busy_since = (self.busy_since or now) if busy else None
+        self.calm_since = (self.calm_since or now) if calm else None
+        out = []
+        if self.thermal_since and now - self.thermal_since >= SHED_S and not self.shed_done:
+            self.shed_done = True
+            out.append("shed")
+        if (self.emerg_since and now - self.emerg_since >= HOT_S
+                and (self.last_cap is None or now - self.last_cap >= ESCALATE_S)):
+            self.last_cap = now
+            self.busy_alerted = True       # the cap alert already told Brad
+            out.append("cap")
+        elif self.busy_since and now - self.busy_since >= BUSY_ALERT_S and not self.busy_alerted:
+            self.busy_alerted = True
+            out.append("busy")
+        if self.calm_since:
+            self.last_cap, self.busy_alerted = None, False
+            if not capped:
+                self.shed_done = False
+            elif now - self.calm_since >= RELEASE_S:
+                out.append("release")
+        return out
 
 
 def log(*a):
@@ -237,7 +283,8 @@ def cap(rel: str, st: dict, cores: float = THROTTLE_CORES) -> bool:
     except OSError as exc:
         log(f"cap {rel} failed: {exc}")
         return False
-    st.setdefault("caps", {})[rel] = {"before": before, "at": time.time(), "name": describe(rel)[0]}
+    st.setdefault("caps", {})[rel] = {"before": before, "at": time.time(), "name": describe(rel)[0],
+                                     "shed": cores == SHED_CORES}
     return True
 
 
@@ -267,10 +314,10 @@ def main() -> None:
 
     os.nice(0)
     prev, prev_t = leaf_usage(), time.monotonic()
-    hot_since = calm_since = last_action = stress_since = None
-    shed_done = False
+    rules = Rules()
     alerted = False
-    log(f"up: hot load>{HOT_LOAD} or psi>{HOT_PSI} for {HOT_S}s; ncpu={NCPU}")
+    log(f"up: shed/cap if >={THERMAL_C}C or <{SLOW_MHZ}MHz busy, cap if load>{RUNAWAY_LOAD:g}; "
+        f"alert only if load>{HOT_LOAD:g} or psi>{HOT_PSI:g} for {BUSY_ALERT_S}s; ncpu={NCPU}")
     while True:
         time.sleep(SAMPLE_S)
         now_t, now = time.monotonic(), time.time()
@@ -280,58 +327,61 @@ def main() -> None:
         prev, prev_t = cur, now_t
         l1, psi = load1(), psi_some60()
         temp, mhz = thermal()
-        throttled = (temp >= THERMAL_C or 0 < mhz < SLOW_MHZ) and l1 > NCPU
-        hot = l1 > HOT_LOAD or psi > HOT_PSI
-        calm = l1 < CALM_LOAD and psi < CALM_PSI and temp < THERMAL_C - 10
-        stress_since = (stress_since or now) if (hot or throttled) else None
+        caps = st.setdefault("caps", {})
+        todo = rules.step(now, l1, psi, temp, mhz, sum(c for c, _ in rates), bool(caps))
+        state = f"load {l1:.0f}, cpu {temp}C at {mhz} MHz, pressure {psi:.0f}%"
+        top = ", ".join(f"{describe(r)[0].rsplit('/', 1)[-1]} {c:.1f}" for c, r in rates[:4])
 
-        if stress_since and now - stress_since >= SHED_S and not shed_done:
-            caps = st.setdefault("caps", {})
+        if "shed" in todo:
             shed = []
             for rel in cur:
                 m = shed_match(rel)
                 if m and rel not in caps and cap(rel, st, SHED_CORES):
                     shed.append(m)
             save_state(st)
-            shed_done = True
             if shed:
-                msg = (f"load {l1:.0f}, cpu {temp}C at {mhz} MHz. Paused (capped to {SHED_CORES:g} core): "
+                msg = (f"{state}. Paused (capped to {SHED_CORES:g} core): "
                        f"{', '.join(shed)}. Auto-restored after 30 min calm.")
                 log(msg)
-                pushover("Beelink hot - shed low-priority services", msg)
-        hot_since = (hot_since or now) if hot else None
-        calm_since = (calm_since or now) if calm else None
+                pushover("Beelink overheating - shed low-priority services", msg)
 
-        if hot_since and now - hot_since >= HOT_S and (last_action is None or now - last_action >= ESCALATE_S):
-            caps = st.setdefault("caps", {})
+        if "cap" in todo:
+            why = "overheating" if rules.thermal else "runaway load"
             target = next(((c, r) for c, r in rates
                            if c >= MIN_OFFENDER_CORES and r not in caps and not describe(r)[1]), None)
-            snap = snapshot(rates, f"overloaded load1={l1} psi60={psi}")
-            top = ", ".join(f"{describe(r)[0]} {c:.1f}" for c, r in rates[:4])
-            if target and len(caps) < MAX_CAPS and cap(target[1], st):
+            snap = snapshot(rates, f"{why} load1={l1} psi60={psi}")
+            n_caps = sum(not c.get("shed") for c in caps.values())
+            if target and n_caps < MAX_CAPS and cap(target[1], st):
                 save_state(st)
-                msg = (f"load {l1:.0f}, cpu pressure {psi:.0f}%. Capped {describe(target[1])[0]} "
+                msg = (f"{state}. Capped {describe(target[1])[0]} "
                        f"({target[0]:.1f} cores) to {THROTTLE_CORES:g} core. Top: {top}. Snapshot {snap}")
                 log(msg)
-                pushover("Beelink overloaded - capped offender", msg)
+                pushover(f"Beelink {why} - capped offender", msg)
             elif not alerted:
-                msg = f"load {l1:.0f}, cpu pressure {psi:.0f}%. Nothing cappable. Top: {top}. Snapshot {snap}"
+                msg = f"{state}. Nothing cappable. Top: {top}. Snapshot {snap}"
                 log(msg)
-                pushover("Beelink overloaded", msg)
-            alerted, last_action = True, now
+                pushover(f"Beelink {why}", msg)
+            alerted = True
 
-        if calm_since and now - calm_since >= RELEASE_S and st.get("caps"):
+        if "busy" in todo:
+            snap = snapshot(rates, f"busy load1={l1} psi60={psi}")
+            msg = f"{state}. Not overheating; nothing was slowed down. Top: {top}. Snapshot {snap}"
+            log(msg)
+            pushover(f"Beelink busy for {BUSY_ALERT_S // 60} min", msg)
+
+        if "release" in todo:
             names = release_all(st, "calm 30 min")
             save_state(st)
             pushover("Beelink calm - caps lifted", f"Released: {', '.join(names)}. Load {l1:.1f}.")
-        if calm_since:
-            alerted, last_action = False, None
-            if not st.get("caps"):
-                shed_done = False
+        if rules.calm_since:
+            alerted = False
 
+        # hot_for_s launches the tank's Claude at 600 s: emergencies only, not a busy box
         STATUS.parent.mkdir(parents=True, exist_ok=True)
         STATUS.write_text(json.dumps({
-            "ts": now, "load1": l1, "psi_some60": psi, "cpu_temp_c": temp, "cpu_mhz": mhz, "throttled": throttled, "hot_for_s": int(now - hot_since) if hot_since else 0,
+            "ts": now, "load1": l1, "psi_some60": psi, "cpu_temp_c": temp, "cpu_mhz": mhz, "throttled": rules.thermal,
+            "hot_for_s": int(now - rules.emerg_since) if rules.emerg_since else 0,
+            "busy_for_s": int(now - rules.busy_since) if rules.busy_since else 0,
             "caps": st.get("caps", {}), "top": [[round(c, 2), describe(r)[0]] for c, r in rates[:8]],
         }))
         os.chmod(STATUS, 0o644)

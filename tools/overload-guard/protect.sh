@@ -5,7 +5,7 @@
 # recreate (idempotent). Keep the list in sync with PROTECTED in guard.py.
 for c in homeassistant node-red-container-main adguardhome mosquitto zigbee2mqtt \
          zwave-js-ui caseta2mqtt homebridge-homebridge-1 \
-         voice-orchestrator snapserver \
+         voice-orchestrator snapserver realtime \
          music-assistant-server tts-router-wyoming_openai-1 tts_router_new-wyoming_openai-1; do
   docker update --cpu-shares 26214 "$c" >/dev/null && echo "ok $c" || echo "FAILED $c"
 done
