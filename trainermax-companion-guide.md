@@ -219,7 +219,14 @@ on every refresh; a second refresher would break the live proxy.
 the last-picked athlete). API `GET /api/portal/<athlete>/bike/team` (`ridestore.team_card`):
 every rider with cycling on, the viewer first, with FTP, W/kg (from the player state's weight;
 raw weight is not sent), idle-decayed levels, this week vs last, 12 weeks of TSS and the last 5
-rides of at least 2 min (summary numbers only). Only your own rides link to their detail.
+rides of at least 2 min (summary numbers only).
+**2026-12-22:** one compact row per rider (latest ride), tap to expand (open rider kept in the URL
+hash). Every listed ride opens in the ride page: `/api/portal/<me>/bike/rides/<id>` (+ `/altitude`)
+serves your own ride or, when both of you have cycling on, a teammate's (`app._team_ride`), heart
+rate included; lists/dashboard/trends stay your own. No gate change needed. On boxes under 640 px
+the profile chart draws at real width with a readout line above it instead of the tooltip (`tm.js`).
+Rollback tag `strava-proxy-strava-proxy:pre-teamrides-20261222`. The companion takes ~25 s to
+answer after a restart (startup work on the big DBs).
 Running-only athletes get 404. Rollback tags `pre-team-20261121t145150z` (companion + gate).
 Android app 1.6.0 (published 2026-11-21) shows the page in a Ride-mode **Team** tab (WebView,
 UA tag `TrainerMaxApp`; `tm.js` adds `.inapp`, which hides the web header).
