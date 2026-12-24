@@ -146,6 +146,12 @@ on every refresh; a second refresher would break the live proxy.
   The coach can edit the athlete's About list (`about` proposal, 25 lines max). `coach/prompts/app_reference.md`
   (how the fitness model, race anchor, illness pause, paces and Monday check work) is filled into the chat, race and
   Monday prompts via `{app_reference}`: update it when the model or the Monday check changes.
+- Watch numbers stay in the background (2026-12-24, Brad): the coach never raises resting heart rate, HRV or sleep unless
+  asked (or the athlete says they feel run down), or a run came out clearly harder than usual and the number explains it. No session is ever
+  conditional on a watch number; conditions are how they feel. Prompts: notes `system_v12`, `monday_v2`, `race_week_v2`,
+  `race_eve_v3`, `chat_v14`. The flag (`wellness.RHR_HIGH_BPM`, also the amber calendar badge) is 5 over the 30-night normal,
+  was 3; `stats.compare` still splits at 3. The live note prompt is set by the drop-in
+  `~/.config/systemd/user/trainermax-notifyd.service.d/note-prompt.conf`. Rollback image `trainermax-companion:pre-rhr-20261224`.
 - Monday check (`portal.adapt_week`): routine decisions keep the workouts already on the next `STABLE_WEEKS` (3)
   weeks (type and day; paces refreshed); sick/hurt/missed/break/recovery/travel/rundown reshape. Paces move at most
   2 % a week either way (slower only after 3 Mondays). Week mark `hrhigh` holds paces the next Monday.
