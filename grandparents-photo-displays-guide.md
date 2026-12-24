@@ -305,9 +305,14 @@ unreachable 2026-09-07 to 10-21. In the December 18 outage the Pi kept running:
 the client logged about 1,500 failed syncs, all connect timeouts, until a power
 cycle. Wi-Fi vs Tailscale could not be told apart (journal was memory-only).
 
-Found on site: repeated `Undervoltage detected!` in dmesg (Pi 4 also powering a
-USB SSD, touchscreen on USB). Possible trigger, not proven. Check with
-`vcgencmd get_throttled` (bit 0 = low now, 0x50000 = has happened since boot).
+Undervoltage is expected here and is an accepted trade-off (Brad, 2026-12-24):
+on this display, the Montierth panel and the home kitchen display, one 3 A
+supply plugs into the monitor, which feeds the Pi through its 5 V header pins.
+`Undervoltage detected!` in dmesg follows from that sharing. The home display
+has logged thousands and is very stable, so do not treat the warnings alone as
+the cause of a dropout. The real fix is separate USB-C feeds for monitor and
+Pi, not done because the second cable is ugly on a countertop. Revisit only if
+saved logs show voltage dips lining up with network drops.
 
 Installed from `steinhorst-display-monitoring/` (source of truth):
 
