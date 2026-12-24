@@ -1,0 +1,8 @@
+[Unit]
+Description=Steinhorst display network self-healing
+After=NetworkManager.service
+
+[Service]
+Type=oneshot
+TimeoutStartSec=180
+ExecStart=/usr/local/sbin/steinhorst-net-watchdog

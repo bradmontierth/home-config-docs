@@ -1,0 +1,82 @@
+#!/usr/bin/env bash
+# Network self-healing for the Steinhorst photo display. Runs every minute.
+#   router + internet unreachable -> reconnect Wi-Fi; restart NetworkManager every 5th failure
+#   internet OK, tailnet dead 15m -> restart tailscaled (at most every 30 min)
+#   network or tailscale down 1h  -> reboot (at most every 6 h)
+# "Beelink unreachable but tailscale itself says online" never reboots: that is
+# probably a Beelink outage. Outage timers live in /run and use uptime, so they
+# reset on boot and ignore clock jumps. A zero/empty file means "not set".
+# Source: beelink home_config/steinhorst-display-monitoring. Log: journalctl -t steinhorst-net-watchdog
+set -u
+CONNECTION="${CONNECTION:-laretherGa}"
+IFACE="${IFACE:-wlan0}"
+BEELINK_URL="${BEELINK_URL:-http://100.79.129.106:8088/health}"
+TS_RESTART_AFTER=900
+TS_RESTART_EVERY=1800
+REBOOT_AFTER=3600
+REBOOT_EVERY=21600
+RUN=/run/steinhorst-net-watchdog
+STATE=/var/lib/steinhorst-net-watchdog
+mkdir -p "$RUN" "$STATE"
+
+log() { logger -t steinhorst-net-watchdog -- "$*"; }
+up() { cut -d. -f1 /proc/uptime; }
+get() { local v; v=$(cat "$1" 2>/dev/null); case "$v" in ''|*[!0-9]*) echo 0 ;; *) echo "$v" ;; esac; }
+# Seconds since the outage named $1 began (starts the clock on first call).
+down_for() { [ -s "$RUN/$1" ] || up >"$RUN/$1"; echo $(( $(up) - $(get "$RUN/$1") )); }
+clear_down() { if [ -s "$RUN/$1" ]; then log "recovered: $1 after $(down_for "$1")s"; : >"$RUN/$1"; fi; }
+
+internet_ok() { ping -c 1 -W 3 1.1.1.1 >/dev/null 2>&1 || ping -c 1 -W 3 8.8.8.8 >/dev/null 2>&1; }
+lan_ok() {
+  local gw; gw=$(ip route show default | awk '{print $3; exit}')
+  { [ -n "$gw" ] && ping -c 2 -W 2 "$gw" >/dev/null 2>&1; } || internet_ok
+}
+tailscale_online() {
+  timeout 10 tailscale status --json 2>/dev/null | python3 -c \
+    'import json,sys; d=json.load(sys.stdin); sys.exit(not (d["BackendState"]=="Running" and d["Self"]["Online"]))' 2>/dev/null
+}
+maybe_reboot() {
+  local now last; now=$(date +%s); last=$(get "$STATE/last-reboot")
+  [ $(( now - last )) -ge "$REBOOT_EVERY" ] || return 0
+  echo "$now" >"$STATE/last-reboot"
+  log "REBOOT: $1"; journalctl --sync; sync
+  systemctl reboot
+  exit 0
+}
+
+if ! lan_ok; then
+  t=$(down_for wifi); n=$(( $(get "$RUN/fails") + 1 )); echo "$n" >"$RUN/fails"
+  log "network down ${t}s, attempt $n: reconnecting $CONNECTION (state: $(nmcli -g GENERAL.STATE device show "$IFACE" 2>&1 | head -1))"
+  [ "$t" -ge "$REBOOT_AFTER" ] && maybe_reboot "network down ${t}s"
+  if [ $(( n % 5 )) -eq 0 ]; then
+    log "restarting NetworkManager"
+    systemctl restart NetworkManager; sleep 10
+  fi
+  nmcli radio wifi on
+  nmcli device set "$IFACE" managed yes
+  out=$(nmcli --wait 25 connection up "$CONNECTION" ifname "$IFACE" 2>&1) || log "reconnect failed: $out"
+  sleep 3
+  lan_ok || exit 0
+fi
+clear_down wifi
+echo 0 >"$RUN/fails"
+
+if curl -fsS -o /dev/null --max-time 10 "$BEELINK_URL" 2>/dev/null; then
+  clear_down tailnet; echo 0 >"$RUN/ts-restart"
+  exit 0
+fi
+
+t=$(down_for tailnet)
+if tailscale_online; then ts=online; else ts=offline; fi
+if internet_ok; then net=ok; else net=down; fi
+log "beelink unreachable ${t}s, internet=$net, tailscale=$ts"
+[ "$t" -ge "$REBOOT_AFTER" ] && [ "$ts" = offline ] && maybe_reboot "tailscale offline ${t}s, internet=$net"
+if [ "$net" = ok ] && [ "$t" -ge "$TS_RESTART_AFTER" ]; then
+  last=$(get "$RUN/ts-restart")
+  if [ "$last" -eq 0 ] || [ $(( $(up) - last )) -ge "$TS_RESTART_EVERY" ]; then
+    up >"$RUN/ts-restart"
+    log "restarting tailscaled"
+    systemctl restart tailscaled
+  fi
+fi
+exit 0

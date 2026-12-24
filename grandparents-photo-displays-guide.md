@@ -298,6 +298,32 @@ single client sync thread stalls
         +--> local cached slideshow continues normally
 ```
 
+## Steinhorst Self-Healing (2026-12-24)
+
+Dropped off the tailnet 2026-12-03 to 12-11 and 12-18 to 12-24, and was mostly
+unreachable 2026-09-07 to 10-21. In the December 18 outage the Pi kept running:
+the client logged about 1,500 failed syncs, all connect timeouts, until a power
+cycle. Wi-Fi vs Tailscale could not be told apart (journal was memory-only).
+
+Found on site: repeated `Undervoltage detected!` in dmesg (Pi 4 also powering a
+USB SSD, touchscreen on USB). Possible trigger, not proven. Check with
+`vcgencmd get_throttled` (bit 0 = low now, 0x50000 = has happened since boot).
+
+Installed from `steinhorst-display-monitoring/` (source of truth):
+
+- `steinhorst-net-watchdog` (`/usr/local/sbin`, timer every minute): reconnects
+  Wi-Fi if router and internet are unreachable, restarts NetworkManager every
+  5th failure; restarts tailscaled after 15 min of internet without tailnet;
+  reboots after 1 h with the network or Tailscale down, at most every 6 h.
+  A Beelink outage alone never reboots it.
+- `steinhorst-weekly-reboot.timer`: Sundays 04:00.
+- Wi-Fi power save off on connection `laretherGa`.
+- Persistent journal, 300 MB cap. Raspberry Pi OS already enables the hardware
+  watchdog (1 min).
+
+Logs: `sudo journalctl -t steinhorst-net-watchdog`; add `-b -1` for the
+previous boot. Tested 2026-12-24: Wi-Fi disconnect, tailscaled restart, reboot.
+
 ## Montierth Incident: 2026-07-02
 
 Heartbeats stopped at `2026-07-02 04:45 UTC` after the N100 rebooted. The

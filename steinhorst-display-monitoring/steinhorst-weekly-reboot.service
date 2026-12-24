@@ -1,0 +1,8 @@
+[Unit]
+Description=Weekly preventive reboot
+
+[Service]
+Type=oneshot
+# Skip if up under an hour (the clock can jump past Sunday 04:00 just after boot).
+ExecCondition=/bin/sh -c 'test "$(cut -d. -f1 /proc/uptime)" -gt 3600'
+ExecStart=/usr/bin/systemctl reboot
