@@ -690,6 +690,33 @@ import tooling, the kiosk ownership/session protocol, checks, and limitations.
 The kitchen and family-room satellites end follow-up listening for successful
 animal playback. Replay and Close are on screen; a new wake or timer interrupts.
 
+## Music card (2026-12-26)
+
+While music reaches the kitchen or the family-room TV, a card takes the radar's
+grid slot (artwork, transport, 60px volume bar). It replaced the full-screen
+now-playing pop-up; the large view opens only by tapping the artwork.
+
+- Backend `app/music.py` holds one Music Assistant websocket, re-reads queues on
+  events (and every 5 s) and pushes `{type:"music"}` over `/api/live`. Phone, voice,
+  NFC and synced groups all show; bedroom-only music and announcements do not.
+- Routes: `GET /api/music`, `POST /api/music/command`, `GET /api/music/art/{key}`
+  (artwork is proxied because Tempo's stream URLs contain the Navidrome login).
+- Commands go to the owner: a phone session via home-audio-adapter :8461, the
+  kitchen speaker via nfc-jukebox :8769 (volume rules and the 1-hour hold), the rest
+  straight to Music Assistant.
+- The slider moves only the kitchen in a group, or the TV player when the TV plays
+  alone. Dragging is relative; a tap or -/+ changes it by 5.
+- Paused music stays 10 minutes. The kitchen reports a pause as `idle`; an idle queue
+  that still has a current item is treated as paused.
+- New speaker groups in home-audio-adapter `ROUTE_PRESETS` that include the kitchen or
+  TV must also be added to `BRIDGE_QUEUES` in `app/music.py`.
+- Scan pushes to `/api/jukebox/event` and the `show_music` voice event now only flip
+  the slot from radar back to music.
+- Tests: `.venv/bin/python -m unittest tests.test_music`.
+
+The radar base map is Esri dark grey (dimmed in CSS); CARTO's tiles started
+returning "API KEY REQUIRED" in December 2026.
+
 ## Speaker announcement captions (2026-10-03)
 
 The text of anything said on the kitchen big speakers (MA player
