@@ -148,10 +148,17 @@ on every refresh; a second refresher would break the live proxy.
   Monday prompts via `{app_reference}`: update it when the model or the Monday check changes.
 - Watch numbers stay in the background (2026-12-24, Brad): the coach never raises resting heart rate, HRV or sleep unless
   asked (or the athlete says they feel run down), or a run came out clearly harder than usual and the number explains it. No session is ever
-  conditional on a watch number; conditions are how they feel. Prompts: notes `system_v12`, `monday_v2`, `race_week_v2`,
+  conditional on a watch number; conditions are how they feel. Prompts then: notes `system_v12`, `monday_v2`, `race_week_v2`,
   `race_eve_v3`, `chat_v14`. The flag (`wellness.RHR_HIGH_BPM`, also the amber calendar badge) is 5 over the 30-night normal,
   was 3; `stats.compare` still splits at 3. The live note prompt is set by the drop-in
   `~/.config/systemd/user/trainermax-notifyd.service.d/note-prompt.conf`. Rollback image `trainermax-companion:pre-rhr-20261224`.
+- Flat runs get plain pace (2026-12-27, trainer_max 7b81e52, Rachel's feedback): a run climbing at most 30 ft/mi (`coachfacts.flat_run`)
+  reaches the coach without hill-adjusted pace, climb or feet up/down, because on flat ground those are mostly altimeter
+  wander (10-25 s/mi on a one-minute rep). A split or lap with a real climb or drop (`real_climb`: 15+ ft and 35+ ft/mi)
+  keeps them. Same rule in the chat tools (`stats.py`). Judged per run, not per athlete. The run page still shows
+  everything (`run_facts(all_climbs=True)`); fitness, zones and race course predictions are unchanged. Prompts: notes
+  `system_v13`, chat `chat_v15`. Rollback: image `strava-proxy-strava-proxy:pre-flathills-20261227`, `COACH_NOTE_PROMPT=v12`
+  in the drop-in, `COACH_CHAT_PROMPT=chat_v14.md` for chatd.
 - Monday check (`portal.adapt_week`): routine decisions keep the workouts already on the next `STABLE_WEEKS` (3)
   weeks (type and day; paces refreshed); sick/hurt/missed/break/recovery/travel/rundown reshape. Paces move at most
   2 % a week either way (slower only after 3 Mondays). Week mark `hrhigh` holds paces the next Monday.
