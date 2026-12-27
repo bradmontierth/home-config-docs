@@ -42,6 +42,8 @@ Own LAN IP 192.168.10.3 via macvlan; the Beelink itself uses https://10.99.3.3/.
   owner account exists yet. At cutover: restore a newer backup if there is one, reattach,
   create the owner, point devices at http://192.168.10.3:8080/inform, `unless-stopped`.
 
+Full gateway migration plan: `opnsense-migration-plan.md`.
+
 ## Watchdog
 
 `udm-flash-watch/udm_flash_watch.sh`, Beelink cron every 5 min. Over SSH it does a

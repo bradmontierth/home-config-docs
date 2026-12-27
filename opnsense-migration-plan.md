@@ -1,0 +1,189 @@
+# UDM Pro → OPNsense migration plan
+
+Written 2026-12-27 from the UniFi backup of that morning. Status: PLAN, nothing cut over.
+Background, incidents and controller trial: `udm-flash-guide.md`.
+
+- **New gateway:** Minisforum M1 Plus (i5-12600H, 16 GB, dual 2.5 GbE), OPNsense 26.7 on bare metal. Due 2026-12-29.
+- **UniFi controller:** Docker on the Beelink, `/home/pi/unifi-os-server`, 192.168.10.3 (not tank). Trial passed.
+- **Switches and AP stay.** USW-24 replaces the interim TP-Link switches when it arrives.
+- **Working files:** `/home/pi/opnsense-migration/` (not in git): `unf.py` reads the backup, `reservations.csv`,
+  `unreserved_devices.csv`. Secrets (WireGuard private key, Wi-Fi passwords) stay in the `.unf`; never copy them here.
+
+## Order of work
+
+Each phase can be undone on its own. Do phase 4 in daytime with Brad home, not during the light show or bedtime.
+
+### 0. Now
+- [x] Garage trunk through a TL-SG108: all VLANs pass (2026-12-27).
+- [ ] Overnight soak: Lorex NVR (~40 Mbps constant) plus the light show through it.
+- [ ] 2026-12-27 ~20:00: check the WAN lease renewed (`ssh udmp 'ip -4 addr show eth8 | grep valid'`).
+
+### 1. Move the LAN off the UDM's ports (before the new box arrives)
+The garage cable already runs through one TL-SG108 into UDM port 8. Chain the second TL-SG108 to it with ONE cable
+and move the UDM's LAN cables onto them one at a time: Basement Switch,
+Lite 8, Office Switch, Beelink, Main 16, GX10, Family Room Switch. The one cable to UDM port 8 then carries
+everything. If the USW-24 is already here, adopt it and use it instead. Cutover then means moving two cables, and so does rollback. Never add a second cable between any two boxes (loop).
+Everything routed between networks then shares one 1 Gbps link to the UDM; today's camera load is ~40 Mbps.
+
+### 2. Bench the M1 Plus
+- [ ] Live USB first: `pciconf -lv`. Intel `8086:125c` (i226-V) = keep. Realtek `10ec:8125` = return it.
+- [ ] BIOS: power on after AC loss. Prove it by pulling the plug.
+- [ ] Install OPNsense 26.7 on ZFS. Bench LAN = 10.99.0.1/24 so it cannot clash with the live 192.168.10.1.
+      WAN = any main-LAN port. Update fully; install `os-mdns-repeater`; take a ZFS snapshot.
+- [ ] Run it overnight under load before trusting it.
+
+### 3. Build the real config
+Everything in "Target configuration", prepared over the bench network. Unplug the bench WAN cable BEFORE applying the
+real LAN address: 192.168.10.0/24 on both sides would clash. Then test with one laptop on the box's LAN: DHCP, a reservation, each
+VLAN, a blocked path, WireGuard. Export the config to the Beelink.
+
+### 4. Cutover (~1 hour set aside, internet down for minutes if it goes well)
+1. Take a fresh UniFi backup if the UDM's controller is working that day (a power cycle usually revives it for a while).
+2. Shut the UDM down and unplug it. Two boxes must never both be 192.168.10.1.
+3. Move the TP-Link uplink to the M1's LAN port and the ISP cable to its WAN port. Power it on.
+4. Run the acceptance tests below.
+
+**Rollback:** power off the M1, move the same two cables back, power on the UDM. Keep the UDM intact until two
+clean weeks have passed. If it is not right within an hour, roll back and debug on the bench.
+
+### 5. Controller, same day once routing is stable
+Switches and the AP keep working without a controller, but nothing can be changed and presence stays down.
+1. Restore the newest backup into the trial container, reattach it to the LAN, create the owner account,
+   set `restart: unless-stopped`.
+2. Check in the UI that VLANs 20/30/40 and all four Wi-Fi networks are still defined with no UniFi gateway present.
+3. Devices report to 192.168.10.1:8080. Move ONE first, the Garage Switch, with `set-inform http://192.168.10.3:8080/inform`
+   over SSH. Confirm its VLANs survive (Dig-Octa .30.234 and NVR .40.90 answer), then do the rest, AP last.
+
+### 6. Afterwards
+- [ ] Fix everything in "Things that talk to the UDM".
+- [ ] USW-24 arrives: adopt it, move cables off the TP-Links a few at a time.
+- [ ] After two stable weeks: Suricata, alert-only first (see IPS).
+- [ ] Retire the UDM and the `udm-flash-watch` cron.
+
+## Target configuration
+
+### Interfaces
+WAN: DHCP, IPv4 only (IPv6 is off today). Clone the UDM's WAN MAC (on its `eth8`) so the ISP is likely to hand out
+the same address; the two are never connected at once. LAN: one port, main LAN untagged plus tagged VLANs, as the switches expect now.
+
+| Network | VLAN | Gateway | DHCP range | DNS handed out | NTP |
+|---|---|---|---|---|---|
+| Main | none | 192.168.10.1/24 | .6–.254 | .217, .187 | default |
+| Guest | 20 | 192.168.20.1/24 | .6–.254 | 192.168.10.217 | default |
+| NoT | 30 | 192.168.30.1/24 | .6–.254 | 192.168.10.217 | 192.168.10.217 |
+| IoT | 40 | 192.168.40.1/24 | .6–.254 | 192.168.10.217 | default |
+| WireGuard | tunnel | 192.168.3.1/24 | fixed peers | set in the phones | n/a |
+
+DHCP: Dnsmasq (OPNsense's default for a home this size and what the UDM uses). 24 h leases, domain `localdomain`.
+Its DNS side stays off for clients; they use AdGuard. The box itself uses public resolvers so it does not depend on the Beelink.
+
+**Reservations:** 125 (37 main, 4 guest, 45 NoT, 39 IoT), no duplicate addresses or MACs. Four names repeat
+(lifx-coffee-corner, taylor-phone, amazon-echo, wyzecam) and need suffixes. Export a blank hosts CSV from the box
+to get its exact columns, then convert. Another 47 devices have no reservation and only keep their address by
+renewing it (`unreserved_devices.csv`, MACs included). Reserve them all at their current addresses, since a new
+router has no memory of them. The ones that would hurt: GX10 192.168.10.187 (backup DNS), speaker-pi .10.140
+(snapserver), Jetson .10.197 (Frigate), media .10.150, Lutron .30.204, Tesla Powerwall poller .40.244, and every
+UniFi switch and the AP. Refresh both lists just before cutover.
+
+### NAT
+Port forwards (destination NAT), TCP+UDP unless noted:
+1. NoT, any → not .217, port 53 → 192.168.10.217:53
+2. IoT, same. 3. Guest, same.
+4. Main, source not .217, → not .217, port 53 → 192.168.10.217:53
+5. NoT, UDP 123 → not .217 → 192.168.10.217:123 (chrony)
+
+Source NAT: on the main interface, main LAN → 192.168.10.217:53 becomes 192.168.10.1. Without it, rule 4's replies
+bypass the router and fail. Plus normal WAN NAT for all four networks and 192.168.3.0/24. No WAN port forwards. UPnP stays off.
+
+### Firewall
+The backup's 158 policies are 41 distinct rules copied across zones; 33 are on. Rewritten per network, first match wins.
+`LOCAL` = 192.168.0.0/16, wider than UniFi's list, which misses the VPN range (so IoT and Guest can reach the phones' tunnel addresses today).
+
+**All VLANs:** allow DHCP and ping to the gateway; block its web page and SSH from Guest, NoT and IoT (UniFi allows this today).
+
+**IoT (40)**
+1. Allow → 192.168.10.217 port 53
+2. Allow → 192.168.10.77, .217 (Hubitat, Beelink)
+3. Allow Chromecast group → main LAN (includes Plex/media)
+4. Allow Google Homes → 192.168.10.160 (holds a live lease; identify it)
+5. Reject Lorex 192.168.40.90 → anything
+6. Block → LOCAL; block port 53/5053 → anywhere; allow the rest (internet)
+
+**NoT (30)**
+1. Allow → 192.168.10.77, .217 (covers MQTT, Geiger, Ecowitt, DNS and NTP)
+2. Allow Lutron .204, Ecowitt .91, AirGradient .46, MQTT group → 192.168.10.92
+3. Allow Lutron .204 → internet ("temp" rule, still on: ask Brad)
+4. Allow tesla-y-dash .165 → any (labelled "for install": ask Brad)
+5. Block everything else, internet included
+
+**Guest (20)**
+1. Allow → 192.168.10.217 port 53
+2. Allow → Chromecast and Google Home groups
+3. Allow Nanny phones (.47, .158) → 192.168.10.49, 192.168.30.178
+4. Allow → 192.168.10.92 and .217 on every port today ("RPI speaker"): narrow to the ports needed (ask Brad)
+5. Block → LOCAL; block port 53/5053 → anywhere; allow the rest
+
+**Main:** block Roborock .72, Snoo .124, Family Room TV .176 → LOCAL (Hubitat → TV still works, replies are automatic);
+allow everything else. The controller also has "Family Room TV" blocked as a client: confirm whether that is intended.
+**WireGuard:** allow to anywhere.
+**WAN in:** UDP 51870 only.
+
+Dropped: rules between devices on the same network (Echo to Echo, Fire TV to Fire TV), which never cross the router;
+the eight disabled rules; the old PiVPN rule; retired hosts .250 and .23 (and .78, currently not answering: confirm).
+Log every block. That is the visibility UniFi lacked.
+
+### WireGuard
+Instance: UDP 51870, 192.168.3.1/24, the UDM's existing private key read from the backup at build time. Peers keep
+their public keys: Pixel .3.2, Adrienne's phone .3.3, Brad's iPad .3.4, Adrienne's iPad .3.6. Phones need no edits:
+they dial the DuckDNS name, which Node-RED on the Beelink updates. Assign the tunnel as an interface so outbound NAT
+is created automatically, and add the MSS clamp from OPNsense's guide. The phones are full-tunnel and always on, even at home,
+so test on Wi-Fi and cellular. If the public IP changed, toggle the tunnel once per phone.
+
+### Casting and discovery
+`os-mdns-repeater` on Main, Guest, NoT and IoT, matching UniFi's "all networks". Its limit is five interfaces.
+
+### IPS
+UniFi has it blocking on all four networks. Start without it: one report describes this CPU locking up with IPS on.
+After two stable weeks, alert-only on the parent LAN interface with hardware offloads disabled, then block selected
+categories. Exempt phone uploads to the Beelink, which UniFi used to block.
+
+## Acceptance tests
+
+- [ ] Internet from main, guest and IoT; none from an ordinary NoT device
+- [ ] `ping` sweep matches the list taken before cutover (~99 devices)
+- [ ] A lookup sent to 192.0.2.53 gets an answer from main, NoT, IoT and guest (proves the DNS redirect); AdGuard shows it
+- [ ] Beelink itself can reach the internet and AdGuard resolves with the box freshly booted
+- [ ] NoT clock sync reaches chrony
+- [ ] IoT device cannot open a main-LAN host, the gateway page, or a phone's 192.168.3.x address
+- [ ] Phones: WireGuard on Wi-Fi and on cellular, internet and home services
+- [ ] Cast from a phone on main and on guest; a Google Home speaker answers
+- [ ] Hubitat, Lutron, Zigbee, MQTT, Voice PE units, WLED light show, every Lorex camera in Lookout and Frigate
+- [ ] Pushover arrives; Tailscale Funnel pages load; Strava webhook and Tesla bridge work
+- [ ] Pull the M1's plug: it returns alone and everything reconnects
+
+## Things that talk to the UDM
+
+| What | Change |
+|---|---|
+| Kitchen camera (G3 Instant, 192.168.30.47) | Runs only through Protect on the UDM. Lookout and Frigate lose it. Replace with an RTSP camera. |
+| Home Assistant `unifi` | Point at 192.168.10.3 with a local account. Its trackers feed the Node-RED "Unifi Presence" flow. |
+| Home Assistant `unifiprotect` | Remove with the UDM. |
+| `tools/unifi_api.py`, `chrony/`, `adguard/udmp-dns/` | Repoint the first; the other two are UDM-only history. |
+| Homepage link, `scripts/ping_check.sh` | Address unchanged; the link now opens OPNsense. |
+| Dhcp/ARP lookups over `ssh udmp` | Replace with the OPNsense API. |
+
+**Presence has been broken since 2026-11-16:** both phone trackers are `unavailable`, and `brad_presence` and
+`adrienne_presence` have read off since then. Fixing it will wake up away automations that have been quiet for six weeks
+(arm away, lights out, vacuum). Review "Away Presence" before repointing the integration.
+
+## Ongoing care
+- Config export to the Beelink nightly, plus one after each change. ZFS snapshot before each update.
+- Minor updates on a schedule; major versions by hand, a few weeks after release.
+- Claude's update review gets a read-only API key: it advises, it does not change the firewall.
+- Uptime alert through Pushover, noting that a dead gateway can only be reported once it is back.
+
+## Questions for Brad
+1. Kitchen camera: which replacement?
+2. Is the Lutron hub's internet access still wanted, and the Tesla USB's?
+3. Which services should guests reach on the Beelink and NodeRed Pi?
+4. Is "Family Room TV" meant to be blocked? Is Hubitat .78 ("3 Antennae") retired, and what is 192.168.10.160?
