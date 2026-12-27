@@ -14,7 +14,7 @@ USB bridge (`/dev/boot`, partitions boot3-boot6). It is suspected to be failing.
 
 Firmware was 6.0.19 (installed 2026-11-27) both times, so a bug is possible, but
 matching reports on older firmware were blamed on failing flash. Plan: replace it.
-Recommended 2026-12-27: UDM SE (Brad has not decided).
+Decided 2026-12-27: self-built OPNsense box (N150), UniFi OS Server on the Beelink (not tank).
 
 ## Watchdog
 
