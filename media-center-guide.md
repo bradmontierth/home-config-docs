@@ -125,7 +125,9 @@ Never copy token/key values into code, commits, logs or memory; reference the pa
   non-commercial datasets for flagged shows. Credit is on the app's Settings screen.
 - **Thumbnail worker** (background, nice 19, one file at a time): keyframe-only
   decode -> 240x136 tiles in 10x10 sprite sheets + keyframe times (the app's
-  exact seek index). The first pass over ~2,500 files takes ~2 days from 2026-10-10.
+  exact seek index). Until 2026-12-26 ffmpeg often aborted on out-of-order HEVC
+  keyframes and the partial index was saved (296 files; skips past its end jumped back);
+  fixed with `setpts=N` + an exit-code check, and those files were requeued. The first pass over ~2,500 files takes ~2 days from 2026-10-10.
 
 Status: `curl -H "X-MC-Token: $(cat /home/pi/cecret_lake/media_center/client_token)" http://192.168.10.150:8790/api/v1/status`
 (scan counts, `thumbs: {done, errors, total, cpu_hours}`, TMDB/IMDb results).
@@ -208,6 +210,12 @@ $ADB -s 192.168.40.67:5555 install -r app/build/outputs/apk/release/app-release.
   last one closes (`HouseSpeaker.kt`; explicit broadcast to
   `de.badaix.snapcast/.BroadcastReceiver`). Check with
   `ps -A | grep libsnapclient` (gone while playing).
+- **Lip sync seconds off on one start, fine on the next** (Harry Potter S1E1,
+  2026-12-25): the app opened the Dolby output just before the refresh-rate switch, the
+  HDMI resync killed it, and Android restored the track itself (`restoreTrack_l ... dead
+  IAudioTrack` in logcat). Since 0.25 nothing is prepared until the mode has settled; a
+  healthy start logs `display mode settled` BEFORE `SpdifStreamOut::open()`. Compare the
+  file's own sync before blaming the download.
 - Focus links (`focusProperties { down = … }`) to a card in a Lazy row crash the
   whole app on the key press when that card is scrolled off ("FocusRequester is
   not initialized"); scroll the row first, then `requestFocus()` (show page,
