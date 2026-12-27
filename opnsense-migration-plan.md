@@ -112,24 +112,24 @@ The backup's 158 policies are 41 distinct rules copied across zones; 33 are on. 
 **NoT (30)**
 1. Allow → 192.168.10.77, .217 (covers MQTT, Geiger, Ecowitt, DNS and NTP)
 2. Allow Lutron .204, Ecowitt .91, AirGradient .46, MQTT group → 192.168.10.92
-3. Allow Lutron .204 → internet ("temp" rule, still on: ask Brad)
-4. Allow tesla-y-dash .165 → any (labelled "for install": ask Brad)
-5. Block everything else, internet included
+3. Block Lutron .204 → LOCAL, then allow it → internet. Brad: the Lutron app fails with internet blocked, automations do not need it
+4. Block everything else, internet included
 
 **Guest (20)**
 1. Allow → 192.168.10.217 port 53
 2. Allow → Chromecast and Google Home groups
-3. Allow Nanny phones (.47, .158) → 192.168.10.49, 192.168.30.178
-4. Allow → 192.168.10.92 and .217 on every port today ("RPI speaker"): narrow to the ports needed (ask Brad)
-5. Block → LOCAL; block port 53/5053 → anywhere; allow the rest
+3. Allow → Lookout only: 192.168.10.49 TCP 8805 (page, PIN protected) and TCP+UDP 8555 (video). Nanny phones use the same rule
+4. Block → LOCAL; block port 53/5053 → anywhere; allow the rest
 
-**Main:** block Roborock .72, Snoo .124, Family Room TV .176 → LOCAL (Hubitat → TV still works, replies are automatic);
-allow everything else. The controller also has "Family Room TV" blocked as a client: confirm whether that is intended.
+**Main:** block Roborock .72, Snoo .124 → LOCAL;
+block Family Room TV .176 → anywhere (Brad: no smart-TV tracking, the Shield does the viewing);
+allow everything else. Keep the TV blocked as a client in UniFi too.
 **WireGuard:** allow to anywhere.
 **WAN in:** UDP 51870 only.
 
 Dropped: rules between devices on the same network (Echo to Echo, Fire TV to Fire TV), which never cross the router;
-the eight disabled rules; the old PiVPN rule; retired hosts .250 and .23 (and .78, currently not answering: confirm).
+the eight disabled rules; the old PiVPN rule; the Tesla USB install rule (.165 can still reach the Beelink);
+guest access to the Beelink and NodeRed Pi; retired hosts .250, .23 and Hubitat .78 (retired).
 Log every block. That is the visibility UniFi lacked.
 
 ### WireGuard
@@ -165,7 +165,7 @@ categories. Exempt phone uploads to the Beelink, which UniFi used to block.
 
 | What | Change |
 |---|---|
-| Kitchen camera (G3 Instant, 192.168.30.47) | Runs only through Protect on the UDM. Lookout and Frigate lose it. Replace with an RTSP camera. |
+| Kitchen camera (G3 Instant, 192.168.30.47) | Runs only through Protect on the UDM. Lookout and Frigate lose it. Replace with a Reolink E1 Pro (Wi-Fi, local RTSP once enabled; not the plain E1), on NoT with no internet, before cutover if possible. |
 | Home Assistant `unifi` | Point at 192.168.10.3 with a local account. Its trackers feed the Node-RED "Unifi Presence" flow. |
 | Home Assistant `unifiprotect` | Remove with the UDM. |
 | `tools/unifi_api.py`, `chrony/`, `adguard/udmp-dns/` | Repoint the first; the other two are UDM-only history. |
@@ -182,8 +182,8 @@ categories. Exempt phone uploads to the Beelink, which UniFi used to block.
 - Claude's update review gets a read-only API key: it advises, it does not change the firewall.
 - Uptime alert through Pushover, noting that a dead gateway can only be reported once it is back.
 
-## Questions for Brad
-1. Kitchen camera: which replacement?
-2. Is the Lutron hub's internet access still wanted, and the Tesla USB's?
-3. Which services should guests reach on the Beelink and NodeRed Pi?
-4. Is "Family Room TV" meant to be blocked? Is Hubitat .78 ("3 Antennae") retired, and what is 192.168.10.160?
+## Decided by Brad 2026-12-27
+Lutron keeps internet but nothing local beyond its rules; Tesla USB rule dropped; guests get DNS, casting and
+Lookout only; Family Room TV fully blocked; Hubitat .78 retired; kitchen camera must be Wi-Fi, cheap and not cloud based.
+
+Open: what is 192.168.10.160?
