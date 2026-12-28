@@ -1,7 +1,7 @@
 # Kitchen Dashboard Display Guide
 
 This guide documents the custom kitchen touchscreen dashboard in
-`/home/pi/dashboard_webapp` and the display-side VLC helper on `display-pi`.
+`/home/pi/dashboard_webapp`, shown by the kiosk browser on `display-pi`.
 
 ## Hosts And URLs
 
@@ -20,8 +20,6 @@ Display host:
 ssh display-pi
 hostname: kitchen-display-pi
 LAN IP: 192.168.10.92
-VLC helper: http://192.168.10.92:8778
-helper source: /home/pi/dashboard_webapp/display_helper
 ```
 
 The kitchen display browser is plain Chromium in kiosk mode. It is not
@@ -40,59 +38,46 @@ dashboard_webapp container
   narrow HA service proxy for allowlisted actions
 ```
 
-The display Pi runs a separate user service because VLC must open in the real
-graphical touchscreen session:
+### Cameras (in the page since 2026-12-28; VLC and its helper are retired)
+
+One full-screen camera view, `#camera-view` in `app.js` (`cam*` functions), with its state in
+`app/cameras.py`. Touch, voice and the doorbell all use the same calls:
 
 ```text
-~/.config/systemd/user/kitchen-vlc-helper.service
-  uvicorn app:app --host 0.0.0.0 --port 8778
-  launches VLC for named streams
-  launches a lightweight Tk overlay for Back / Play audio / Mute
+POST /api/camera/open/{simon|claire|doorbell}   503 if the kiosk does not confirm within 3 s
+POST /api/camera/close[?stream=doorbell]        with stream: only if that camera is showing
+POST /api/camera/audio/play/{stream}, /api/camera/audio/mute
+GET  /api/camera/status                         {"running", "stream", "session"}
 ```
 
-The dashboard camera buttons call:
+- **Video**: WebRTC from Lookout's go2rtc on the Optiplex. `<cam>_tile` (low-res, always running)
+  shows first, `<cam>_kitchen_display` (1440-wide H.264, converted on demand) takes over 0.4 s after
+  its first frame. Signalling goes dashboard -> Lookout `/api/webrtc` with the `kitchen` token
+  (`/home/pi/cecret_lake/dashboard_webapp/lookout_token`; role in lookout/auth.json: these three
+  cameras, no history, no PIN). Media goes Optiplex:8555 -> kiosk directly.
+- **Only the kiosk can watch** (by IP, `CAMERA_VIEWER_IPS`). Any other browser's camera tile still
+  opens the view on the kitchen screen, not on itself.
+- **TCP only**: `tcp_only()` strips UDP candidates. Over UDP, lost packets sometimes left Claire blank.
+- **Never a stale picture**: "Not live" after 3 s without frames, reconnect after 6 s, and reconnect
+  when more than 1 s behind live (a 4 s dropout left TCP video 1.5 s late until this was added).
+- **Audio** is on the kitchen speakers through HA. Closing stops it only if a camera's audio is on, so
+  music survives. The doorbell flow plays its own audio, so it opens with `?audio_started=true`;
+  without that, Back would leave the porch sound running.
+- **Z-order**: 1050, over the dashboard and app overlay, under timers, voice cards and captions.
+- **Voice**: orchestrator `camera.py` -> `CAMERA_HELPER_URL` (now `http://192.168.10.217:8777/api/camera`),
+  audio 2.5 s after opening so the spoken reply finishes first.
+- **Doorbell**: Node-RED `Doorbell` tab opens on a confirmed Frigate person and closes after 60 s.
 
-```text
-dashboard /api/vlc/open/{simon|claire|doorbell}
-  -> display-pi helper /open/{stream}
-  -> VLC fullscreen MJPEG stream
-  -> Python Tk overlay over VLC
-```
+Measured on the kiosk 2026-12-28 (filmed at 240 fps): 0 skipped frames for both VLC and the page, equal
+frame pacing, ~25% total CPU. First picture 0.6-0.8 s, sharp 1.2-2.1 s, against 3.7-4.0 s for VLC.
+Hardware decoding was not smoother and started 0.6-1 s slower, so `--disable-accelerated-video-decode`
+stays. Test kit: `diagnostics/camera-trial/` (local only, not in git).
 
-Voice reaches the same helper as of 2026-08-12. "Show me Simon" / "show me
-Claire" in the kitchen is the `show_camera` intent; "close the camera" (or a
-bare "go back" while one is up) is `close_camera`:
-
-```text
-orchestrator camera.py
-  -> display-pi helper /open/{simon|claire}
-  -> then /audio/play/{stream} 2.5s later (CAMERA_AUDIO_DELAY_S)
-  -> /close on dismissal
-```
-
-Three things to know before touching either side. The orchestrator talks to
-display-pi **directly** here and nowhere else — every other view is a dashboard
-card pushed over `/api/assistant/event`, but a camera is a fullscreen VLC window
-*over* the kiosk, not a card inside it. The audio call is separate and delayed
-because the spoken confirmation and the camera audio share the big speakers; it
-is a cancellable task, so closing inside the window kills it. And the voice path
-deliberately reads `GET /status` rather than remembering what it opened, because
-the on-screen Back button closes a view without telling the orchestrator.
-
-Build record: `home_config/voice-assistant-backlog.md`, "Kid cameras on the
-kitchen display".
-
-Doorbell object detections also use this helper. The active Docker Node-RED
-`Doorbell` tab consumes confirmed Jetson Frigate doorbell person events from
-`frigate_jetson/events/#`, posts to:
-
-```text
-http://192.168.10.92:8778/open/doorbell
-```
-
-and then posts to `/close` after 60 seconds. This replaced the old
-`browser_mod.popup` path, which depended on the Lovelace/browser_mod kitchen
-display.
+Rollback (needs all of it): image `dashboard_webapp:before-cameras`, image
+`voice-orchestrator:before-cameras-20261228`, the Doorbell tab backup
+`/home/pi/nodered/nr_doorbell_tab_before_cameras_*.json`, `.env` lines from
+`home_config/.local/dashboard.env.before-cameras`, and on display-pi
+`systemctl --user enable --now kitchen-vlc-helper.service` (files are still there).
 
 ## Deploy / Update
 
@@ -112,26 +97,6 @@ For a hard rebuild:
 cd /home/pi/dashboard_webapp
 docker compose build --no-cache
 docker compose up -d
-```
-
-After changing display helper code:
-
-```bash
-cd /home/pi/dashboard_webapp
-rsync -a display_helper/app.py display_helper/back_overlay.py display_helper/.env \
-  display-pi:/home/pi/dashboard_webapp/display_helper/
-ssh display-pi 'systemctl --user restart kitchen-vlc-helper.service'
-```
-
-Do not use `rsync --delete` on `display_helper/` unless you explicitly preserve
-`.venv`. It previously deleted the display helper venv and caused systemd
-`status=203/EXEC`.
-
-If that happens, repair with:
-
-```bash
-ssh display-pi 'cd /home/pi/dashboard_webapp/display_helper && python3 -m venv .venv && .venv/bin/pip install -r requirements.txt'
-ssh display-pi 'systemctl --user restart kitchen-vlc-helper.service'
 ```
 
 Reload the kiosk browser after deploy:
@@ -245,8 +210,6 @@ Current high-level layout:
 - Energy panel spans the right column with larger Powerwall / solar / usage /
   vehicle readouts.
 - Cameras are portrait buttons; Doorbell uses `doorbell.png`.
-- The old in-page `Close video` button was removed because VLC is external and
-  the display-side overlay is the reliable control surface.
 - Voice `ask` answers (2026-11-20) have two views in `#assistant-popup.ask-mode`:
   glance (spoken headline auto-fit 88→52px, faded peek + "Full answer" tab) and
   read (`.ask-read`: tap anywhere; headline becomes a header bar, tap it to go
@@ -302,74 +265,19 @@ These are global charging-mode selectors, not per-car commands.
 
 ## Camera And Audio Streams
 
-Since 2026-10-06 the video comes from the Optiplex (Lookout's go2rtc,
-`rtsp://lookout:<pw>@192.168.10.49:8554/<camera>_kitchen_display`, Quick Sync
-1440-wide H.264 at the camera's 15 fps); `STREAM_*` in `display_helper/.env` on both
-the Beelink copy and display-pi (backup `.env.bak-jetson-video-20261006`). The audio
-URLs still use the Jetson restream, which relays from the Optiplex. Before that
-(2026-07-04 to 10-06) the display helper consumed RTSP from go2rtc on the Frigate
-Jetson (`192.168.10.197:8554`), NOT Blue Iris:
+The `*_kitchen_display` streams are in Lookout's `go2rtc/go2rtc.yaml` on the Optiplex (Quick Sync,
+1440 wide, the camera's real 15 fps, only while viewed). The Pi 4 cannot decode the cameras' native
+2560x1920 / 4K streams.
 
-```text
-Simon:    rtsp://192.168.10.197:8554/simon_kitchen_display
-Claire:   rtsp://192.168.10.197:8554/claire_kitchen_display
-Doorbell: rtsp://192.168.10.197:8554/doorbell_kitchen_display
-```
+go2rtc trap (fixed 2026-12-28): its built-in `h264/vaapi` template contains `-g 50` and comes after our
+`#raw` options, so every `-g N` there was ignored and keyframes came 3.3 s apart. That, plus ffmpeg's
+default stream probing (~2 s), was most of the old "VLC takes 5 seconds" wait. The config now overrides
+the template and uses `#input=fast` for these streams.
 
-Why: the Blue Iris HTTP endpoints (both MJPEG and `temp.ts`) are file/backlog
-backed. Any network stall (WiFi hiccup on the display Pi) converted 1:1 into
-permanent lag — a 30s outage left the stream permanently 30-50s behind while
-the burned-in timestamp kept ticking. Proven with nftables block tests; the
-lag never recovered. Unacceptable for baby monitoring. go2rtc restreams live
-and drops slow-client data instead of queueing it, and VLC now runs with
-`--loop --no-interact` so a dropped RTSP session auto-reconnects to the live
-edge (verified: 30s block, reconnect, <5s latency confirmed via a lamp-toggle
-probe in the camera view).
+Audio uses the Jetson restreams (`AUDIO` in `app/cameras.py`). Music Assistant logs a harmless
+`Error while parsing radio URL` for them.
 
-The `*_kitchen_display` streams are defined in the Jetson Frigate config
-(`/home/pi/frigate/config/config.yml`, go2rtc section) as on-demand ffmpeg
-transcodes of the camera main streams down to 1440-wide h264, because the
-Pi 4 cannot hardware-decode the native 2560x1920 camera streams (software
-decode pegged >100% CPU and triggered low-voltage warnings). Transcode runs
-on the Jetson only while a viewer is connected. Editing them requires a
-frigate container restart (~40s detection gap).
-
-VLC on the display Pi hardware-decodes these (`/dev/video10` V4L2 + DRM
-`wl_dmabuf`, ~6% CPU) and go2rtc's RTSP server is TCP-only, so VLC's session
-is always `rtsp+tcp` — there is no UDP packet loss to chase on the Pi's Wi-Fi.
-When a feed shows corruption (smearing / partial frames), look at the Jetson
-transcode, not the Pi: Simon's 4K H.265 camera did exactly that until
-2026-08-29, when its restream was moved to NVDEC hardware decode + real 15 fps;
-Claire's followed the same day (details, the two Frigate config gotchas, and
-the 7-minute lag-accumulation test with a 30 s block in `frigate-guide.md`,
-"Kitchen Display Restreams"). No display-side change was needed; the stream
-names and `.env` URLs are unchanged. `grim -t ppm -s 0.25` works over ssh with
-`WAYLAND_DISPLAY=wayland-0 XDG_RUNTIME_DIR=/run/user/1000` (~0.8 s per shot)
-for measuring what the screen actually shows.
-
-Old Blue Iris endpoints (lag-prone after stalls; Blue Iris is being retired, see Lookout):
-
-```text
-Simon:    http://192.168.10.49:81/h264/BabyCAMR/temp.ts
-Claire:   http://192.168.10.49:81/mjpg/clairecam/video.mjpg
-Doorbell: http://192.168.10.49:81/h264/DoorbellReolink/temp.ts
-```
-
-Camera audio comes from the Jetson go2rtc restreams (since 2026-10-06; it was
-Blue Iris `temp.wav` before). Music Assistant plays RTSP URLs fine; it logs a
-harmless `Error while parsing radio URL` warning because it first tries to read
-the address as a playlist.
-
-```text
-Simon:    rtsp://192.168.10.197:8554/simon_cam_detect        (sub stream, Frigate already holds it open)
-Claire:   rtsp://192.168.10.197:8554/claire_cam_master_detect
-Doorbell: rtsp://192.168.10.197:8554/doorbell_record         (main; doorbell_detect is unused, so it would
-                                                              open a new session on the Wi-Fi doorbell)
-```
-
-These live in `display_helper/.env` (`AUDIO_*_URL`, gitignored) on both the
-Beelink copy and display-pi. Backup of the Blue Iris version on both:
-`display_helper/.env.bak-bi-audio-20261006`.
+History: Blue Iris HTTP endpoints were dropped 2026-07 because any network stall became permanent lag.
 
 Audio target:
 
@@ -380,21 +288,7 @@ media_player.squeezeplay_e4_5f_01_67_1e_56
 Do not add legacy DLNA/gmediarender targets back into the code. The old DLNA
 paths are being deprecated and should not clutter the helper or allowlists.
 
-## VLC Overlay Gotchas
-
-The stable overlay is `display_helper/back_overlay.py`, a lightweight Tk canvas
-window launched by the display helper. It provides:
-
-```text
-Back
-Play audio
-Mute
-```
-
-Back calls the display helper `/close` endpoint. That endpoint intentionally
-stops the Squeezelite/Music Assistant camera audio before closing VLC. There is
-no automatic Music Assistant resume step: resuming can restart an old queue or
-playlist if MA has prior context, which is not desirable for camera audio.
+## Panel And Compositor
 
 ### Panel orientation: 180-degree rotation REMOVED (2026-08-12)
 
@@ -523,9 +417,6 @@ How the layers divide responsibility:
 - labwc forwards native Wayland touch to Chromium (launched with
   `--ozone-platform=wayland`), which does its own gesture recognition
   (scroll, pinch, `navigator.maxTouchPoints` = 10).
-- VLC and the Tk `back_overlay.py` are Xwayland clients; Xwayland emulates
-  pointer clicks from touch for them, so the overlay Back button still works
-  (verified with an injected tap).
 
 Config changes in rc.xml apply live with `killall -SIGHUP labwc`; no session
 restart needed.
@@ -592,26 +483,18 @@ docker logs --tail 100 dashboard_webapp
 docker ps --filter name=dashboard_webapp --format '{{.Names}} {{.Status}}'
 ```
 
-Display helper:
+Open a camera on the kitchen screen:
 
 ```bash
-ssh display-pi 'systemctl --user status kitchen-vlc-helper.service --no-pager -l'
-ssh display-pi 'curl -fsS http://127.0.0.1:8778/health'
-ssh display-pi 'curl -fsS http://127.0.0.1:8778/status'
-```
-
-Open a stream directly on the helper:
-
-```bash
-curl -fsS -X POST http://192.168.10.92:8778/open/simon
-curl -fsS -X POST http://192.168.10.92:8778/open/claire
-curl -fsS -X POST http://192.168.10.92:8778/open/doorbell
+curl -fsS -X POST http://192.168.10.217:8777/api/camera/open/simon
+curl -fsS -X POST http://192.168.10.217:8777/api/camera/open/claire
+curl -fsS -X POST http://192.168.10.217:8777/api/camera/open/doorbell
 ```
 
 Check display processes:
 
 ```bash
-ssh display-pi 'pgrep -a chromium || true; pgrep -a vlc || true; pgrep -af back_overlay.py || true; pgrep -a squeekboard || true'
+ssh display-pi 'pgrep -a chromium || true; pgrep -a squeekboard || true'
 ```
 
 If the on-screen keyboard appears and stays up:
@@ -627,6 +510,7 @@ Dashboard:
 ```text
 /home/pi/dashboard_webapp/app/main.py
 /home/pi/dashboard_webapp/app/config.py
+/home/pi/dashboard_webapp/app/cameras.py
 /home/pi/dashboard_webapp/app/static/index.html
 /home/pi/dashboard_webapp/app/static/app.js
 /home/pi/dashboard_webapp/app/static/styles.css
@@ -635,19 +519,9 @@ Dashboard:
 /home/pi/dashboard_webapp/data/cover_overrides.json
 ```
 
-Display helper:
-
-```text
-/home/pi/dashboard_webapp/display_helper/app.py
-/home/pi/dashboard_webapp/display_helper/back_overlay.py
-/home/pi/dashboard_webapp/display_helper/.env
-/home/pi/dashboard_webapp/deploy/systemd/kitchen-vlc-helper.user.service
-```
-
 Display Pi session/config:
 
 ```text
-~/.config/systemd/user/kitchen-vlc-helper.service
 ~/.config/labwc/rc.xml
 ~/.config/labwc/autostart
 /usr/local/bin/kitchen-display-chromium
@@ -671,11 +545,8 @@ config; be careful with overlay/window-manager changes.
 
 - Do not assume a browser refresh picks up code changes; rebuild the Docker
   image.
-- Do not `rsync --delete display_helper/` without preserving `.venv`.
 - Do not add broad HA service proxies. Keep `/api/ha/service` allowlists narrow.
 - Do not reintroduce legacy DLNA/gmediarender audio entities.
-- Do not make the VLC overlay visually mutate after taps unless testing the
-  known flip bug.
 - Do not restart or kill the kiosk browser unless the user expects the visible
   display to change.
 
@@ -733,8 +604,7 @@ The backend broadcasts `{"type":"announcement",...}` over `/api/live`;
 word past ten words, capped at 25 s. Tapping a line dismisses it. Text over 70
 characters drops from 40 px to 32 px. The same text within 30 s refreshes its
 line instead of stacking, and at most three lines show. The stack sits at
-z-index 12500, above every in-page overlay including the animal player, but a
-VLC camera window covers it because VLC is outside the browser. Voice
+z-index 12500, above every in-page overlay including the animal player and cameras. Voice
 assistant replies are NOT sent here; they already have captions.
 
 Node-RED feeds this from the five paths that can reach the kitchen speaker:

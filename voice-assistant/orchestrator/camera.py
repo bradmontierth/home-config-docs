@@ -2,16 +2,16 @@
 touchscreen with its audio on the big speakers.
 
 Everything downstream of this module already existed for the dashboard's touch
-buttons and the doorbell pop. The display Pi runs a VLC helper that owns the
-fullscreen window, the RTSP source (go2rtc on the Frigate Jetson), and the
-audio hand-off to the kitchen squeezelite player. We drive that helper rather
+buttons and the doorbell pop. The dashboard (dashboard_webapp app/cameras.py) owns
+the full-screen view, the video source (go2rtc on the Optiplex), and the
+audio hand-off to the kitchen squeezelite player. We drive that rather
 than reinventing any of it, so a spoken "show me Claire" and a finger on the
 dashboard button land in exactly the same state — including the on-screen Back
 button, which closes a view we opened.
 
-This is the only place the orchestrator talks to the display Pi directly. Every
-other view is a dashboard card pushed over /api/assistant/event; a camera is a
-fullscreen VLC window sitting *over* the kiosk, so it cannot ride that fan-out.
+Other views are cards pushed over /api/assistant/event; the camera has its own
+calls because touch and the doorbell open it too, so we must be able to ask what
+is showing.
 
 Two calls, not one: `/open` starts video only. The touch flow leaves audio to a
 second tap on the overlay and the helper kept that split, so the voice path
@@ -145,8 +145,8 @@ async def show(stream: str, delay: float | None = None) -> None:
 
 
 async def close() -> None:
-    """Close whatever is on screen. The helper stops the audio before killing
-    VLC, so this is one call, not two."""
+    """Close whatever is on screen. The dashboard stops the audio too, so
+    this is one call, not two."""
     async with _lock:
         _cancel_audio()
         await _request("POST", "/close")

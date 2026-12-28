@@ -1525,8 +1525,7 @@ async def handle_command(command: str, followup: bool = False,
         if not events.on_dashboard(_CUR_SAT.get()):
             result.update(ok=False, response="Animal videos are available on the kitchen display.")
         else:
-            # A camera is a VLC window above Chromium; close it before showing
-            # a clip so its audio cannot play behind an invisible dashboard.
+            # Close a camera first, so its sound does not run under the clip's.
             if parsed.get("animal") != "stop" and await camera_mod.is_open():
                 closed = await camera_mod.handle_close()
                 if not closed.get("ok"):
@@ -1535,8 +1534,8 @@ async def handle_command(command: str, followup: bool = False,
             result.update(await animals_mod.handle(parsed.get("animal")))
 
     elif intent == "slideshow_play":
-        # Same one-display gate as cameras/animals. A camera is a VLC window
-        # above Chromium, so it would hide the enlarged slideshow: close it.
+        # Same one-display gate as cameras/animals. A camera covers the
+        # whole screen, so it would hide the enlarged slideshow: close it.
         if not events.on_dashboard(_CUR_SAT.get()):
             result.update(ok=False, response="That's only on the kitchen display.")
         else:

@@ -76,11 +76,10 @@ DASHBOARD_EVENT_URL = os.getenv(
 )
 DASHBOARD_EVENT_TOKEN = os.getenv("DASHBOARD_EVENT_TOKEN", "")
 
-# The kitchen display's VLC helper (display-pi), which owns the camera views.
-# This is the one place the orchestrator talks to the display Pi directly:
-# camera video is a fullscreen VLC window over the kiosk, not a dashboard card,
-# so it cannot ride the /api/assistant/event fan-out like every other view.
-CAMERA_HELPER_URL = os.getenv("CAMERA_HELPER_URL", "http://192.168.10.92:8778")
+# The kitchen dashboard's camera view (dashboard_webapp app/cameras.py). It has its
+# own open/close/status calls rather than an /api/assistant/event card, because
+# touch and the doorbell open the same view and its state must be readable.
+CAMERA_HELPER_URL = os.getenv("CAMERA_HELPER_URL", "http://192.168.10.217:8777/api/camera")
 # Lookout (Optiplex): today's naps for the nap_status intent. Bearer token from a file
 # holding only Lookout's automation token (cecret_lake/lookout/voice_token).
 LOOKOUT_URL = os.getenv("LOOKOUT_URL", "http://192.168.10.49:8805")
