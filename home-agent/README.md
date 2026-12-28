@@ -243,3 +243,24 @@ Configure a different endpoint with:
 ```text
 HOME_AGENT_PARAKEET_URL=http://192.168.10.187:8090
 ```
+
+## Chat names and search (indexer)
+
+`indexer/app.py` runs on the host as the user service `home-agent-indexer`
+(127.0.0.1:8818, unit in `systemd/`). It reads the session files and terminal
+transcripts, never writes them, and can be restarted without touching running
+agents. Every 15 s it picks up conversations with new turns and asks Haiku
+(through the logged-in `claude` CLI, no tools) for a name, summary, topics and
+alternate search words. Only user messages and each turn's final reply are used.
+Long chats are condensed in 60k-character pieces that are cached.
+
+- A name changes only when the main subject does; old names stay searchable.
+  A manual rename sticks; saving an empty name returns it to automatic.
+- `/search` is keyword search (SQLite FTS5, any word matches). `/search/smart`
+  gives Haiku the whole catalogue plus the keyword hits.
+- The gateway proxies these as `/api/search?q=&smart=`, `/api/conversations`,
+  `/api/conversations/{root}/sessions` and `/api/conversations/{root}/name`.
+  If the indexer is down, lists still work with the last known names.
+- Data: `sessions/_index.db`. Deleting it rebuilds everything except manual names.
+- Check: `curl 127.0.0.1:8818/health` (pending count, last naming error) and
+  `journalctl --user -u home-agent-indexer`.

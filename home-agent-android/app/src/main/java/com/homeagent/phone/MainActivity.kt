@@ -342,8 +342,11 @@ fun HomeAgentApp(launchSessionId: MutableState<String?>, launchShare: MutableSta
     var sessionId by remember { mutableStateOf<String?>(null) }
     var socket by remember { mutableStateOf<WebSocket?>(null) }
     var sessionRunning by remember { mutableStateOf(false) }
-    var sessions by remember { mutableStateOf<List<AgentSession>>(emptyList()) }
     var showSessions by remember { mutableStateOf(false) }
+    var conversations by remember { mutableStateOf<List<Conversation>>(emptyList()) }
+    var conversationsError by remember { mutableStateOf<String?>(null) }
+    // (root id, current name) of the chat being renamed.
+    var renaming by remember { mutableStateOf<Pair<String, String>?>(null) }
     var externalSessions by remember { mutableStateOf<List<ExternalSession>>(emptyList()) }
     var showSettings by remember { mutableStateOf(false) }
     // Root of the conversation on screen; banners for it are dropped.
@@ -534,7 +537,6 @@ fun HomeAgentApp(launchSessionId: MutableState<String?>, launchShare: MutableSta
             if (generation != switchGeneration[0]) return@listSessions
             val target = result.getOrNull()?.let { latestSessionInConversation(it, id) }
             if (target != null) {
-                sessions = result.getOrDefault(sessions)
                 selectedSessionTitle = target.displayTitle.ifBlank { target.title }
                 selectedSessionAgent = target.agent.takeIf { value -> value.isNotBlank() }
                 selectedSessionReasoning = target.reasoningEffort.takeIf { value -> value.isNotBlank() }
@@ -548,11 +550,13 @@ fun HomeAgentApp(launchSessionId: MutableState<String?>, launchShare: MutableSta
     }
 
     fun refreshSessions() {
-        listSessions(client, gatewayUrl, token) { result ->
-            result.onSuccess {
-                sessions = it
+        listConversations(client, gatewayUrl, token) { result ->
+            result.onSuccess { list ->
+                conversations = list
+                conversationsError = null
+                list.firstOrNull { it.rootId == activeRootId }?.let { selectedSessionTitle = it.title }
             }.onFailure {
-                terminal += "\n[sessions error] ${it.message}\n"
+                conversationsError = it.message.orEmpty().take(200).ifBlank { "no answer from the gateway" }
             }
         }
     }
@@ -1213,6 +1217,11 @@ fun HomeAgentApp(launchSessionId: MutableState<String?>, launchShare: MutableSta
                         prefs.edit().putString("listen_voice", it).apply()
                         showMenu = false
                     },
+                    canRename = activeRootId != null,
+                    onRename = {
+                        showMenu = false
+                        activeRootId?.let { renaming = it to selectedSessionTitle.orEmpty() }
+                    },
                     onSettings = { showMenu = false; showSettings = true },
                     onDismiss = { showMenu = false }
                 )
@@ -1300,8 +1309,22 @@ fun HomeAgentApp(launchSessionId: MutableState<String?>, launchShare: MutableSta
                     .background(Color(0x66000000))
             ) {
                 SessionDrawer(
-                    sessions = sessions,
+                    conversations = conversations,
+                    loadError = conversationsError,
                     externalSessions = externalSessions,
+                    selectedRootId = activeRootId,
+                    search = { query, smart, done -> searchChats(client, gatewayUrl, token, query, smart, done) },
+                    loadSessions = { rootId, done -> listConversationSessions(client, gatewayUrl, token, rootId, done) },
+                    onRename = { rootId, title -> renaming = rootId to title },
+                    onOpen = { id, title ->
+                        selectedSessionTitle = title
+                        selectedSessionAgent = null
+                        selectedSessionReasoning = null
+                        selectedSessionAccount = null
+                        selectedSessionModel = null
+                        loadSession(id)
+                        showSessions = false
+                    },
                     onAdopt = { external ->
                         status = "Opening ${external.title.take(40)}"
                         adoptExternalSession(client, gatewayUrl, token, external) { result ->
@@ -1336,6 +1359,22 @@ fun HomeAgentApp(launchSessionId: MutableState<String?>, launchShare: MutableSta
                     }
                 )
             }
+        }
+
+        renaming?.let { (rootId, currentTitle) ->
+            RenameDialog(
+                currentTitle = currentTitle,
+                onSave = { newTitle ->
+                    renaming = null
+                    renameConversation(client, gatewayUrl, token, rootId, newTitle) { result ->
+                        result.onSuccess { shown ->
+                            if (rootId == activeRootId) selectedSessionTitle = shown
+                            refreshSessions()
+                        }.onFailure { status = "Rename failed: ${it.message?.take(120)}" }
+                    }
+                },
+                onDismiss = { renaming = null }
+            )
         }
     }
 }
@@ -1816,118 +1855,6 @@ fun CodexLoginDialog(
 }
 
 
-@Composable
-fun SessionDrawer(
-    sessions: List<AgentSession>,
-    externalSessions: List<ExternalSession>,
-    onAdopt: (ExternalSession) -> Unit,
-    selectedSessionId: String?,
-    onRefresh: () -> Unit,
-    onDismiss: () -> Unit,
-    onSelect: (AgentSession) -> Unit
-) {
-    val groups = remember(sessions) { groupedSessions(sessions) }
-    var expandedGroups by remember(groups) { mutableStateOf<Set<String>>(emptySet()) }
-    var showExternal by remember { mutableStateOf(false) }
-    Card(
-        modifier = Modifier
-            .fillMaxHeight()
-            .fillMaxWidth(0.92f)
-            .statusBarsPadding()
-            .navigationBarsPadding()
-            .padding(vertical = 8.dp),
-        shape = RoundedCornerShape(topEnd = 8.dp, bottomEnd = 8.dp),
-        colors = CardDefaults.cardColors(containerColor = Panel),
-        border = BorderStroke(1.dp, Color(0xFFD7E2DD))
-    ) {
-        Column(
-            modifier = Modifier
-                .fillMaxSize()
-                .padding(10.dp),
-            verticalArrangement = Arrangement.spacedBy(8.dp)
-        ) {
-            Row(
-                modifier = Modifier.fillMaxWidth(),
-                horizontalArrangement = Arrangement.SpaceBetween,
-                verticalAlignment = Alignment.CenterVertically
-            ) {
-                Text("Sessions", color = Ink, fontWeight = FontWeight.Bold)
-                Row(horizontalArrangement = Arrangement.spacedBy(4.dp)) {
-                    TextButton(onClick = onRefresh) {
-                        Text("Refresh", color = Primary)
-                    }
-                    TextButton(onClick = onDismiss) {
-                        Text("Close", color = Muted)
-                    }
-                }
-            }
-            Row(
-                modifier = Modifier.fillMaxWidth(),
-                horizontalArrangement = Arrangement.spacedBy(8.dp)
-            ) {
-                listOf(false to "Home Agent", true to "This machine").forEach { (external, label) ->
-                    if (showExternal == external) {
-                        Button(
-                            onClick = {},
-                            modifier = Modifier.weight(1f),
-                            colors = ButtonDefaults.buttonColors(containerColor = Primary)
-                        ) { Text(label) }
-                    } else {
-                        OutlinedButton(onClick = { showExternal = external }, modifier = Modifier.weight(1f)) {
-                            Text(label)
-                        }
-                    }
-                }
-            }
-            if (showExternal) {
-                if (externalSessions.isEmpty()) {
-                    Text("No terminal sessions found.", color = Muted)
-                } else {
-                    Column(
-                        modifier = Modifier
-                            .fillMaxWidth()
-                            .weight(1f)
-                            .verticalScroll(rememberScrollState()),
-                        verticalArrangement = Arrangement.spacedBy(8.dp)
-                    ) {
-                        externalSessions.forEach { external ->
-                            ExternalSessionRow(external = external, onClick = { onAdopt(external) })
-                        }
-                    }
-                }
-            } else if (sessions.isEmpty()) {
-                Text("No sessions found.", color = Muted)
-            } else {
-                Column(
-                    modifier = Modifier
-                        .fillMaxWidth()
-                        .weight(1f)
-                        .verticalScroll(rememberScrollState()),
-                    verticalArrangement = Arrangement.spacedBy(10.dp)
-                ) {
-                    groups.forEach { group ->
-                        val expanded = group.rootId in expandedGroups
-                        SessionGroupView(
-                            group = group,
-                            selectedSessionId = selectedSessionId,
-                            expanded = expanded,
-                            onToggle = {
-                                expandedGroups = if (expanded) {
-                                    expandedGroups - group.rootId
-                                } else {
-                                    expandedGroups + group.rootId
-                                }
-                            },
-                            onSelect = onSelect
-                        )
-                    }
-                }
-            }
-        }
-    }
-}
-
-
 fun relativeAge(epochSeconds: Double): String {
     val minutes = ((System.currentTimeMillis() / 1000.0 - epochSeconds) / 60.0).toLong().coerceAtLeast(0L)
     return when {
@@ -1964,79 +1891,6 @@ fun ExternalSessionRow(external: ExternalSession, onClick: () -> Unit) {
                     color = Color(0xFFB7791F),
                     style = MaterialTheme.typography.bodySmall
                 )
-            }
-        }
-    }
-}
-
-
-data class ConversationGroup(
-    val rootId: String,
-    val title: String,
-    val sessions: List<AgentSession>
-)
-
-
-@Composable
-fun SessionGroupView(
-    group: ConversationGroup,
-    selectedSessionId: String?,
-    expanded: Boolean,
-    onToggle: () -> Unit,
-    onSelect: (AgentSession) -> Unit
-) {
-    Column(verticalArrangement = Arrangement.spacedBy(6.dp)) {
-        val latest = group.sessions.maxByOrNull { it.startedAt } ?: return
-        val countLabel = if (group.sessions.size == 1) "1 session" else "${group.sessions.size} sessions"
-        val selected = group.sessions.any { it.sessionId == selectedSessionId }
-        OutlinedButton(
-            onClick = {
-                if (group.sessions.size == 1) {
-                    onSelect(latest)
-                } else {
-                    onToggle()
-                }
-            },
-            modifier = Modifier.fillMaxWidth(),
-            shape = RoundedCornerShape(8.dp),
-            border = BorderStroke(1.dp, if (selected) Primary else Color(0xFFD7E2DD)),
-            colors = ButtonDefaults.outlinedButtonColors(
-                containerColor = if (selected) Accent else Panel,
-                contentColor = Ink
-            )
-        ) {
-            Row(
-                modifier = Modifier.fillMaxWidth(),
-                horizontalArrangement = Arrangement.spacedBy(8.dp),
-                verticalAlignment = Alignment.CenterVertically
-            ) {
-                Text(
-                    if (group.sessions.size == 1) "" else if (expanded) "v" else ">",
-                    color = Muted,
-                    fontWeight = FontWeight.Bold,
-                    modifier = Modifier.size(18.dp)
-                )
-                Column(modifier = Modifier.weight(1f)) {
-                    Text(
-                        group.title,
-                        color = Ink,
-                        fontWeight = FontWeight.Bold,
-                        maxLines = 2,
-                        overflow = TextOverflow.Ellipsis
-                    )
-                    Text(
-                        "$countLabel - ${formatSessionTime(latest.startedAt)} - ${latest.status} - ${reasoningLabel(latest.reasoningEffort)}",
-                        color = Muted,
-                        style = MaterialTheme.typography.bodySmall,
-                        maxLines = 1,
-                        overflow = TextOverflow.Ellipsis
-                    )
-                }
-            }
-        }
-        if (expanded && group.sessions.size > 1) {
-            group.sessions.sortedByDescending { it.startedAt }.forEach { session ->
-                SessionRow(session, session.sessionId == selectedSessionId, onSelect)
             }
         }
     }
@@ -2081,23 +1935,6 @@ fun SessionRow(session: AgentSession, selected: Boolean, onSelect: (AgentSession
             }
         }
     }
-}
-
-
-fun groupedSessions(sessions: List<AgentSession>): List<ConversationGroup> {
-    return sessions
-        .groupBy { it.rootSessionId ?: it.sessionId }
-        .map { (rootId, items) ->
-            val root = items.firstOrNull { it.sessionId == rootId }
-            val latest = items.maxByOrNull { it.startedAt }
-            val titleSource = root ?: latest ?: items.first()
-            ConversationGroup(
-                rootId = rootId,
-                title = titleSource.displayTitle.ifBlank { titleSource.title.ifBlank { rootId } },
-                sessions = items
-            )
-        }
-        .sortedByDescending { group -> group.sessions.maxOfOrNull { it.startedAt } ?: 0.0 }
 }
 
 
@@ -2219,6 +2056,8 @@ fun OverflowMenu(
     onCompact: () -> Unit,
     listenVoice: String,
     onListenVoice: (String) -> Unit,
+    canRename: Boolean,
+    onRename: () -> Unit,
     onSettings: () -> Unit,
     onDismiss: () -> Unit
 ) {
@@ -2232,6 +2071,7 @@ fun OverflowMenu(
         contextLabel?.let {
             Text(it, color = Muted, style = MaterialTheme.typography.bodySmall, modifier = Modifier.padding(horizontal = 16.dp, vertical = 4.dp))
         }
+        DropdownMenuItem(text = { Text("Rename chat") }, enabled = canRename, onClick = onRename)
         DropdownMenuItem(text = { Text("Compact context") }, enabled = canCompact, onClick = onCompact)
         Text("Listen voice", color = Muted, style = MaterialTheme.typography.bodySmall, modifier = Modifier.padding(horizontal = 16.dp, vertical = 4.dp))
         listOf(

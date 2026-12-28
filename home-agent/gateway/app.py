@@ -27,6 +27,7 @@ SESSION_ROOT = Path(
     os.environ.get("HOME_AGENT_SESSION_ROOT", str(HOME_CONFIG_DIR / "home-agent" / "sessions"))
 )
 RUNNER_URL = os.environ.get("HOME_AGENT_RUNNER_URL", "http://127.0.0.1:8766")
+INDEXER_URL = os.environ.get("HOME_AGENT_INDEXER_URL", "http://127.0.0.1:8818")
 PARAKEET_URL = os.environ.get("HOME_AGENT_PARAKEET_URL", "http://192.168.10.187:8090")
 GATEWAY_TOKEN = os.environ.get("HOME_AGENT_TOKEN", "")
 FFMPEG_BIN = os.environ.get("HOME_AGENT_FFMPEG_BIN", "ffmpeg")
@@ -573,7 +574,99 @@ async def list_sessions(request: Request, limit: int = 400) -> list[dict]:
         response = await client.get(f"{RUNNER_URL.rstrip('/')}/sessions", params={"limit": limit})
     if response.status_code >= 400:
         raise HTTPException(status_code=502, detail=response.text)
+    names = await chat_names()
+    return [with_chat_name(enrich_session_info(item), names) for item in response.json()]
+
+
+_names: dict[str, dict] = {}
+_names_read_at = 0.0
+
+
+async def chat_names() -> dict[str, dict]:
+    """Indexer names by conversation root. Names are a nicety: when the indexer
+    is down, keep the last ones (or none) and never fail the caller."""
+    global _names, _names_read_at
+    if time.monotonic() - _names_read_at > 3:
+        try:
+            async with httpx.AsyncClient(timeout=2.0) as client:
+                response = await client.get(f"{INDEXER_URL}/names")
+            response.raise_for_status()
+            _names = response.json()
+        except (httpx.HTTPError, ValueError) as exc:
+            LOGGER.warning("chat names unavailable: %s", exc)
+        _names_read_at = time.monotonic()
+    return _names
+
+
+def with_chat_name(info: dict, names: dict[str, dict]) -> dict:
+    name = names.get(str(info.get("root_session_id") or info.get("session_id") or ""))
+    return {**info, "display_title": name["title"]} if name else info
+
+
+async def runner_sessions() -> list[dict]:
+    async with httpx.AsyncClient(timeout=20.0) as client:
+        response = await client.get(f"{RUNNER_URL.rstrip('/')}/sessions", params={"limit": 100000})
+    if response.status_code >= 400:
+        raise HTTPException(status_code=502, detail=response.text)
     return [enrich_session_info(item) for item in response.json()]
+
+
+@app.get("/api/conversations")
+async def list_conversations(request: Request) -> list[dict]:
+    """Every conversation, newest first: its latest session plus name and count."""
+    require_token(request)
+    groups: dict[str, list[dict]] = {}
+    for item in await runner_sessions():
+        groups.setdefault(str(item.get("root_session_id") or item["session_id"]), []).append(item)
+    names = await chat_names()
+    rows = []
+    for root_id, items in groups.items():
+        latest = max(items, key=lambda item: item.get("started_at") or 0)
+        row = with_chat_name({**latest, "root_session_id": root_id}, names)
+        for bulky in ("log_path", "preview", "cwd", "latest_title"):
+            row.pop(bulky, None)
+        row["title"] = str(row.get("title") or "")[:120]
+        row["session_count"] = len(items)
+        row["summary"] = (names.get(root_id) or {}).get("summary", "")
+        rows.append(row)
+    return sorted(rows, key=lambda row: row.get("started_at") or 0, reverse=True)
+
+
+@app.get("/api/conversations/{root_id}/sessions")
+async def list_conversation_sessions(request: Request, root_id: str) -> list[dict]:
+    require_token(request)
+    items = [item for item in await runner_sessions() if item.get("root_session_id") == root_id]
+    return sorted(items, key=lambda item: item.get("started_at") or 0, reverse=True)
+
+
+async def call_indexer(method: str, path: str, timeout: float, **kwargs) -> object:
+    try:
+        async with httpx.AsyncClient(timeout=timeout) as client:
+            response = await client.request(method, f"{INDEXER_URL}{path}", **kwargs)
+    except httpx.HTTPError as exc:
+        raise HTTPException(status_code=503, detail=f"chat index unavailable: {exc!r}")
+    if response.status_code >= 400:
+        raise HTTPException(status_code=response.status_code, detail=response.text)
+    return response.json()
+
+
+@app.get("/api/search")
+async def search_chats(request: Request, q: str, smart: bool = False) -> list[dict]:
+    """Keyword hits at once, or (smart) the model's picks a few seconds later."""
+    require_token(request)
+    return await call_indexer("GET", "/search/smart" if smart else "/search", 60.0 if smart else 10.0, params={"q": q[:300]})
+
+
+@app.post("/api/conversations/{root_id}/name")
+async def rename_conversation(request: Request, root_id: str) -> dict:
+    global _names_read_at
+    require_token(request)
+    if not re.fullmatch(r"[A-Za-z0-9:_-]+", root_id):
+        raise HTTPException(status_code=400, detail="invalid conversation id")
+    body = await request.json()
+    result = await call_indexer("POST", f"/chats/{root_id}/name", 10.0, json={"title": str(body.get("title") or "")})
+    _names_read_at = 0.0
+    return result
 
 
 def enrich_session_info(info: dict) -> dict:
@@ -797,6 +890,7 @@ def session_reply_text(session_id: str) -> str:
 
 
 async def push_session_event(session_info: dict, event_type: str, summary: str | None = None) -> bool:
+    session_info = with_chat_name(session_info, await chat_names())
     session_id = str(session_info.get("session_id") or "")
     root_id = str(session_info.get("root_session_id") or session_id)
     title = str(session_info.get("display_title") or session_info.get("title") or session_id)
@@ -905,7 +999,7 @@ async def get_session(request: Request, session_id: str) -> dict:
     payload = response.json()
     if str(payload.get("status") or "") in {"starting", "running", "waiting"}:
         schedule_session_monitor(str(payload.get("session_id") or ""))
-    return payload
+    return with_chat_name(payload, await chat_names())
 
 
 @app.get("/api/sessions/{session_id}/log")

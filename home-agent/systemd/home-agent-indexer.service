@@ -1,0 +1,18 @@
+# Names, summaries and search for Home Agent chats (see ../indexer/app.py). Install:
+#   cp systemd/home-agent-indexer.service ~/.config/systemd/user/ && systemctl --user daemon-reload && systemctl --user enable --now home-agent-indexer
+[Unit]
+Description=Home Agent chat index (names + search)
+After=network-online.target
+
+[Service]
+Type=simple
+WorkingDirectory=/home/pi/home_config/home-agent/indexer
+ExecStart=/home/pi/home_config/home-agent/.venv-runner/bin/uvicorn app:app --host 127.0.0.1 --port 8818 --no-access-log
+Restart=always
+RestartSec=5
+Nice=10
+CPUQuota=200%
+MemoryMax=3G
+
+[Install]
+WantedBy=default.target
