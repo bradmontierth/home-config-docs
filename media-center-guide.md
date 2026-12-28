@@ -132,6 +132,15 @@ Never copy token/key values into code, commits, logs or memory; reference the pa
 Status: `curl -H "X-MC-Token: $(cat /home/pi/cecret_lake/media_center/client_token)" http://192.168.10.150:8790/api/v1/status`
 (scan counts, `thumbs: {done, errors, total, cpu_hours}`, TMDB/IMDb results).
 
+## Verbatim subtitles (subfix)
+
+Some subtitle tracks shorten the dialogue (TNG season 3 showed only ~85% of what is said). `/home/pi/media-center/tools/subfix`
+builds a second track from the audio (Parakeet + Cohere on the GX10, Claude Haiku to merge) and installs it as
+`<video>.en.srt`; the TV app lists it as **External**. Built-in tracks are untouched. Done 2026-12-28: 123 of 175 TNG
+files. The other 52 (seasons 5 and 6) have picture subtitles or none, and need OCR first. The scanner notices sidecar
+files being added or removed, so removing one is: delete the file, then `POST /api/v1/scan`.
+Never send whole episodes to `/parakeet/transcribe`: it blocks the kitchen voice assistant. See the tool's README.
+
 ## Deploying server changes
 
 From the Beelink:

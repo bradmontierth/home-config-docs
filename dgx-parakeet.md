@@ -23,6 +23,10 @@ Current capacity policy:
 
 ## Direct Batch Transcription
 
+**Do not send long audio here while the house is awake.** This handler blocks the API's event loop until it finishes, so
+every other client (including the kitchen voice assistant) times out. Send pieces under ~30 s, or use the Job API.
+(Found 2026-12-27.)
+
 Use this for Windows batch mode when you already have the complete WAV file.
 
 ```http
