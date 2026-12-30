@@ -93,3 +93,20 @@ docker exec mosquitto mosquitto_sub -h 127.0.0.1 -p 1883 -v -C 20 -t 'teslamate/
 docker compose exec -T database psql -U teslamate -d teslamate -c \
   "select c.id,c.name,p.latest_position,now() - p.latest_position as age from cars c left join lateral (select max(date) latest_position from positions where car_id=c.id) p on true order by c.id;"
 ```
+
+## Car ETA in Home Assistant and on the kitchen display (2026-12-30)
+
+TeslaMate publishes the route set in the car's own navigation to
+`teslamate/cars/N/active_route` (an `error` payload when none is set).
+`tools/tesla_eta_discovery.py` publishes retained MQTT-discovery configs that
+read it directly, no Node-RED involved. Rerun it after edits; `--remove`
+deletes the sensors.
+
+- `sensor.modely_eta`, `sensor.model3_eta` (timestamp; attributes `as_of`,
+  `to_home`, `traffic_delay_min`)
+- `sensor.<car>_nav_destination`, `sensor.<car>_battery_at_arrival`
+
+The dashboard_webapp car tile shows "Home ~2:00 PM" only when `to_home` is true
+and the car is driving, or offline with an ETA under 60 minutes old (it adds the
+age from 10 minutes). After an HA restart the retained message is re-timed from
+the restart, so an ETA for a car in a dead spot can be late until it reconnects.
