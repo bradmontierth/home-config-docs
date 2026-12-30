@@ -91,6 +91,7 @@ Port forwards (destination NAT), TCP+UDP unless noted:
 2. IoT, same. 3. Guest, same.
 4. Main, source not .217, → not .217, port 53 → 192.168.10.217:53
 5. NoT, UDP 123 → not .217 → 192.168.10.217:123 (chrony)
+6. Kitchen Tapo 192.168.40.79, same NTP redirect: it is blocked from the internet and would otherwise lose its clock
 
 Source NAT: on the main interface, main LAN → 192.168.10.217:53 becomes 192.168.10.1. Without it, rule 4's replies
 bypass the router and fail. Plus normal WAN NAT for all four networks and 192.168.3.0/24. No WAN port forwards. UPnP stays off.
@@ -106,7 +107,7 @@ The backup's 158 policies are 41 distinct rules copied across zones; 33 are on. 
 2. Allow → 192.168.10.77, .217 (Hubitat, Beelink)
 3. Allow Chromecast group → main LAN (includes Plex/media)
 4. Allow Google Homes → 192.168.10.160 (holds a live lease; identify it)
-5. Reject Lorex 192.168.40.90 → anything
+5. Reject Lorex 192.168.40.90 and the kitchen Tapo C210 192.168.40.79 → anything (Lookout and Frigate open the connection to them, so video still works)
 6. Block → LOCAL; block port 53/5053 → anywhere; allow the rest (internet)
 
 **NoT (30)**
@@ -165,7 +166,7 @@ categories. Exempt phone uploads to the Beelink, which UniFi used to block.
 
 | What | Change |
 |---|---|
-| Kitchen camera (G3 Instant, 192.168.30.47) | Runs only through Protect on the UDM. Lookout and Frigate lose it. Replace with a Reolink E1 Pro (Wi-Fi, local RTSP once enabled; not the plain E1), on NoT with no internet, before cutover if possible. |
+| Kitchen camera (G3 Instant, 192.168.30.47) | Dies with Protect. Replacement bought 2026-12-29: Tapo C210, 192.168.40.79 (IoT Wi-Fi, 28:91:04:32:24:c6), local RTSP `stream1` 2304x1296 / `stream2` 1280x720, login in `cecret_lake/lookout/tapo_kitchen`. Reserved and blocked from the internet on the UDM. Lookout still to be pointed at it. |
 | Home Assistant `unifi` | Point at 192.168.10.3 with a local account. Its trackers feed the Node-RED "Unifi Presence" flow. |
 | Home Assistant `unifiprotect` | Remove with the UDM. |
 | `tools/unifi_api.py`, `chrony/`, `adguard/udmp-dns/` | Repoint the first; the other two are UDM-only history. |
