@@ -21,7 +21,8 @@ Each phase can be undone on its own. Do phase 4 in daytime with Brad home, not d
 ### 1. Move the LAN off the UDM's ports (done 2026-12-29)
 USW-24-G2 (192.168.10.54) adopted; every LAN cable moved to it and both garage TP-Links are out of the path. The UDM now has two
 network cables: port 8 to the USW-24, port 9 to the ISP. Cutover and rollback each move just those two.
-USW-24 ports: 1 UDM, 2 Lite 8, 3 Office, 5 Main 16 (AP, M1 bench), 6 GX10, 7 Family Room, 8 Basement, 24 Garage; Beelink also on it.
+USW-24 ports: 1 UDM, 2 Lite 8, 3 Office, 4 Beelink, 5 Main 16 (AP, M1 bench), 6 GX10, 7 Family Room, 8 Basement, 24 Garage.
+The controller can take minutes to show a newly used port; check twice before concluding a cable is misplaced.
 Never add a second cable between any two boxes (loop). Traffic between networks shares one 1 Gbps link to the gateway.
 Backup with the new switch: `/home/pi/backups/unifi/network-20261229-2158.unf`.
 
