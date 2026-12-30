@@ -25,17 +25,24 @@ Lite 8, Office Switch, Beelink, Main 16, GX10, Family Room Switch. The one cable
 everything. If the USW-24 is already here, adopt it and use it instead. Cutover then means moving two cables, and so does rollback. Never add a second cable between any two boxes (loop).
 Everything routed between networks then shares one 1 Gbps link to the UDM; today's camera load is ~40 Mbps.
 
-### 2. Bench the M1 Plus
-- [ ] Live USB first: `pciconf -lv`. Intel `8086:125c` (i226-V) = keep. Realtek `10ec:8125` = return it.
-- [ ] BIOS: power on after AC loss. Prove it by pulling the plug.
-- [ ] Install OPNsense 26.7 on ZFS. Bench LAN = 10.99.0.1/24 so it cannot clash with the live 192.168.10.1.
-      WAN = any main-LAN port. Update fully; install `os-mdns-repeater`; take a ZFS snapshot.
+### 2. Bench the M1 Plus (2026-12-29)
+- [x] Both ports are Intel i226-V. i5-12600H, 16 GB, 512 GB Kingston. LAN = `igc0`, WAN = `igc1` (taped).
+- [x] BIOS powers on after AC loss; proven by pulling the plug.
+- [x] OPNsense 26.7.11p3 on ZFS, `os-mdns-repeater` and Intel microcode installed. Restore points `fresh-26.7-install`, `updated-26.7.11p3`.
+- [x] Bench address 192.168.10.231 on WAN (house LAN), LAN 10.99.0.1. Only the Beelink may reach SSH/web on WAN (rules named `BENCH TEMP`).
+      Access: `/home/pi/opnsense-migration/m1.sh 'cmd'` or `m1sh.sh < script` (root's shell is csh); key in `cecret_lake/opnsense/`.
 - [ ] Run it overnight under load before trusting it.
 
 ### 3. Build the real config
-Everything in "Target configuration", prepared over the bench network. Unplug the bench WAN cable BEFORE applying the
-real LAN address: 192.168.10.0/24 on both sides would clash. Then test with one laptop on the box's LAN: DHCP, a reservation, each
-VLAN, a blocked path, WireGuard. Export the config to the Beelink.
+Never edited on the running bench system. `/home/pi/opnsense-migration/stage.sh` clones it into a ZFS boot environment `house-build`
+and writes the whole target configuration there with OPNsense's own validated models (`build.php`, `build2.php`, input from
+`live_clients.py` and the newest UniFi backup). Going live = activate that boot environment; going back = activate `default`.
+Rerun `live_clients.py` and `stage.sh` just before cutover. The bench-only WAN rules are not in it.
+
+Tested 2026-12-29 by booting it in a VNET jail with simulated ISP, main, guest, NoT, IoT and a VPN phone: 60+ allow/block checks,
+DNS and NTP redirects, NAT, WireGuard, DHCP reservations and options, mDNS on all networks, all passed; 65,535 TCP ports closed from
+the ISP side. Not covered: real switches/VLAN tags, SSH (cannot start in a jail), the phones' real keys, Suricata.
+**Trap:** `jail -r` on that jail hung and then took the box off the network. Reboot to clean up, never tear it down.
 
 ### 4. Cutover (~1 hour set aside, internet down for minutes if it goes well)
 1. Take a fresh UniFi backup if the UDM's controller is working that day (a power cycle usually revives it for a while).
@@ -106,7 +113,7 @@ The backup's 158 policies are 41 distinct rules copied across zones; 33 are on. 
 1. Allow → 192.168.10.217 port 53
 2. Allow → 192.168.10.77, .217 (Hubitat, Beelink)
 3. Allow Chromecast group → main LAN (includes Plex/media)
-4. Allow Google Homes → 192.168.10.160 (holds a live lease; identify it)
+4. Allow Google Homes → 192.168.10.160 (the basement Chromecast, on main Wi-Fi instead of IoT)
 5. Reject Lorex 192.168.40.90 and the kitchen Tapo C210 192.168.40.79 → anything (Lookout and Frigate open the connection to them, so video still works)
 6. Block → LOCAL; block port 53/5053 → anywhere; allow the rest (internet)
 
@@ -187,4 +194,4 @@ categories. Exempt phone uploads to the Beelink, which UniFi used to block.
 Lutron keeps internet but nothing local beyond its rules; Tesla USB rule dropped; guests get DNS, casting and
 Lookout only; Family Room TV fully blocked; Hubitat .78 retired; kitchen camera must be Wi-Fi, cheap and not cloud based.
 
-Open: what is 192.168.10.160?
+192.168.10.160 is the basement Chromecast (14:ae:85:70:62:d8); it also has a reservation at .40.160.
