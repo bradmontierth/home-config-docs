@@ -18,12 +18,12 @@ Each phase can be undone on its own. Do phase 4 in daytime with Brad home, not d
 - [ ] Overnight soak: Lorex NVR (~40 Mbps constant) plus the light show through it.
 - [ ] 2026-12-27 ~20:00: check the WAN lease renewed (`ssh udmp 'ip -4 addr show eth8 | grep valid'`).
 
-### 1. Move the LAN off the UDM's ports (before the new box arrives)
-The garage cable already runs through one TL-SG108 into UDM port 8. Chain the second TL-SG108 to it with ONE cable
-and move the UDM's LAN cables onto them one at a time: Basement Switch,
-Lite 8, Office Switch, Beelink, Main 16, GX10, Family Room Switch. The one cable to UDM port 8 then carries
-everything. If the USW-24 is already here, adopt it and use it instead. Cutover then means moving two cables, and so does rollback. Never add a second cable between any two boxes (loop).
-Everything routed between networks then shares one 1 Gbps link to the UDM; today's camera load is ~40 Mbps.
+### 1. Move the LAN off the UDM's ports (done 2026-12-29)
+USW-24-G2 (192.168.10.54) adopted; every LAN cable moved to it and both garage TP-Links are out of the path. The UDM now has two
+network cables: port 8 to the USW-24, port 9 to the ISP. Cutover and rollback each move just those two.
+USW-24 ports: 1 UDM, 2 Lite 8, 3 Office, 5 Main 16 (AP, M1 bench), 6 GX10, 7 Family Room, 8 Basement, 24 Garage; Beelink also on it.
+Never add a second cable between any two boxes (loop). Traffic between networks shares one 1 Gbps link to the gateway.
+Backup with the new switch: `/home/pi/backups/unifi/network-20261229-2158.unf`.
 
 ### 2. Bench the M1 Plus (2026-12-29)
 - [x] Both ports are Intel i226-V. i5-12600H, 16 GB, 512 GB Kingston. LAN = `igc0`, WAN = `igc1` (taped).
@@ -47,7 +47,7 @@ the ISP side. Not covered: real switches/VLAN tags, SSH (cannot start in a jail)
 ### 4. Cutover (~1 hour set aside, internet down for minutes if it goes well)
 1. Take a fresh UniFi backup if the UDM's controller is working that day (a power cycle usually revives it for a while).
 2. Shut the UDM down and unplug it. Two boxes must never both be 192.168.10.1.
-3. Move the TP-Link uplink to the M1's LAN port and the ISP cable to its WAN port. Power it on.
+3. Move the USW-24 uplink (its port 1) to the M1's LAN port and the ISP cable to its WAN port. Power it on.
 4. Run the acceptance tests below.
 
 **Rollback:** power off the M1, move the same two cables back, power on the UDM. Keep the UDM intact until two
@@ -63,7 +63,6 @@ Switches and the AP keep working without a controller, but nothing can be change
 
 ### 6. Afterwards
 - [ ] Fix everything in "Things that talk to the UDM".
-- [ ] USW-24 arrives: adopt it, move cables off the TP-Links a few at a time.
 - [ ] After two stable weeks: Suricata, alert-only first (see IPS).
 - [ ] Retire the UDM and the `udm-flash-watch` cron.
 
