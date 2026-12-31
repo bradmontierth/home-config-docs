@@ -85,16 +85,16 @@ def blocked(c, hours):
 CACHE, LOCK = {}, threading.Lock()
 def adguard(q):
     r = urllib.request.Request(ADG + '?' + urllib.parse.urlencode(q), headers={'Authorization': 'Basic ' + base64.b64encode(('console:' + open(ADG_PW).read().strip()).encode()).decode()})
-    return json.load(urllib.request.urlopen(r, timeout=6))
+    return json.load(urllib.request.urlopen(r, timeout=30))
 def lookups(ip):
     with LOCK:
         hit = CACHE.get(ip)
         if hit and time.time() - hit[0] < 45: return hit[1]
-    rows, older = [], ''
+    rows, older, t0 = [], '', time.time()
     for _ in range(3):
         q = dict(limit=500, search=f'"{ip}"') | (dict(older_than=older) if older else {})
         d = adguard(q); rows += [x for x in d.get('data') or [] if x['client'] == ip]; older = d.get('oldest')
-        if not older or not d.get('data'): break
+        if not older or len(d.get('data') or []) < 500 or time.time() - t0 > 5: break   # short page: the whole log was searched; slow: enough
     sites, ipn = {}, {}
     for x in rows:
         n = x['question']['name']; s = sites.setdefault(n, [n, 0, x['time'], x['reason'].startswith('Filtered')]); s[1] += 1

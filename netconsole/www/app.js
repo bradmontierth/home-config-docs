@@ -74,7 +74,7 @@ const pages = {
     const refused = `<h2>Blocked, ${spans[hrs]}: ${num(d.blockedN)}</h2>${!d.blockedN ? '<div class="card"><p class="empty">Nothing blocked.</p></div>' : d.hours.length ? '<div class="card"><div class="chart" id="b"></div></div>' : ''}${d.blocked.length ? '<h2>Where it tried to go</h2><div id="bl"></div>' : ''}`;
     el.innerHTML = `<a class="back" href="#${esc(r.base)}">${el === main ? '‹ ' + ({ home: 'Home', blocked: 'Blocked', timeline: 'Timeline' }[r.p] || 'Devices') : '✕ Close'}</a><h3>${esc(d.name)}</h3><p>${d.vpn ? `<span class="st ${now - d.seen < 200 ? 'good' : 'dim'}">${now - d.seen < 200 ? '● Connected' : '○ Idle'}</span>` : d.online ? '<span class="st good">● Online</span>' : `<span class="st warn">○ Offline</span>`} <span class="dim">Last seen ${ago(d.seen)}</span></p>
     ${first ? refused + '<h2>About this device</h2>' + facts : facts + refused}
-    <h2>Connected to right now</h2><div id="lv"></div><h2>Recent lookups</h2><div id="dns"><div class="card"><p class="empty">Reading the lookup history…</p></div></div>
+    <h2>Connected to right now</h2><div id="lv"></div><h2>Recent lookups</h2><div id="dns"><div class="card"><p class="empty">Reading the lookup history. This can take 10 seconds for a quiet device.</p></div></div>
     ${d.events.length ? `<h2>History</h2>${card(d.events.map(e => row(esc(e.text), '', `<span class="dim">${day(e.t)} ${time(e.t)}</span>`)))}` : ''}`;
     if ($('#b')) bars($('#b'), d.hours);
     const dns = $('#dns'); // gone once another device is opened
