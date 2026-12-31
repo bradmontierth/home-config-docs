@@ -1,0 +1,14 @@
+[Unit]
+Description=Network console collector (home_config/netconsole)
+After=network-online.target
+
+[Service]
+WorkingDirectory=/home/pi/home_config/netconsole
+ExecStart=/usr/bin/python3 -u /home/pi/home_config/netconsole/collector.py
+Restart=always
+RestartSec=15
+MemoryMax=400M
+CPUQuota=100%
+
+[Install]
+WantedBy=default.target

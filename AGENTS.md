@@ -74,3 +74,11 @@ The nightly security check, its reports, and automatic gateway updates are descr
 ```text
 security-watch/README.md
 ```
+
+## Network console
+
+Who is online, what the firewall blocks, and gateway health: http://192.168.10.217:8820, described in:
+
+```text
+netconsole/README.md
+```
