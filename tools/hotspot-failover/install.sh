@@ -1,7 +1,7 @@
 #!/bin/bash
 # sudo bash install.sh   (undo: sudo bash install.sh remove)
 set -u; [ "$(id -u)" = 0 ] || { echo "run with sudo"; exit 1; }
-D=$(cd "$(dirname "$0")" && pwd); S=/home/pi/cecret_lake/beelink_hotspot; DROP=/etc/systemd/network/10-netplan-enp1s0.network.d
+D=$(cd "$(dirname "$0")" && pwd); S=/home/pi/cecret_lake/hotspot/login; DROP=/etc/systemd/network/10-netplan-enp1s0.network.d
 undo_ip(){ rm -f $DROP/static.conf; networkctl reload; networkctl reconfigure enp1s0; }
 if [ "${1:-}" = remove ]; then systemctl disable --now hotspot-failover; rm -f /etc/systemd/system/hotspot-failover.service /usr/local/sbin/hotspot-failover.sh /etc/wpa_supplicant/hotspot.conf /etc/systemd/network/20-hotspot.network; undo_ip; systemctl daemon-reload; echo REMOVED; exit; fi
 getv(){ sed -n "s/^$1=//p" "$S" | head -1; }
