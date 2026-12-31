@@ -5,7 +5,7 @@ import hashlib, hmac, json, logging, os, re, time
 from pathlib import Path
 from urllib.parse import urlparse
 FILE = Path(os.environ.get("HOME_AGENT_PASSWORD_FILE", "/home/pi/cecret_lake/home-agent/gateway_password.json"))
-COOKIE, DAYS, TRIAL, TRIES, WINDOW = "home_agent_session", 30, 300, 60, 900
+COOKIE, DAYS, TRIAL, TRIES, WINDOW = "home_agent_session", 30, 300, 400, 900   # the app sends every keystroke while the password is typed
 _state = {"mtime": None, "data": None}; _good: set[str] = set(); _bad: dict[str, dict[str, float]] = {}; _said: dict[tuple, float] = {}
 
 
