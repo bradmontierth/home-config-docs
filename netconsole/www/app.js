@@ -33,20 +33,23 @@ function bars(el, data) {
   svg.onpointermove = svg.onpointerdown = e => { const i = e.target.dataset?.i; if (i == null) return; tip.hidden = false; tip.textContent = `${time(data[i][0])}: ${num(data[i][1])} blocked`; tip.style.left = Math.max(4, Math.min((+i + .5) / data.length * el.clientWidth - tip.offsetWidth / 2, el.clientWidth - tip.offsetWidth - 4)) + 'px'; tip.style.top = '4px'; };
   svg.onpointerleave = () => { tip.hidden = true; };
 }
+const alerts = a => a.length ? `<div class="alerts">${a.map(x => `<${x.mac ? `a href="${esc(dev(x.mac))}"` : 'div'} class="alert ${x.level === 'bad' ? 'bad' : ''}"><b>${esc(x.title)}</b> ${esc(x.text || 'Last seen ' + ago(x.seen))}</${x.mac ? 'a' : 'div'}>`).join('')}</div>` : '';
+// The front of a switch: service lights, then one port per known device, lit when it is online.
+function plate(d, devs) {
+  const c = d.checks, a = d.attention, bad = a.some(x => x.level === 'bad'), late = d.now - d.checked > 900, lt = d.latest;
+  const led = (on, name, val) => `<li class="${on ? '' : 'off'}"><i></i><span>${name}</span><b>${val}</b></li>`;
+  const groups = ['Main', 'NoT', 'IoT', 'Guest'].map(n => [n, devs.filter(x => x.net === n).sort((x, y) => y.online - x.online || y.steady - x.steady || x.name.localeCompare(y.name))]).filter(g => g[1].length);
+  return `<section class="plate" aria-label="Network status"><div class="ptop"><div><h2>${bad ? 'Something is wrong' : a.length ? `Running fine, ${a.length} ${a.length === 1 ? 'thing' : 'things'} to look at` : 'All running'}</h2><p>${lt ? `${lt.down.toFixed(0)} Mbps down, ${lt.up.toFixed(0)} up` : 'Measuring speed'}</p></div>
+  <ul class="leds">${led(d.gw.online, 'Internet', d.gw.online && d.gw.ping ? d.gw.ping.toFixed(0) + ' ms' : 'no answer')}${led(c.gateway && c.drive === 'ONLINE' && !late, 'Gateway', late ? 'check is late' : esc(Math.round(c.temp)) + '°C')}${led(c.dns && c.dns_backup, 'DNS', `${+!!c.dns + +!!c.dns_backup} of 2`)}${led(+c.dhcp > 0, 'DHCP', +c.dhcp > 0 ? 'on' : 'stopped')}${led(+c.wg > 0, 'WireGuard', +c.wg > 0 ? 'on' : 'stopped')}</ul></div>
+  <div class="ports">${groups.map(([n, l]) => `<div class="grp"><p><b>${n}</b> ${l.filter(x => x.online).length} of ${l.length} on</p><div class="jacks" role="img" aria-label="${n}: ${l.filter(x => x.online).length} of ${l.length} devices online. The Devices page has the full list.">${l.map(x => `<a tabindex="-1" href="${esc(dev(x.mac))}" class="${x.online ? 'on' : x.steady ? 'lost' : ''}" title="${esc(x.name)}${x.online ? '' : ', offline'}"></a>`).join('')}</div></div>`).join('')}</div></section>`;
+}
 const pages = {
   async home() {
-    const d = await get('home'), c = d.checks, a = d.attention, stale = d.now - d.checked > 900, hour = {};
+    const d = await get('home'), c = d.checks, a = d.attention, hour = {};
     for (const [t, x, y] of d.traffic) { const k = Math.floor(t / 3600) * 3600, h = hour[k] ??= [0, 0]; h[0] = Math.max(h[0], x); h[1] = Math.max(h[1], y); }
-    const bad = a.some(x => x.level === 'bad'), lt = d.latest;
-    main.innerHTML = `<div class="verdict">${bad ? '<span class="bad">✕ Something is wrong</span>' : a.length ? `<span class="warn">! Internet is fine, ${a.length} ${a.length === 1 ? 'thing' : 'things'} to look at</span>` : '<span class="good">✓ Everything looks healthy</span>'}<p class="dim">${d.online} devices online${lt ? `, ${lt.down.toFixed(0)} Mbps down and ${lt.up.toFixed(0)} up right now` : ''}</p></div>
-    ${a.map(x => `<${x.mac ? `a href="${esc(dev(x.mac))}"` : 'div'} class="alert ${x.level === 'bad' ? 'bad' : ''}"><b>${esc(x.title)}</b>${esc(x.text || 'Last seen ' + ago(x.seen))}</${x.mac ? 'a' : 'div'}>`).join('')}
-    <h2>Health</h2>${card([
-      row('Internet', d.gw.ping ? `Answers in ${d.gw.ping.toFixed(0)} ms` : 'Not answering', ok(d.gw.online)),
-      row('Gateway', `${esc(c.temp ?? '?')}°C, running for ${dur(d.now - d.gw.boot)}`, ok(c.gateway && c.drive === 'ONLINE')),
-      row('Name lookups (DNS)', c.dns && c.dns_backup ? 'Main and backup both answering' : c.dns ? 'Backup is not answering' : 'Main is not answering', ok(c.dns && c.dns_backup)),
-      row('Address service (DHCP)', 'Gives new devices their address', ok(+c.dhcp > 0)),
-      row('WireGuard service', 'Phones connecting from away', ok(+c.wg > 0))])}<p class="dim" style="margin-top:6px">${stale ? 'Health check is late. Last ran' : 'Checked'} ${ago(d.checked)}</p>
-    <h2>Blocked, last 24 hours</h2><div class="two"><a class="card pad" href="#blocked"><p class="n">${num(d.inside)}</p><p class="dim">attempts by your own devices</p></a><a class="card pad" href="#blocked/outside"><p class="n">${num(d.outside)}</p><p class="dim">knocks from the internet</p></a></div>${d.now - d.start < 86400 ? `<p class="dim" style="margin-top:6px">Counting since ${day(d.start)} ${time(d.start)}, after the gateway swap.</p>` : ''}
+    const devs = await get('devices');
+    main.innerHTML = `${plate(d, devs)}${alerts(a)}
+    <h2>Blocked, last 24 hours</h2><div class="two"><a class="card pad" href="#blocked"><p class="n">${num(d.inside)}</p><p class="dim">attempts by your own devices</p></a><a class="card pad" href="#blocked/outside"><p class="n">${num(d.outside)}</p><p class="dim">knocks from the internet</p></a></div>${d.now - d.start < 86400 ? `<p class="dim" style="margin-top:6px">Counting since ${day(d.start).replace(/^(Today|Yesterday)$/, c => c.toLowerCase())} ${time(d.start)}, after the gateway swap.</p>` : ''}
     <h2>Internet use</h2><div class="card"><div class="chart" id="c"></div><details><summary>Show hourly peaks as a table</summary><table><tr><th>Hour</th><th>Down Mbps</th><th>Up Mbps</th></tr>${Object.entries(hour).reverse().map(([t, v]) => `<tr><td>${time(+t)}</td><td>${v[0].toFixed(1)}</td><td>${v[1].toFixed(1)}</td></tr>`).join('')}</table></details></div>
     <h2>VPN</h2>${card(d.vpn.map(v => { const on = d.now - v.seen < 200; return row(esc(v.name), v.seen ? `Last connected ${ago(v.seen)}` : 'Has not connected since the gateway last started', `<span class="st ${on ? 'good' : 'dim'}">${on ? '● Connected' : '○ Idle'}</span>`, dev(v.mac)); }))}
     <h2>Nightly security check</h2><div class="card pad"><p class="wrap">${esc(d.security.text || 'No report yet.')}</p><p class="dim" style="margin-top:8px">Reviewed ${ago(d.security.time)}. Items above may have been fixed since.</p></div>`;

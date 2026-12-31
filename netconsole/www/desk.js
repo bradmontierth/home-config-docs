@@ -3,11 +3,11 @@
 const th = (cols, sort, key) => `<thead><tr>${cols.map(c => { const on = sort && sort.k === c.k; return `<th class="${c.r ? 'r' : ''}" ${on ? `aria-sort="${sort.up ? 'ascending' : 'descending'}"` : ''}>${sort ? `<button data-sort="${c.k}">${c.t}${on ? (sort.up ? ' ▲' : ' ▼') : ''}</button>` : c.t}</th>`; }).join('')}</tr></thead>`;
 const table = (cols, rows, o = {}) => `<table class="grid-t">${th(cols, o.sort)}<tbody>${rows.map(x => `<tr class="${o.sel && o.sel === x.mac ? 'sel' : ''}">${cols.map((c, i) => { const v = c.v(x); return `<td class="${c.r ? 'r' : ''} ${c.c || ''}">${i === 0 && x.mac ? `<a href="${esc(dev(x.mac))}">${v}</a>` : v}</td>`; }).join('')}</tr>`).join('') || `<tr><td colspan="${cols.length}" class="dim">Nothing here.</td></tr>`}</tbody></table>`;
 const panel = (title, body, more = '', cls = '') => `<section class="panel ${cls}"><div class="ph"><h2>${title}</h2>${more}</div>${body}</section>`;
-const cell = (t, v, sub, st) => `<div class="kpi"><span class="dim">${t}</span><b>${v}</b><span class="${st === undefined ? 'dim' : 'st ' + (st ? 'good' : 'bad')}">${st === undefined ? '' : st ? '✓ ' : '✕ '}${sub}</span></div>`;
 const inCols = [
   { t: 'Device', v: x => esc(x.name) }, { t: 'Network', v: x => esc(x.net) },
   { t: 'Tried to reach', c: 'nw', v: x => { const [to, p] = x.top[0]; return x.others > 50 ? `${num(x.others + 1)} different places, ${esc(p)}` : `${esc(to)}, ${esc(p)}${x.others ? ` <span class="dim">+${x.others} more</span>` : ''}`; } },
-  { t: 'Attempts', r: 1, v: x => num(x.n) }, { t: 'Last', r: 1, v: x => ago(x.last) }];
+  { t: 'Attempts', r: 1, c: 'amt', v: x => `<i style="width:${Math.max(1, x.share * 90).toFixed(0)}px"></i><b>${num(x.n)}</b>` }, { t: 'Last', r: 1, v: x => ago(x.last) }];
+const share = l => { const m = Math.max(1, ...l.map(x => x.n)); l.forEach(x => x.share = x.n / m); return l; };
 const outCols = [
   { t: 'From', c: 'wide', v: x => esc(x.name) }, { t: 'What it is', v: x => x.ours ? 'Known device' : x.ts ? 'Looks like Tailscale' : x.nports >= 40 ? 'Scanner, 40+ doors' : x.nports > 3 ? `Scanner, ${x.nports} doors` : esc(x.ports.join(', ')) },
   { t: 'Attempts', r: 1, v: x => num(x.n) }, { t: 'Last', r: 1, v: x => ago(x.last) }];
@@ -15,15 +15,14 @@ const marks = { new: '<span class="st warn">+ New</span>', down: '<span class="s
 const evCols = [{ t: 'What happened', c: 'wide', v: x => esc(x.text) }, { t: '', v: x => marks[x.kind] || '' }, { t: 'When', r: 1, v: x => `${day(x.t)} ${time(x.t)}` }];
 const side = d => { const a = d.attention, bad = a.some(x => x.level === 'bad'); $('#side').innerHTML = `<span class="st ${bad ? 'bad' : a.length ? 'warn' : 'good'}">${bad ? '✕ Problem' : a.length ? `! ${a.length} to look at` : '✓ Healthy'}</span><span class="dim">${esc(d.gw.version?.split(' (')[0])}<br>Public ${esc(d.gw.wan_ip)}<br>Up ${dur(d.now - d.gw.boot)}</span>`; };
 desk.home = async () => {
-  const [d, b, e] = await Promise.all([get('home'), get('blocked?hours=24'), get('events?all=1')]), c = d.checks, a = d.attention, lt = d.latest, y = d.now - d.checked > 900;
+  const [d, b, e, devs] = await Promise.all([get('home'), get('blocked?hours=24'), get('events?all=1'), get('devices')]);
   side(d);
-  main.innerHTML = `${a.length ? `<div class="alerts">${a.map(x => `<${x.mac ? `a href="${esc(dev(x.mac))}"` : 'div'} class="alert ${x.level === 'bad' ? 'bad' : ''}"><b>${esc(x.title)}</b> ${esc(x.text || 'Last seen ' + ago(x.seen))}</${x.mac ? 'a' : 'div'}>`).join('')}</div>` : ''}
-  <div class="kpis">${cell('Internet', d.gw.ping ? d.gw.ping.toFixed(0) + ' ms' : '–', d.gw.online ? 'Answering' : 'Not answering', !!d.gw.online)}${cell('Right now', lt ? `↓ ${lt.down.toFixed(0)}  ↑ ${lt.up.toFixed(0)}` : '–', 'Mbps')}${cell('Gateway', `${esc(c.temp ?? '?')}°C`, y ? 'Check is late' : `${esc(c.mem)}% memory free`, !y && c.gateway && c.drive === 'ONLINE')}${cell('Name lookups', c.dns && c.dns_backup ? '2 of 2' : c.dns || c.dns_backup ? '1 of 2' : '0 of 2', 'servers answering', !!(c.dns && c.dns_backup))}${cell('DHCP and VPN', +c.dhcp > 0 && +c.wg > 0 ? 'Running' : 'Stopped', 'services', +c.dhcp > 0 && +c.wg > 0)}${cell('Devices online', d.online, `of ${d.total} known`)}${cell('Blocked inside', num(d.inside), 'last 24 hours')}${cell('Refused outside', num(d.outside), 'last 24 hours')}</div>
-  <div class="cols"><div>${panel('Internet use, last 24 hours', `<div class="chart" id="c"></div>`)}
-  ${panel('Your devices, blocked', table(inCols, b.devices.slice(0, 10)), `<a href="#blocked">All ${b.devices.length}</a>`)}
-  ${panel('From the internet, refused', table(outCols, b.outside.slice(0, 6)), `<a href="#blocked">Details</a>`)}</div>
+  main.innerHTML = `${plate(d, devs)}${alerts(d.attention)}
+  <div class="cols"><div>${panel('Internet use, ' + (d.traffic.length && d.now - d.traffic[0][0] < 82800 ? 'since ' + time(d.traffic[0][0]) : 'last 24 hours'), `<div class="chart" id="c"></div>`)}
+  ${panel('Your devices, blocked', table(inCols, share(b.devices).slice(0, 10)), `<span><b>${num(d.inside)}</b> in 24 hours <a href="#blocked">See all ${b.devices.length}</a></span>`)}
+  ${panel('From the internet, refused', table(outCols, b.outside.slice(0, 6)), `<span><b>${num(d.outside)}</b> in 24 hours <a href="#blocked">See more</a></span>`)}</div>
   <div>${panel('VPN', table([{ t: 'Device', v: x => esc(x.name) }, { t: 'Status', v: x => d.now - x.seen < 200 ? '<span class="st good">● Connected</span>' : '<span class="st dim">○ Idle</span>' }, { t: 'Last connected', r: 1, v: x => x.seen ? ago(x.seen) : 'Not yet' }], d.vpn))}
-  ${panel('Latest changes', table(evCols, e.slice(0, 8)), '<a href="#timeline">Timeline</a>')}
+  ${panel('Latest changes', table([{ t: 'What happened', c: 'ev', v: x => `<i class="${x.kind}"></i>${esc(x.text)}` }, { t: 'When', r: 1, v: x => ago(x.t) }], e.slice(0, 8)), '<a href="#timeline">See all</a>')}
   ${panel('Nightly security check', `<p class="pad wrap">${esc(d.security.text || 'No report yet.')}</p>`, `<span class="dim">${ago(d.security.time)}</span>`)}</div></div>`;
   lines($('#c'), d.traffic);
 };
@@ -53,7 +52,7 @@ desk.devices = desk.device = async mac => {
 desk.blocked = async () => {
   const d = await get('blocked?hours=' + state.hours);
   main.innerHTML = `<div class="bar"><div class="chips">${[[1, 'Last hour'], [24, '24 hours'], [168, '7 days']].map(([h, t]) => `<button data-h="${h}" aria-pressed="${h === state.hours}">${t}</button>`).join('')}</div></div>
-  <div class="cols stack"><div>${panel(`Your devices (${d.devices.length})`, table([...inCols.slice(0, 3), { t: 'Why it was blocked', v: x => esc(x.why) }, ...inCols.slice(3)], d.devices), `<span class="dim">${num(d.devices.reduce((a, x) => a + x.n, 0))} attempts</span>`)}<p class="dim note">Not counted: ${num(d.late)} leftover packets from connections that had already closed, and gadgets looking for each other on their own network. Both are harmless.</p></div>
+  <div class="cols stack"><div>${panel(`Your devices (${d.devices.length})`, table([...inCols.slice(0, 3), { t: 'Why it was blocked', v: x => esc(x.why) }, ...inCols.slice(3)], share(d.devices)), `<span class="dim">${num(d.devices.reduce((a, x) => a + x.n, 0))} attempts</span>`)}<p class="dim note">Not counted: ${num(d.late)} leftover packets from connections that had already closed, and gadgets looking for each other on their own network. Both are harmless.</p></div>
   <div>${panel('From the internet', table(outCols, d.outside), `<span class="dim">${num(d.sources)} addresses refused</span>`)}${panel('What they look for most', table([{ t: 'Service', v: x => esc(x[0]) }, { t: 'Addresses', r: 1, v: x => num(x[1]) }, { t: 'Attempts', r: 1, v: x => num(x[2]) }], d.wanted))}</div></div>`;
   for (const b of document.querySelectorAll('[data-h]')) b.onclick = () => { state.hours = +b.dataset.h; go(); };
 };

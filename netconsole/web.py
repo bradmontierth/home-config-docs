@@ -122,11 +122,11 @@ class H(BaseHTTPRequestHandler):
     def send(s, code, body, kind='application/json'):
         b = body if isinstance(body, bytes) else json.dumps(body).encode()
         s.send_response(code); s.send_header('Content-Type', kind); s.send_header('Content-Length', str(len(b))); s.send_header('Cache-Control', 'no-store'); s.send_header('X-Content-Type-Options', 'nosniff'); s.send_header('X-Frame-Options', 'DENY'); s.send_header('Referrer-Policy', 'no-referrer')
-        s.send_header('Content-Security-Policy', "default-src 'none'; script-src 'self'; style-src 'self' 'unsafe-inline'; connect-src 'self'; img-src 'self' data:; base-uri 'none'; form-action 'none'"); s.end_headers(); s.wfile.write(b)
+        s.send_header('Content-Security-Policy', "default-src 'none'; script-src 'self'; style-src 'self' 'unsafe-inline'; connect-src 'self'; img-src 'self' data:; font-src 'self'; base-uri 'none'; form-action 'none'"); s.end_headers(); s.wfile.write(b)
     def do_GET(s):
         if not ALLOWED.match(s.client_address[0]) or not HOSTS.match(s.headers.get('Host', '')): return s.send(403, {'error': 'Only from the main network or the VPN.'})
         u = urllib.parse.urlparse(s.path); q = dict(urllib.parse.parse_qsl(u.query))
-        f = {'/': ('index.html', 'text/html; charset=utf-8'), '/desk.js': ('desk.js', 'text/javascript; charset=utf-8'), '/app.js': ('app.js', 'text/javascript; charset=utf-8'), '/style.css': ('style.css', 'text/css; charset=utf-8')}.get(u.path)
+        f = {'/': ('index.html', 'text/html; charset=utf-8'), '/desk.js': ('desk.js', 'text/javascript; charset=utf-8'), '/archivo.woff2': ('archivo.woff2', 'font/woff2'), '/app.js': ('app.js', 'text/javascript; charset=utf-8'), '/style.css': ('style.css', 'text/css; charset=utf-8')}.get(u.path)
         if f: return s.send(200, (HERE / 'www' / f[0]).read_bytes(), f[1])
         c = db(True)
         try:

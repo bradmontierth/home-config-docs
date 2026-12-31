@@ -11,6 +11,7 @@ Rules worth knowing
 - Offline = no ping reply and no fresh ARP entry for 10 min. "Always on" devices raise a warning; others join that list after a day of answering 98% of checks. Dropped after 7 days offline.
 - Presence uses the gateway's ARP table plus this machine's own neighbour table: the gateway forgets main-network devices that never talk through it.
 - 1000px and wider gets the desktop layout (`www/desk.js`); narrower gets the phone pages in `www/app.js`.
+- Look: the dark header is a switch front with one port per known device (green on, dark off, amber = an always-on device that stopped answering). Font is Archivo, served from `www/` (licence beside it). Everything restyles from the variables at the top of `style.css`.
 - Counts leave out broadcast/multicast and leftover TCP packets of closed connections.
 - Sites and destinations are hidden for phones, tablets and laptops (`PERSONAL` in web.py), also in the API.
 - Keeps blocks 14 days, traffic 8 days, timeline 60 days.
