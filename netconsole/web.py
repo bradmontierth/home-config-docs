@@ -31,6 +31,7 @@ class Names:
         a = int(ip.split('.')[0])
         if a >= 224 or ip.endswith('.255'): return 'everyone on its network'
         if ip.startswith(('192.168.', '10.')) or re.match(r'172\.(1[6-9]|2\d|3[01])\.', ip): return f'private address {ip}'
+        if re.match(r'160\.79\.10[45]\.', ip): return 'Anthropic (Claude)'   # 160.79.104.0/23, has no reverse name
         n = s.ptr.get(ip, '')
         for pat, o in OWNERS:
             if re.search(pat, n, re.I): return o
