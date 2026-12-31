@@ -86,7 +86,7 @@ b6adae965b636183   Flume HA Water Monitor
 
 ## Use The Admin API For Running Flows
 
-The Node-RED Admin API is reachable locally. The editor and Admin API on both `:1880` and `:1881` need a login; webhooks (`http in` nodes) do not. Tools use a key kept in a header file, so it never shows on a command line. Pass it to curl as below and never print it:
+The Node-RED Admin API is reachable locally. The editor and Admin API on `:1880` need a login (`:1881` is retired); webhooks (`http in` nodes) do not. Tools use a key kept in a header file, so it never shows on a command line. Pass it to curl as below and never print it:
 
 ```bash
 curl -s -H @/home/pi/cecret_lake/nodered/auth_header http://127.0.0.1:1880/flows
