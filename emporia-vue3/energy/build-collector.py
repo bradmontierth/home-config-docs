@@ -1,4 +1,5 @@
 import json,pathlib,urllib.request,copy
+urllib.request.install_opener(urllib.request.build_opener()); urllib.request._opener.addheaders.append(tuple(open('/home/pi/cecret_lake/nodered/auth_header').read().strip().split(': ', 1)))  # Node-RED login
 w=pathlib.Path(open('/tmp/vue-energy-workdir').read());tab_id='afea81d223c193eb';t=json.load(urllib.request.urlopen('http://127.0.0.1:1880/flow/'+tab_id));p=w/(tab_id+'.before.json');p.write_text(json.dumps(t,indent=2));p.chmod(0o600)
 channels=[]
 for m in json.load(open('emporia-vue3/labeled-streams.json')):

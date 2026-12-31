@@ -3,6 +3,7 @@ import datetime
 import json
 from pathlib import Path
 import urllib.request
+urllib.request.install_opener(urllib.request.build_opener()); urllib.request._opener.addheaders.append(tuple(open('/home/pi/cecret_lake/nodered/auth_header').read().strip().split(': ', 1)))  # Node-RED login
 
 ROOT = Path(__file__).resolve().parent
 BACKUP = Path((ROOT / 'backup-path.txt').read_text().strip())

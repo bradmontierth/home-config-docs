@@ -73,8 +73,8 @@ On fire it logs `node.warn("EPP failsafe: ...")` — visible in
 
 ### Ops
 
-- Inspect: `curl -s http://127.0.0.1:1880/flow/387d0335cb7186aa | jq '.nodes[] | select(.id|startswith("eppmb_failsafe"))'`
-- Manual test: `curl -X POST http://127.0.0.1:1880/inject/eppmb_failsafe_poll_v1`
+- Inspect: `curl -H @/home/pi/cecret_lake/nodered/auth_header -s http://127.0.0.1:1880/flow/387d0335cb7186aa | jq '.nodes[] | select(.id|startswith("eppmb_failsafe"))'`
+- Manual test: `curl -H @/home/pi/cecret_lake/nodered/auth_header -X POST http://127.0.0.1:1880/inject/eppmb_failsafe_poll_v1`
   (safe: only restarts if the stuck conditions are actually met)
 - All flow changes via the Admin API per `nodered-flow-agent-guide.md` —
   never edit deployed flows.json directly.

@@ -84,17 +84,22 @@ b6adae965b636183   Flume HA Water Monitor
 
 ## Use The Admin API For Running Flows
 
-The Node-RED Admin API is reachable locally:
+The Node-RED Admin API is reachable locally. The editor and Admin API on both `:1880` and `:1881` need a login; webhooks (`http in` nodes) do not. Tools use a key kept in a header file, so it never shows on a command line. Pass it to curl as below and never print it:
 
 ```bash
-curl -s http://127.0.0.1:1880/flows
-curl -s http://127.0.0.1:1880/flow/TAB_ID
+curl -s -H @/home/pi/cecret_lake/nodered/auth_header http://127.0.0.1:1880/flows
+```
+
+An answer of 401 means the header is missing. Brad signs in to the editor as `brad`. Login setup, status and undo: `tools/nodered-login/nodered_login.py`.
+
+```bash
+curl -H @/home/pi/cecret_lake/nodered/auth_header -s http://127.0.0.1:1880/flow/TAB_ID
 ```
 
 Get a compact summary of one tab:
 
 ```bash
-curl -s http://127.0.0.1:1880/flow/TAB_ID | jq '{id,label,disabled,nodeCount:(.nodes|length)}'
+curl -H @/home/pi/cecret_lake/nodered/auth_header -s http://127.0.0.1:1880/flow/TAB_ID | jq '{id,label,disabled,nodeCount:(.nodes|length)}'
 ```
 
 When changing a single tab, prefer `PUT /flow/TAB_ID` or `POST /flow` instead of posting the entire `/flows` array. That keeps the deploy scoped to that one flow tab.
@@ -102,17 +107,17 @@ When changing a single tab, prefer `PUT /flow/TAB_ID` or `POST /flow` instead of
 Examples:
 
 ```bash
-curl -s http://127.0.0.1:1880/flow/TAB_ID
+curl -H @/home/pi/cecret_lake/nodered/auth_header -s http://127.0.0.1:1880/flow/TAB_ID
 ```
 
 ```bash
-curl -s -X PUT http://127.0.0.1:1880/flow/TAB_ID \
+curl -H @/home/pi/cecret_lake/nodered/auth_header -s -X PUT http://127.0.0.1:1880/flow/TAB_ID \
   -H 'Content-Type: application/json' \
   --data-binary @updated-flow.json
 ```
 
 ```bash
-curl -s -X POST http://127.0.0.1:1880/flow \
+curl -H @/home/pi/cecret_lake/nodered/auth_header -s -X POST http://127.0.0.1:1880/flow \
   -H 'Content-Type: application/json' \
   --data-binary @new-flow.json
 ```

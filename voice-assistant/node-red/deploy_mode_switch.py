@@ -7,6 +7,7 @@ State synced back from the satellite /health every 30s.
 """
 import json
 import urllib.request
+urllib.request.install_opener(urllib.request.build_opener()); urllib.request._opener.addheaders.append(tuple(open('/home/pi/cecret_lake/nodered/auth_header').read().strip().split(': ', 1)))  # Node-RED login
 
 NR = "http://127.0.0.1:1880"
 BROKER = "82f540b7378c2e35"          # existing "beelink mini" mosquitto node

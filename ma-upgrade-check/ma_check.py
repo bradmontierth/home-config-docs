@@ -117,8 +117,8 @@ def snap_client(cid):
     raise KeyError(cid)
 
 
-def get_json(url):
-    with urllib.request.urlopen(url, timeout=10) as r:
+def get_json(url, headers={}):
+    with urllib.request.urlopen(urllib.request.Request(url, headers=headers), timeout=10) as r:
         return json.loads(r.read())
 
 
@@ -255,7 +255,7 @@ def cmd_smoke(a):
     r.check("expected players present + available", players_ok)
 
     def subflow_ids():
-        flows = get_json(NODE_RED + "/flows")
+        flows = get_json(NODE_RED + "/flows", dict([open("/home/pi/cecret_lake/nodered/auth_header").read().strip().split(": ", 1)]))
         flows = flows["flows"] if isinstance(flows, dict) else flows
         txt = json.dumps([n for n in flows if n.get("z") == AMP_SUBFLOW or n.get("id") == AMP_SUBFLOW])
         ids = set(re.findall(r"ma_[a-z_]+|e4:5f:01:67:1e:56", txt))

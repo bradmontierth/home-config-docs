@@ -2,7 +2,7 @@
 """Build the 'Whole House Fan Smoke Pause' Node-RED tab JSON (for PUT/POST /flow).
 
 Usage: build_tab.py > /tmp/whfsp-tab.json
-       curl -X PUT http://127.0.0.1:1880/flow/7000fc3fbd48d1e1 -H "Content-Type: application/json" --data-binary @/tmp/whfsp-tab.json
+       curl -H @/home/pi/cecret_lake/nodered/auth_header -X PUT http://127.0.0.1:1880/flow/7000fc3fbd48d1e1 -H "Content-Type: application/json" --data-binary @/tmp/whfsp-tab.json
 """
 import json
 import pathlib

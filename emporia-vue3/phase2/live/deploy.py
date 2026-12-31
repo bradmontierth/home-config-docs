@@ -1,4 +1,5 @@
 import json,pathlib,urllib.request,datetime,hashlib,sys
+urllib.request.install_opener(urllib.request.build_opener()); urllib.request._opener.addheaders.append(tuple(open('/home/pi/cecret_lake/nodered/auth_header').read().strip().split(': ', 1)))  # Node-RED login
 work=pathlib.Path(open('/tmp/vue-phase2-workdir').read())
 ids=sys.argv[1:] or ['0711e9167e62e249','ee0f1588760b9b3b','7fa25727b15db1f0','8123861fc119b96b','afea81d223c193eb']
 def get(i):return json.load(urllib.request.urlopen('http://127.0.0.1:1880/flow/'+i))

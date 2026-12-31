@@ -8,6 +8,7 @@ audio (chimes/alarm/TTS) and floors the alarm at 50%.
 """
 import json
 import urllib.request
+urllib.request.install_opener(urllib.request.build_opener()); urllib.request._opener.addheaders.append(tuple(open('/home/pi/cecret_lake/nodered/auth_header').read().strip().split(': ', 1)))  # Node-RED login
 
 NR = "http://127.0.0.1:1880"
 SAT = "http://192.168.10.24:8781"

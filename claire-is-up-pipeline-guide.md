@@ -195,7 +195,7 @@ Tab id: bmtab0000000001
 Read it with:
 
 ```bash
-curl -s http://127.0.0.1:1880/flow/bmtab0000000001 | jq
+curl -H @/home/pi/cecret_lake/nodered/auth_header -s http://127.0.0.1:1880/flow/bmtab0000000001 | jq
 ```
 
 Important nodes:

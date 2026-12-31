@@ -33,7 +33,7 @@ to update in place).
 ```bash
 python3 deploy_mode_switch.py            # POST /flow -> new tab
 # update existing tab instead:
-#   curl -X PUT localhost:1880/flow/7d4069eae9ec1eda -H 'Content-Type: application/json' -d @voice-assistant-mode-flow.json
+#   curl -H @/home/pi/cecret_lake/nodered/auth_header -X PUT localhost:1880/flow/7d4069eae9ec1eda -H 'Content-Type: application/json' -d @voice-assistant-mode-flow.json
 ```
 
 ## Day-mode volume (tab `0f4b1b8a369d5d91`)

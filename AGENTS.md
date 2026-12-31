@@ -21,6 +21,8 @@ nodered-flow-agent-guide.md
 
 Node-RED deployed flow changes must go through the Node-RED Admin API. Do not edit deployed `flows.json` files directly and do not restart Node-RED as a substitute for an API deploy.
 
+The Admin API needs a key: `curl -H @/home/pi/cecret_lake/nodered/auth_header …` (never print the file).
+
 For flow changes:
 
 1. Use the Admin API as the source of truth for the running instance.
