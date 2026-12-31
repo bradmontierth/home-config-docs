@@ -1,0 +1,11 @@
+Host gateway
+  HostName 192.168.10.1
+  User root
+Host beelink
+  HostName 192.168.10.217
+  User pi
+Host *
+  IdentityFile ~/.ssh/home_recovery
+  IdentitiesOnly yes
+  UserKnownHostsFile ~/home-recovery/known_hosts
+  ConnectTimeout 8

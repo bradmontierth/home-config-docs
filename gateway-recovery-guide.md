@@ -34,4 +34,6 @@ OPNsense has a WAN address and can reach its WAN gateway? If not, power-cycle th
 ## Backup access
 - Remote Control: user service `claude-remote-control` (auto mode, restarts itself; it exits after ~10 min offline and retries).
 - Home Agent needs the LAN or VPN. The beelink is on Tailscale as `beelink`, which only helps while the beelink has internet.
-- Phone hotspot failover: `tools/hotspot-failover/` (`sudo bash install.sh`, undo with `remove`). Beelink joins Brad's hotspot on `wlo1` ~1 min after the house internet drops and leaves when it returns; also gives the beelink a fixed address. Test: `touch /home/pi/.hotspot-test`. Log: `journalctl -t hotspot-failover`. All beelink traffic then uses cellular data.
+- Laptop kit (first choice): `tools/laptop-kit/`, on the Windows laptop at `~/home-recovery`, synced daily. Laptop on the phone hotspot plus
+  Ethernet into a free USW-24 port (9-23). Works even if the beelink is down.
+- Phone hotspot failover for the beelink itself: built in `tools/hotspot-failover/`, NOT installed (Brad chose the laptop route 2026-12-30).
