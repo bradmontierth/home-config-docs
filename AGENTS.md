@@ -55,3 +55,14 @@ launch headless Chromium there. Agent runs there competed with the kiosk and lef
 hundreds of temp profiles in its RAM-backed `/tmp` (cleaned 2026-10-26). Touch it
 only when the real kiosk or touchscreen is under test, and clean up its `/tmp`
 afterwards.
+
+## Network or internet broken
+
+If the house network or internet is down, or you were opened through the Claude app
+(Remote Control session "Beelink backup"), read this first:
+
+```text
+gateway-recovery-guide.md
+```
+
+Firewall and gateway changes must undo themselves unless confirmed; the guide says how.
