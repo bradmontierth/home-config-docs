@@ -5,6 +5,7 @@ http://192.168.10.217:8820 (main network and WireGuard only, view-only, password
 - `collector.py` (user service `netconsole-collector`): every minute pipes `gateway_read.py` to the OPNsense box over ssh (nothing installed there), pings known devices, writes `state/console.db`. Uses the gateway's root key.
 - `web.py` (user service `netconsole-web`): serves `www/`. Reads the database and AdGuard's query log; never touches the gateway key. Refuses other source networks (IoT can otherwise reach every beelink port) and unknown Host headers.
 - `auth.py`: one house password (scrypt hash in `state/auth.json`), 30-day sessions, 8 wrong tries per address locks it for 15 min. Forgotten password: `python3 auth.py reset` prints a one-time setup code. For screenshots: `python3 auth.py session` prints a 10-minute token; send it as cookie `netconsole`. Plain http, so the password is readable on the wire inside the main network.
+- AdGuard needs a login since 2026-12-31. The console uses its own (`console`, password in `~/cecret_lake/adguard/console_password`); Brad's is `brad`. Change either with `tools/adguard-login/adguard_login.py`.
 - `names.json`: name overrides by address. Other names come from the gateway's DHCP reservations.
 - `state/` (not in git): `console.db`, `known_ips.json` (public addresses of our own remote machines), `always_on.json` (devices that answered before the swap).
 

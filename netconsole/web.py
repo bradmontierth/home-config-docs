@@ -1,5 +1,5 @@
-"""Read-only web page for the network console. Reads state/console.db and AdGuard; holds no gateway login and cannot change anything."""
-import re, threading, urllib.parse, urllib.request
+"""Read-only web page for the network console. Reads state/console.db and AdGuard; holds no gateway login and changes nothing (its AdGuard login could, AdGuard has no view-only accounts)."""
+import base64, re, threading, urllib.parse, urllib.request
 from datetime import datetime, timedelta
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 from common import *
@@ -8,7 +8,7 @@ BIND, PORT = os.environ.get('BIND', '192.168.10.217'), int(os.environ.get('PORT'
 ALLOWED = re.compile(r'^(192\.168\.(10|3)\.\d+|127\.0\.0\.1)$')      # main network and VPN only
 HOSTS = re.compile(r'^(192\.168\.10\.217|127\.0\.0\.1|localhost)(:\d+)?$')
 COOKIE = 'netconsole'   # browsers send cookies to every port of a host, so the name must be ours alone
-ADG = 'http://127.0.0.1:81/control/querylog'
+ADG, ADG_PW = 'http://127.0.0.1:81/control/querylog', '/home/pi/cecret_lake/adguard/console_password'   # login made by tools/adguard-login
 OWNERS = [(r'amazonaws|\.aws', 'Amazon cloud'), (r'1e100|google|gvt', 'Google'), (r'akamai', 'Akamai'), (r'cloudflare', 'Cloudflare'), (r'azure|microsoft|msedge', 'Microsoft'), (r'apple|icloud', 'Apple'), (r'aliyun|alibaba', 'Alibaba cloud'), (r'tencent|qcloud', 'Tencent cloud'), (r'digitalocean', 'DigitalOcean'), (r'linode', 'Linode'), (r'shodan|censys|shadowserver|binaryedge|internet-measurement|stretchoid|onyphe', 'an internet scanning service')]
 PORTS = {'icmp': 'ping', '22': 'remote login (SSH)', '23': 'Telnet', '25': 'email', '53': 'DNS', '80': 'web', '123': 'clock sync', '443': 'secure web', '445': 'Windows file sharing', '554': 'camera video', '1883': 'smart-home messages', '3389': 'Windows remote desktop', '5353': 'device discovery', '8080': 'web', '8443': 'secure web', '8883': 'cloud device messages', '41641': 'Tailscale'}
 def since(h): return (datetime.now() - timedelta(hours=h)).strftime('%Y-%m-%dT%H')
@@ -82,6 +82,9 @@ def blocked(c, hours):
         if (t := port(w['port'], w['proto'])) not in seen and len(want) < 6: seen.add(t); want.append([t, w['s'], w['n']])
     return dict(devices=sorted(dev.values(), key=lambda d: -d['n']), late=late, sources=len(out), outside=[o | dict(ports=sorted(o['ports'])[:3], nports=len(o['ports']), last=ep(o['last'])) for o in top[:12]], wanted=want)
 CACHE, LOCK = {}, threading.Lock()
+def adguard(q):
+    r = urllib.request.Request(ADG + '?' + urllib.parse.urlencode(q), headers={'Authorization': 'Basic ' + base64.b64encode(('console:' + open(ADG_PW).read().strip()).encode()).decode()})
+    return json.load(urllib.request.urlopen(r, timeout=6))
 def lookups(ip):
     with LOCK:
         hit = CACHE.get(ip)
@@ -89,7 +92,7 @@ def lookups(ip):
     rows, older = [], ''
     for _ in range(3):
         q = dict(limit=500, search=f'"{ip}"') | (dict(older_than=older) if older else {})
-        d = json.load(urllib.request.urlopen(ADG + '?' + urllib.parse.urlencode(q), timeout=6)); rows += [x for x in d.get('data') or [] if x['client'] == ip]; older = d.get('oldest')
+        d = adguard(q); rows += [x for x in d.get('data') or [] if x['client'] == ip]; older = d.get('oldest')
         if not older or not d.get('data'): break
     sites, ipn = {}, {}
     for x in rows:
@@ -123,7 +126,7 @@ class H(BaseHTTPRequestHandler):
     def send(s, code, body, kind='application/json', cookie=None):
         b = body if isinstance(body, bytes) else json.dumps(body).encode()
         s.send_response(code); s.send_header('Content-Type', kind); s.send_header('Content-Length', str(len(b))); s.send_header('Cache-Control', 'no-store'); s.send_header('X-Content-Type-Options', 'nosniff'); s.send_header('X-Frame-Options', 'DENY'); s.send_header('Referrer-Policy', 'no-referrer')
-        if cookie is not None: s.send_header('Set-Cookie', f'{COOKIE}={cookie}; Path=/; HttpOnly; SameSite=Strict; Max-Age={auth.DAYS * 86400 if cookie else 0}')
+        if cookie is not None: s.send_header('Set-Cookie', f'{COOKIE}={cookie}; Path=/; HttpOnly; SameSite=Lax; Max-Age={auth.DAYS * 86400 if cookie else 0}')
         s.send_header('Content-Security-Policy', "default-src 'none'; script-src 'self'; style-src 'self' 'unsafe-inline'; connect-src 'self'; img-src 'self' data:; font-src 'self'; base-uri 'none'; form-action 'none'"); s.end_headers(); s.wfile.write(b)
     def allowed(s): return ALLOWED.match(s.client_address[0]) and HOSTS.match(s.headers.get('Host', ''))
     def token(s):
