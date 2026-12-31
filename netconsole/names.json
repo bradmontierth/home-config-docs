@@ -4,5 +4,6 @@
  "192.168.3.2": "Brad's Pixel",
  "192.168.3.3": "Adrienne's phone",
  "192.168.3.4": "Brad's iPad",
- "192.168.3.6": "Adrienne's iPad"
+ "192.168.3.6": "Adrienne's iPad",
+ "192.168.10.1": "Gateway (OPNsense)"
 }
