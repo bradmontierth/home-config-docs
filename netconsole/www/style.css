@@ -51,9 +51,15 @@ main{grid-column:2;grid-row:1/3;max-width:none;width:100%;margin:0;padding:18px 
 .split{display:grid;gap:16px;align-items:start}.split.open{grid-template-columns:minmax(0,1fr) 420px}.split.open .hw,.split.open .mk,.split.open th:nth-child(5),.split.open th:nth-child(6){display:none}
 .side-d{position:sticky;top:18px;max-height:calc(100vh - 36px);overflow:auto;padding:4px 16px 16px;margin:0}.side-d h3{font-size:22px}.side-d .card{background:none;border-radius:0;border-top:2px solid var(--rule)}.side-d .row,.side-d .pad,.side-d .chart,.side-d .empty{padding-left:0;padding-right:0}.side-d .row{min-height:0;padding-top:8px;padding-bottom:8px}.side-d h2{font-size:17px;margin:20px 0 6px}.note{margin:-4px 0 16px}
 }
-@media(min-width:1000px) and (max-width:1700px){.cols.stack{grid-template-columns:minmax(0,1fr)}}
+@media(min-width:1000px) and (max-width:1850px){.cols.stack{grid-template-columns:minmax(0,1fr)}}
 @media(min-width:1000px) and (max-width:1450px){.grid-t .hw,#dt th:nth-child(6){display:none}.grid-t td,.grid-t th{padding-left:10px;padding-right:10px}.amt b{display:inline-block;min-width:62px;font-weight:450}.ev{white-space:normal!important}.ev i{display:inline-block;width:9px;height:9px;border-radius:50%;margin-right:9px;border:2px solid var(--dim)}.ev i.up,.ev i.ok{background:var(--good);border-color:var(--good)}.ev i.new{background:var(--s1);border-color:var(--s1)}.ev i.bad{background:var(--bad);border-color:var(--bad)}
-.amt i{display:none}}
+}
+@media(min-width:1000px){.panel{container-type:inline-size}.grid-t td:first-child,.grid-t td.nw,.grid-t td.why{white-space:normal}}
+@container(max-width:900px){.amt i{display:none!important}}
+@media(min-width:1000px) and (max-width:1250px){.cols{grid-template-columns:minmax(0,1fr)}.grid-t .mk,#dt th:nth-child(5){display:none}}
 
 @media(min-width:1600px){.jacks{grid-template-rows:repeat(3,18px);grid-auto-columns:22px;gap:5px}.jacks a{width:22px;height:18px}}
 @media(min-width:2000px){.ports{gap:14px 44px}.jacks{grid-template-rows:repeat(3,20px);grid-auto-columns:30px}.jacks a{width:30px;height:20px}}
+@media(min-width:1000px) and (max-width:1300px){.split.open{grid-template-columns:minmax(0,1fr) 320px}.split.open #dt :is(th,td):is(:nth-child(7),:nth-child(9)){display:none}}
+@container(max-width:1150px){.stack .amt i{display:none!important}}
+@media(min-width:1000px){.stack .grid-t td.nw{width:272px}}

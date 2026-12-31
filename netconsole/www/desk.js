@@ -52,7 +52,7 @@ desk.devices = desk.device = async mac => {
 desk.blocked = async () => {
   const d = await get('blocked?hours=' + state.hours);
   main.innerHTML = `<div class="bar"><div class="chips">${[[1, 'Last hour'], [24, '24 hours'], [168, '7 days']].map(([h, t]) => `<button data-h="${h}" aria-pressed="${h === state.hours}">${t}</button>`).join('')}</div></div>
-  <div class="cols stack"><div>${panel(`Your devices (${d.devices.length})`, table([...inCols.slice(0, 3), { t: 'Why it was blocked', v: x => esc(x.why) }, ...inCols.slice(3)], share(d.devices)), `<span class="dim">${num(d.devices.reduce((a, x) => a + x.n, 0))} attempts</span>`)}<p class="dim note">Not counted: ${num(d.late)} leftover packets from connections that had already closed, and gadgets looking for each other on their own network. Both are harmless.</p></div>
+  <div class="cols stack"><div>${panel(`Your devices (${d.devices.length})`, table([...inCols.slice(0, 3), { t: 'Why it was blocked', c: 'why', v: x => esc(x.why) }, ...inCols.slice(3)], share(d.devices)), `<span class="dim">${num(d.devices.reduce((a, x) => a + x.n, 0))} attempts</span>`)}<p class="dim note">Not counted: ${num(d.late)} leftover packets from connections that had already closed, and gadgets looking for each other on their own network. Both are harmless.</p></div>
   <div>${panel('From the internet', table(outCols, d.outside), `<span class="dim">${num(d.sources)} addresses refused</span>`)}${panel('What they look for most', table([{ t: 'Service', v: x => esc(x[0]) }, { t: 'Addresses', r: 1, v: x => num(x[1]) }, { t: 'Attempts', r: 1, v: x => num(x[2]) }], d.wanted))}</div></div>`;
   for (const b of document.querySelectorAll('[data-h]')) b.onclick = () => { state.hours = +b.dataset.h; go(); };
 };
