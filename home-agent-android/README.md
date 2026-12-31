@@ -56,7 +56,7 @@ http://192.168.10.217:8767
 
 You can edit the gateway URL and token in the app. Values are stored in Android shared preferences.
 
-The manifest allows cleartext HTTP for LAN use. Keep the gateway LAN-only and set `HOME_AGENT_TOKEN` before routine use.
+The manifest allows cleartext HTTP for LAN use. Keep the gateway LAN-only and set the password (`home-agent/password.py`).
 
 ## FCM Notifications
 

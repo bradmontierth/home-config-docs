@@ -12,9 +12,10 @@ from pathlib import Path
 import httpx
 import websockets
 from fastapi import FastAPI, File, HTTPException, Request, UploadFile, WebSocket
-from fastapi.responses import FileResponse, HTMLResponse, StreamingResponse
+from fastapi.responses import FileResponse, HTMLResponse, JSONResponse, StreamingResponse
 from fastapi.staticfiles import StaticFiles
 
+import gate
 import speech
 
 
@@ -29,7 +30,6 @@ SESSION_ROOT = Path(
 RUNNER_URL = os.environ.get("HOME_AGENT_RUNNER_URL", "http://127.0.0.1:8766")
 INDEXER_URL = os.environ.get("HOME_AGENT_INDEXER_URL", "http://127.0.0.1:8818")
 PARAKEET_URL = os.environ.get("HOME_AGENT_PARAKEET_URL", "http://192.168.10.187:8090")
-GATEWAY_TOKEN = os.environ.get("HOME_AGENT_TOKEN", "")
 FFMPEG_BIN = os.environ.get("HOME_AGENT_FFMPEG_BIN", "ffmpeg")
 FCM_PROJECT_ID = os.environ.get("HOME_AGENT_FCM_PROJECT_ID", "")
 FCM_SERVICE_ACCOUNT_JSON = os.environ.get(
@@ -56,7 +56,7 @@ INBOX_RETENTION_DAYS = int(os.environ.get("HOME_AGENT_INBOX_RETENTION_DAYS", "60
 INBOX_DAY_RE = re.compile(r"^\d{4}-\d{2}-\d{2}$")
 
 
-app = FastAPI(title=APP_NAME)
+app = FastAPI(title=APP_NAME, docs_url=None, redoc_url=None, openapi_url=None)
 app.mount("/static", StaticFiles(directory=STATIC_DIR), name="static")
 push_registry_lock = asyncio.Lock()
 session_monitor_tasks: dict[str, asyncio.Task] = {}
@@ -65,14 +65,12 @@ _fcm_project_id: str | None = None
 
 
 def require_token(request: Request) -> None:
-    if not GATEWAY_TOKEN:
-        return
-    auth = request.headers.get("authorization", "")
-    header_token = auth.removeprefix("Bearer ").strip() if auth.startswith("Bearer ") else ""
-    cookie_token = request.cookies.get("home_agent_token", "")
-    query_token = request.query_params.get("token", "")
-    if GATEWAY_TOKEN not in {header_token, cookie_token, query_token}:
+    if not gate.allowed(request, request.method not in {"GET", "HEAD"}):
         raise HTTPException(status_code=401, detail="missing or invalid token")
+
+
+def page(request: Request, name: str) -> FileResponse:
+    return FileResponse(STATIC_DIR / (name if gate.allowed(request, False) else "login.html"), headers={"Cache-Control": "no-store"})
 
 
 def fcm_configured() -> bool:
@@ -380,8 +378,20 @@ def normalize_transcript_text(value: str) -> str:
 
 @app.get("/", response_class=HTMLResponse)
 async def index(request: Request) -> FileResponse:
-    require_token(request)
-    return FileResponse(STATIC_DIR / "index.html")
+    return page(request, "index.html")
+
+
+@app.post("/api/login")
+async def login(request: Request) -> JSONResponse:
+    try:
+        password = (await request.json()).get("password")
+    except (ValueError, AttributeError):
+        password = None
+    if not gate.same_origin(request) or not isinstance(password, str) or not gate.password_ok(password, request.client.host):
+        raise HTTPException(status_code=401, detail="wrong password")
+    response = JSONResponse({"ok": True})
+    response.set_cookie(gate.COOKIE, gate.new_cookie(), max_age=gate.DAYS * 86400, httponly=True, samesite="lax")
+    return response
 
 
 @app.get("/health")
@@ -1360,8 +1370,7 @@ def inbox_entry(path: Path) -> dict:
 
 @app.get("/upload", response_class=HTMLResponse)
 async def upload_page(request: Request) -> FileResponse:
-    require_token(request)
-    return FileResponse(STATIC_DIR / "upload.html")
+    return page(request, "upload.html")
 
 
 @app.post("/api/uploads")
@@ -1412,8 +1421,7 @@ async def list_uploads(request: Request, days: int = 14) -> dict:
 
 @app.websocket("/ws/sessions/{session_id}")
 async def session_ws(websocket: WebSocket, session_id: str) -> None:
-    token = websocket.query_params.get("token", "")
-    if GATEWAY_TOKEN and token != GATEWAY_TOKEN:
+    if not gate.allowed(websocket, True):
         await websocket.close(code=4401)
         return
     await websocket.accept()
