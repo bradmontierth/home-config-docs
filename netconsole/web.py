@@ -16,7 +16,7 @@ def kv(c, k, d=None):
     r = c.execute('select v from kv where k=?', (k,)).fetchone(); return json.loads(r[0]) if r else d
 # broadcast and multicast is gadgets looking for each other, not phoning home
 REAL = "late=0 and iface<>'igc1' and dst not like '%.255' and cast(dst as integer) not between 224 and 255"
-WHY = {'Block everything else': 'This network has no internet access', 'Cameras get no internet or local access': 'Cameras are cut off from the internet and the house'}
+WHY = {'Not the gateway': 'Gateway is off limits', 'Block everything else': 'No internet on this network', 'Cameras get no internet or local access': 'Camera, fully cut off'}
 class Names:
     def __init__(s, c):
         s.dev = {}
@@ -24,6 +24,7 @@ class Names:
         s.ptr = {r['ip']: r['name'] for r in c.execute('select ip,name from rdns')}; s.peers = kv(c, 'peers', {}); s.rules = kv(c, 'rules', {})
         s.peers |= load(STATE / 'known_ips.json') or {}
     def ip(s, ip):
+        if re.fullmatch(r'192\.168\.(10|20|30|40|3)\.1', ip): return 'the gateway'
         if ip in s.dev: return s.dev[ip]
         if ip in s.peers: return s.peers[ip] + ' (Tailscale)'
         a = int(ip.split('.')[0])
@@ -48,7 +49,8 @@ def attention(c):
     elif not gw.get('online'): out.append(dict(level='bad', title='Internet is not answering', text='The last one-minute check got no reply.'))
     for k, v in ((load(SEC / 'gw_last.json') or {}).get('bad') or {}).items(): out.append(dict(level='bad', title=f'Gateway check: {k}', text=str(v) or 'Failing right now.'))
     for r in c.execute('select * from dev where steady=1 and online=0 order by seen desc'):
-        out.append(dict(level='warn', title=f'{label(r)} is not answering', mac=r['mac'], seen=r['seen'], text='' if r['seen'] else 'Not seen since this page started watching.'))
+        seen = r['seen'] or ep(c.execute('select max(last) from blk where src=?', (r['ip'],)).fetchone()[0])
+        out.append(dict(level='warn', title=f'{label(r)} is not answering', mac=r['mac'], seen=seen, text='' if seen else 'Not seen since this page started watching.'))
     return out
 def home(c):
     gw = kv(c, 'gw', {}); h = load(SEC / 'gw_last.json') or {}; r = h.get('readings', {}); s = since(24); sec = load(SEC / 'last.json') or {}
@@ -124,12 +126,14 @@ class H(BaseHTTPRequestHandler):
     def do_GET(s):
         if not ALLOWED.match(s.client_address[0]) or not HOSTS.match(s.headers.get('Host', '')): return s.send(403, {'error': 'Only from the main network or the VPN.'})
         u = urllib.parse.urlparse(s.path); q = dict(urllib.parse.parse_qsl(u.query))
-        f = {'/': ('index.html', 'text/html; charset=utf-8'), '/app.js': ('app.js', 'text/javascript; charset=utf-8'), '/style.css': ('style.css', 'text/css; charset=utf-8')}.get(u.path)
+        f = {'/': ('index.html', 'text/html; charset=utf-8'), '/desk.js': ('desk.js', 'text/javascript; charset=utf-8'), '/app.js': ('app.js', 'text/javascript; charset=utf-8'), '/style.css': ('style.css', 'text/css; charset=utf-8')}.get(u.path)
         if f: return s.send(200, (HERE / 'www' / f[0]).read_bytes(), f[1])
         c = db(True)
         try:
             if u.path == '/api/home': r = home(c)
-            elif u.path == '/api/devices': r = [device(x) for x in c.execute('select * from dev where mac not like "vpn:%" order by online desc, seen desc')]
+            elif u.path == '/api/devices': 
+                n = {x[0]: x[1] for x in c.execute('select src,sum(n) from blk where hour>=? and ' + REAL + ' group by 1', (since(23),))}
+                r = [device(x) | dict(blocked=n.get(x['ip'], 0)) for x in c.execute('select * from dev where mac not like "vpn:%" order by online desc, seen desc')]
             elif u.path == '/api/device': r = one(c, q.get('mac', ''))
             elif u.path == '/api/dns': r = dns(c, q.get('mac', ''))
             elif u.path == '/api/blocked': r = blocked(c, {'1': 1, '24': 23, '168': 167}.get(q.get('hours'), 23))

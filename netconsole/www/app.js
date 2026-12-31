@@ -60,10 +60,11 @@ const pages = {
     for (const b of document.querySelectorAll('.chips button')) b.onclick = () => { state.net = b.textContent; document.querySelectorAll('.chips button').forEach(x => x.setAttribute('aria-pressed', x === b)); draw(); };
     draw();
   },
-  async device(mac) {
+  async device(mac, el = main) {
     const d = await get('device?mac=' + encodeURIComponent(mac)), now = Date.now() / 1000;
     const dest = (x, names) => esc(names?.[x.ip] || x.to), join = (l, names) => { const m = new Map(); for (const x of l) { const n = names?.[x.ip] || x.to, k = n + '|' + x.port, o = m.get(k); if (o) { o.n += x.n; o.last = Math.max(o.last || 0, x.last || 0) || undefined; o.more++; } else m.set(k, { ...x, more: 0 }); } return [...m.values()].sort((a, b) => b.n - a.n); }, list = (l, names) => card(join(l, names).map(x => row(dest(x, names), `${esc(x.port)} · ${x.more ? x.more + 1 + ' addresses' : esc(x.ip)}${x.why ? '<br>' + esc(x.why) : ''}`, x.last ? `${num(x.n)}<span class="dim">${ago(x.last)}</span>` : `${x.n}`)));
-    main.innerHTML = `<a class="back" href="#devices">‹ Devices</a><h3>${esc(d.name)}</h3><p>${d.vpn ? `<span class="st ${now - d.seen < 200 ? 'good' : 'dim'}">${now - d.seen < 200 ? '● Connected' : '○ Idle'}</span>` : d.online ? '<span class="st good">● Online</span>' : `<span class="st warn">○ Offline</span>`} <span class="dim">Last seen ${ago(d.seen)}</span></p>
+    if (el !== main && el.dataset.mac !== mac) return;
+    el.innerHTML = `<a class="back" href="#devices">${el === main ? '‹ Devices' : '✕ Close'}</a><h3>${esc(d.name)}</h3><p>${d.vpn ? `<span class="st ${now - d.seen < 200 ? 'good' : 'dim'}">${now - d.seen < 200 ? '● Connected' : '○ Idle'}</span>` : d.online ? '<span class="st good">● Online</span>' : `<span class="st warn">○ Offline</span>`} <span class="dim">Last seen ${ago(d.seen)}</span></p>
     <div class="card pad" style="margin-top:12px"><dl><dt>Network</dt><dd>${esc(d.net)}</dd><dt>Address</dt><dd>${esc(d.ip)}</dd>${d.vpn ? '' : `<dt>Hardware ID</dt><dd>${esc(d.mac)}</dd><dt>Maker</dt><dd>${esc(d.vendor || 'Unknown')}</dd>`}${d.host && d.host !== d.name ? `<dt>Calls itself</dt><dd>${esc(d.host)}</dd>` : ''}${d.wg ? `<dt>Connecting from</dt><dd>${esc(d.wg[1])}</dd><dt>Sent to it</dt><dd>${(d.wg[4] / 1e6).toFixed(0)} MB</dd><dt>Received from it</dt><dd>${(d.wg[3] / 1e6).toFixed(0)} MB</dd>` : `<dt>Open connections</dt><dd>${d.conns}</dd>`}</dl></div>
     <h2>Blocked, last 24 hours: ${num(d.blockedN)}</h2>${d.blockedN ? '<div class="card"><div class="chart" id="b"></div></div>' : '<div class="card"><p class="empty">Nothing blocked.</p></div>'}
     ${d.blocked.length ? '<h2>Where it tried to go</h2><div id="bl"></div>' : ''}
@@ -76,7 +77,7 @@ const pages = {
   async blocked(sub) {
     const d = await get('blocked?hours=' + state.hours), out = sub === 'outside';
     main.innerHTML = `<div class="chips"><button data-s="" aria-pressed="${!out}">Your devices</button><button data-s="outside" aria-pressed="${out}">From the internet</button></div><div class="chips">${[[1, 'Last hour'], [24, '24 hours'], [168, '7 days']].map(([h, t]) => `<button data-h="${h}" aria-pressed="${h === state.hours}">${t}</button>`).join('')}</div>` + (out ?
-      `<p class="dim" style="margin-bottom:8px">${num(d.sources)} outside addresses tried to get in and were refused. This is normal background noise on the internet.</p>${card(d.outside.map(o => row(esc(o.name), (o.ours ? 'One of yours, trying to connect directly' : o.ts ? 'Looks like a Tailscale device, not an attacker' : `Tried ${o.nports >= 40 ? '40 or more doors' : o.nports > 3 ? o.nports + ' doors' : esc(o.ports.join(', '))}`) + (o.name === o.ip ? '' : ' · ' + esc(o.ip)), `${num(o.n)}<span class="dim">${ago(o.last)}</span>`)))}<h2>What they look for most</h2>${card(d.wanted.map(w => row(esc(w[0]), '', `${num(w[1])} addresses`)))}` :
+      `<p class="dim" style="margin-bottom:8px">${num(d.sources)} outside addresses tried to get in and were refused. This is normal background noise on the internet.</p>${card(d.outside.map(o => row(esc(o.name), (o.ours ? 'Known Tailscale device, trying to connect directly' : o.ts ? 'Looks like a Tailscale device, not an attacker' : `Tried ${o.nports >= 40 ? '40 or more doors' : o.nports > 3 ? o.nports + ' doors' : esc(o.ports.join(', '))}`) + (o.name === o.ip ? '' : ' · ' + esc(o.ip)), `${num(o.n)}<span class="dim">${ago(o.last)}</span>`)))}<h2>What they look for most</h2>${card(d.wanted.map(w => row(esc(w[0]), '', `${num(w[1])} addresses`)))}` :
       `<p class="dim" style="margin-bottom:8px">Your devices that tried to go somewhere the firewall does not allow. Tap one for details.</p>${card(d.devices.map(x => { const [to, p] = x.top[0]; return row(esc(x.name), `${x.others > 50 ? `${esc(p)}, ${num(x.others + 1)} different places` : `Mostly ${esc(to)}, ${esc(p)}`}<br>${esc(x.why)}`, `${num(x.n)}<span class="dim">${ago(x.last)}</span>`, x.mac && dev(x.mac)); }))}${d.late ? `<p class="dim" style="margin-top:8px">Not counted: ${num(d.late)} leftover packets from connections that had already closed, and gadgets looking for each other on their own network. Both are harmless.</p>` : ''}`);
     for (const b of document.querySelectorAll('[data-h]')) b.onclick = () => { state.hours = +b.dataset.h; go(); };
     for (const b of document.querySelectorAll('[data-s]')) b.onclick = () => { location.hash = b.dataset.s ? 'blocked/outside' : 'blocked'; };
@@ -88,15 +89,16 @@ const pages = {
     $('#im').onclick = () => { state.all = false; go(); }; $('#al').onclick = () => { state.all = true; go(); };
   }
 };
+const wide = matchMedia('(min-width:1000px)'), desk = {}, pick = p => (wide.matches && desk[p]) || pages[p] || (wide.matches && desk.home) || pages.home;
+wide.addEventListener('change', () => { shown = ''; main.innerHTML = ''; go(); });
 let run = 0, shown = '';
 async function go(auto) {
-  const id = ++run, h = location.hash.slice(1) || 'home', i = h.indexOf('/'), p = i < 0 ? h : h.slice(0, i), a = i < 0 ? '' : decodeURIComponent(h.slice(i + 1)), f = pages[p] || pages.home;
+  const id = ++run, h = location.hash.slice(1) || 'home', i = h.indexOf('/'), p = i < 0 ? h : h.slice(0, i), a = i < 0 ? '' : decodeURIComponent(h.slice(i + 1)), f = pick(p), keep = wide.matches && (p === 'devices' || p === 'device') && $('#dt');
   for (const l of document.querySelectorAll('nav a')) { const on = l.hash === '#' + (p === 'device' ? 'devices' : p in pages ? p : 'home'); on ? l.setAttribute('aria-current', 'page') : l.removeAttribute('aria-current'); }
-  if (shown !== h) { main.innerHTML = '<p class="empty">Loading…</p>'; }
-  try { const y = scrollY; await f(a); if (id !== run) return go(); if (shown !== h) { scrollTo(0, 0); if (shown) main.focus({ preventScroll: true }); } else scrollTo(0, y); shown = h; $('#stamp').textContent = 'Updated ' + time(Date.now() / 1000); }
+  if (shown !== h && !keep) { main.innerHTML = '<p class="empty">Loading…</p>'; }
+  try { const y = scrollY; await f(a); if (id !== run) return go(); if (shown !== h && !keep) { scrollTo(0, 0); if (shown) main.focus({ preventScroll: true }); } else scrollTo(0, y); shown = h; $('#stamp').textContent = 'Updated ' + time(Date.now() / 1000); }
   catch (e) { if (id === run) { if (shown !== h) main.innerHTML = `<p class="empty">${esc(e.message)}</p>`; $('#stamp').textContent = 'Update failed'; } }
 }
 addEventListener('hashchange', () => go());
-setInterval(() => { if (!document.hidden && !document.querySelector('details[open]') && !location.hash.startsWith('#device/')) go(true); }, 30000);
+setInterval(() => { if (!document.hidden && !document.querySelector('details[open]') && (wide.matches || !location.hash.startsWith('#device/'))) go(true); }, 30000);
 document.addEventListener('visibilitychange', () => { if (!document.hidden) go(true); });
-go();

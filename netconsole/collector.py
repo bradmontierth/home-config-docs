@@ -14,7 +14,7 @@ def oui():
     except OSError: pass
     return d
 OUI = oui()
-def vendor(mac): return 'Private address' if int(mac[1], 16) & 2 else OUI.get(mac[:8], '')
+def vendor(mac): return 'Private address' if int(mac[1], 16) & 2 else OUI.get(mac[:8], '').replace('IEEE Registration Authority', '')
 def gateway(off):
     src = f'OFF = {off!r}\n' + (HERE / 'gateway_read.py').read_text()
     r = subprocess.run([M1, '/usr/local/bin/python3 -I -'], input=src, capture_output=True, text=True, timeout=100, env=ENV)
@@ -44,6 +44,10 @@ def once(c):
     for ip, mac, ifc, left in g['arp']:
         if not ip.startswith('192.168.') or ifc == 'igc1': continue
         if left > arp.get(mac, (0, 0))[1]: arp[mac] = (ip, left)
+    # the gateway forgets main-network devices that never talk through it, so add what this machine knows
+    held = {ip for ip, _ in arp.values()}
+    for m in re.finditer(r'^(192\.168\.10\.\d+) dev \S+ lladdr ([0-9a-f:]{17}) (?:REACHABLE|STALE|DELAY|PROBE)', subprocess.run(['ip', '-4', 'neigh'], capture_output=True, text=True).stdout, re.M):
+        if m[1] not in held and m[2] not in arp: arp[m[2]] = (m[1], 0)
     for mac, (ip, left) in arp.items(): info.setdefault(mac, dict(host='', descr=''))['ip'] = ip
     # a reservation for a device's other network port: the name belongs to whoever really holds the address
     holder = {ip: mac for mac, (ip, left) in arp.items()}; alias = load(HERE / 'names.json') or {}
@@ -80,7 +84,7 @@ def once(c):
         elif o['online'] != on:
             gone = f"{(now - o['since']) / 60:.0f}"
             ev('up' if on else 'down', mac, f'{label} is back' if on else f'{label} stopped answering', int(steady and not vpn))
-        c.execute('insert into dev values(?,?,?,?,?,?,?,?,?,?,?,?,?) on conflict do update set ip=excluded.ip,host=excluded.host,descr=excluded.descr,seen=excluded.seen,online=excluded.online,since=excluded.since,steady=excluded.steady,obs=excluded.obs,hits=excluded.hits,conns=excluded.conns',
+        c.execute('insert into dev values(?,?,?,?,?,?,?,?,?,?,?,?,?) on conflict do update set ip=excluded.ip,host=excluded.host,descr=excluded.descr,seen=excluded.seen,online=excluded.online,since=excluded.since,steady=excluded.steady,vendor=excluded.vendor,obs=excluded.obs,hits=excluded.hits,conns=excluded.conns',
                   (mac, d['ip'], d['host'], d['descr'], '' if vpn else vendor(mac), now, s, on, since, steady, obs, hits, per.get(d['ip'], 0)))
     c.execute('delete from conn'); agg = {}
     for x in g['conns']: agg[tuple(x)] = agg.get(tuple(x), 0) + 1
