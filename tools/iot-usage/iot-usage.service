@@ -1,0 +1,11 @@
+[Unit]
+Description=Record what smart-home devices use on house servers (home_config/tools/iot-usage)
+
+[Service]
+ExecStart=/usr/bin/python3 -u /home/pi/home_config/tools/iot-usage/record.py
+Restart=always
+RestartSec=30
+MemoryMax=100M
+
+[Install]
+WantedBy=default.target
