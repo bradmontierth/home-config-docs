@@ -1,0 +1,3820 @@
+[
+ {
+  "entity": "sensor.rachio_home_rachio_backyard_1_last_event",
+  "topic": "homeassistant/sensor/rachio/rachio_4bf8fea1_7b1a_4a35_8b45_e87f3f3edf9b_zone_1_backyard_1_last_event/config",
+  "payload": {
+   "unique_id": "rachio_4bf8fea1_7b1a_4a35_8b45_e87f3f3edf9b_zone_1_backyard_1_last_event",
+   "name": "Rachio Backyard 1 Last Event",
+   "device": {
+    "identifiers": [
+     "rachio_4bf8fea1-7b1a-4a35-8b45-e87f3f3edf9b"
+    ],
+    "name": "Rachio Home",
+    "manufacturer": "Rachio",
+    "model": "IRRIGATION_CONTROLLER"
+   },
+   "state_topic": "rachio/controller/4bf8fea1-7b1a-4a35-8b45-e87f3f3edf9b/zone/1/event",
+   "value_template": "{{ value_json.event_type }}",
+   "json_attributes_topic": "rachio/controller/4bf8fea1-7b1a-4a35-8b45-e87f3f3edf9b/zone/1/event",
+   "icon": "mdi:sprinkler-variant"
+  }
+ },
+ {
+  "entity": "binary_sensor.rachio_home_rachio_backyard_1_active",
+  "topic": "homeassistant/binary_sensor/rachio/rachio_4bf8fea1_7b1a_4a35_8b45_e87f3f3edf9b_zone_1_backyard_1_active/config",
+  "payload": {
+   "unique_id": "rachio_4bf8fea1_7b1a_4a35_8b45_e87f3f3edf9b_zone_1_backyard_1_active",
+   "name": "Rachio Backyard 1 Active",
+   "device": {
+    "identifiers": [
+     "rachio_4bf8fea1-7b1a-4a35-8b45-e87f3f3edf9b"
+    ],
+    "name": "Rachio Home",
+    "manufacturer": "Rachio",
+    "model": "IRRIGATION_CONTROLLER"
+   },
+   "state_topic": "rachio/controller/4bf8fea1-7b1a-4a35-8b45-e87f3f3edf9b/zone/1/state",
+   "value_template": "{{ 'ON' if value_json.active else 'OFF' }}",
+   "payload_on": "ON",
+   "payload_off": "OFF",
+   "device_class": "running",
+   "json_attributes_topic": "rachio/controller/4bf8fea1-7b1a-4a35-8b45-e87f3f3edf9b/zone/1/state"
+  }
+ },
+ {
+  "entity": "sensor.rachio_home_rachio_backyard_2_last_event",
+  "topic": "homeassistant/sensor/rachio/rachio_4bf8fea1_7b1a_4a35_8b45_e87f3f3edf9b_zone_2_backyard_2_last_event/config",
+  "payload": {
+   "unique_id": "rachio_4bf8fea1_7b1a_4a35_8b45_e87f3f3edf9b_zone_2_backyard_2_last_event",
+   "name": "Rachio Backyard 2 Last Event",
+   "device": {
+    "identifiers": [
+     "rachio_4bf8fea1-7b1a-4a35-8b45-e87f3f3edf9b"
+    ],
+    "name": "Rachio Home",
+    "manufacturer": "Rachio",
+    "model": "IRRIGATION_CONTROLLER"
+   },
+   "state_topic": "rachio/controller/4bf8fea1-7b1a-4a35-8b45-e87f3f3edf9b/zone/2/event",
+   "value_template": "{{ value_json.event_type }}",
+   "json_attributes_topic": "rachio/controller/4bf8fea1-7b1a-4a35-8b45-e87f3f3edf9b/zone/2/event",
+   "icon": "mdi:sprinkler-variant"
+  }
+ },
+ {
+  "entity": "binary_sensor.rachio_home_rachio_backyard_2_active",
+  "topic": "homeassistant/binary_sensor/rachio/rachio_4bf8fea1_7b1a_4a35_8b45_e87f3f3edf9b_zone_2_backyard_2_active/config",
+  "payload": {
+   "unique_id": "rachio_4bf8fea1_7b1a_4a35_8b45_e87f3f3edf9b_zone_2_backyard_2_active",
+   "name": "Rachio Backyard 2 Active",
+   "device": {
+    "identifiers": [
+     "rachio_4bf8fea1-7b1a-4a35-8b45-e87f3f3edf9b"
+    ],
+    "name": "Rachio Home",
+    "manufacturer": "Rachio",
+    "model": "IRRIGATION_CONTROLLER"
+   },
+   "state_topic": "rachio/controller/4bf8fea1-7b1a-4a35-8b45-e87f3f3edf9b/zone/2/state",
+   "value_template": "{{ 'ON' if value_json.active else 'OFF' }}",
+   "payload_on": "ON",
+   "payload_off": "OFF",
+   "device_class": "running",
+   "json_attributes_topic": "rachio/controller/4bf8fea1-7b1a-4a35-8b45-e87f3f3edf9b/zone/2/state"
+  }
+ },
+ {
+  "entity": "sensor.rachio_home_rachio_zone_3_last_event",
+  "topic": "homeassistant/sensor/rachio/rachio_4bf8fea1_7b1a_4a35_8b45_e87f3f3edf9b_zone_3_zone_3_last_event/config",
+  "payload": {
+   "unique_id": "rachio_4bf8fea1_7b1a_4a35_8b45_e87f3f3edf9b_zone_3_zone_3_last_event",
+   "name": "Rachio Zone 3 Last Event",
+   "device": {
+    "identifiers": [
+     "rachio_4bf8fea1-7b1a-4a35-8b45-e87f3f3edf9b"
+    ],
+    "name": "Rachio Home",
+    "manufacturer": "Rachio",
+    "model": "IRRIGATION_CONTROLLER"
+   },
+   "state_topic": "rachio/controller/4bf8fea1-7b1a-4a35-8b45-e87f3f3edf9b/zone/3/event",
+   "value_template": "{{ value_json.event_type }}",
+   "json_attributes_topic": "rachio/controller/4bf8fea1-7b1a-4a35-8b45-e87f3f3edf9b/zone/3/event",
+   "icon": "mdi:sprinkler-variant"
+  }
+ },
+ {
+  "entity": "binary_sensor.rachio_home_rachio_zone_3_active",
+  "topic": "homeassistant/binary_sensor/rachio/rachio_4bf8fea1_7b1a_4a35_8b45_e87f3f3edf9b_zone_3_zone_3_active/config",
+  "payload": {
+   "unique_id": "rachio_4bf8fea1_7b1a_4a35_8b45_e87f3f3edf9b_zone_3_zone_3_active",
+   "name": "Rachio Zone 3 Active",
+   "device": {
+    "identifiers": [
+     "rachio_4bf8fea1-7b1a-4a35-8b45-e87f3f3edf9b"
+    ],
+    "name": "Rachio Home",
+    "manufacturer": "Rachio",
+    "model": "IRRIGATION_CONTROLLER"
+   },
+   "state_topic": "rachio/controller/4bf8fea1-7b1a-4a35-8b45-e87f3f3edf9b/zone/3/state",
+   "value_template": "{{ 'ON' if value_json.active else 'OFF' }}",
+   "payload_on": "ON",
+   "payload_off": "OFF",
+   "device_class": "running",
+   "json_attributes_topic": "rachio/controller/4bf8fea1-7b1a-4a35-8b45-e87f3f3edf9b/zone/3/state"
+  }
+ },
+ {
+  "entity": "sensor.rachio_home_rachio_drip_last_event",
+  "topic": "homeassistant/sensor/rachio/rachio_4bf8fea1_7b1a_4a35_8b45_e87f3f3edf9b_zone_4_drip_last_event/config",
+  "payload": {
+   "unique_id": "rachio_4bf8fea1_7b1a_4a35_8b45_e87f3f3edf9b_zone_4_drip_last_event",
+   "name": "Rachio Drip Last Event",
+   "device": {
+    "identifiers": [
+     "rachio_4bf8fea1-7b1a-4a35-8b45-e87f3f3edf9b"
+    ],
+    "name": "Rachio Home",
+    "manufacturer": "Rachio",
+    "model": "IRRIGATION_CONTROLLER"
+   },
+   "state_topic": "rachio/controller/4bf8fea1-7b1a-4a35-8b45-e87f3f3edf9b/zone/4/event",
+   "value_template": "{{ value_json.event_type }}",
+   "json_attributes_topic": "rachio/controller/4bf8fea1-7b1a-4a35-8b45-e87f3f3edf9b/zone/4/event",
+   "icon": "mdi:sprinkler-variant"
+  }
+ },
+ {
+  "entity": "binary_sensor.rachio_home_rachio_drip_active",
+  "topic": "homeassistant/binary_sensor/rachio/rachio_4bf8fea1_7b1a_4a35_8b45_e87f3f3edf9b_zone_4_drip_active/config",
+  "payload": {
+   "unique_id": "rachio_4bf8fea1_7b1a_4a35_8b45_e87f3f3edf9b_zone_4_drip_active",
+   "name": "Rachio Drip Active",
+   "device": {
+    "identifiers": [
+     "rachio_4bf8fea1-7b1a-4a35-8b45-e87f3f3edf9b"
+    ],
+    "name": "Rachio Home",
+    "manufacturer": "Rachio",
+    "model": "IRRIGATION_CONTROLLER"
+   },
+   "state_topic": "rachio/controller/4bf8fea1-7b1a-4a35-8b45-e87f3f3edf9b/zone/4/state",
+   "value_template": "{{ 'ON' if value_json.active else 'OFF' }}",
+   "payload_on": "ON",
+   "payload_off": "OFF",
+   "device_class": "running",
+   "json_attributes_topic": "rachio/controller/4bf8fea1-7b1a-4a35-8b45-e87f3f3edf9b/zone/4/state"
+  }
+ },
+ {
+  "entity": "sensor.rachio_home_rachio_front_garage_last_event",
+  "topic": "homeassistant/sensor/rachio/rachio_4bf8fea1_7b1a_4a35_8b45_e87f3f3edf9b_zone_5_front_garage_last_event/config",
+  "payload": {
+   "unique_id": "rachio_4bf8fea1_7b1a_4a35_8b45_e87f3f3edf9b_zone_5_front_garage_last_event",
+   "name": "Rachio Front Garage Last Event",
+   "device": {
+    "identifiers": [
+     "rachio_4bf8fea1-7b1a-4a35-8b45-e87f3f3edf9b"
+    ],
+    "name": "Rachio Home",
+    "manufacturer": "Rachio",
+    "model": "IRRIGATION_CONTROLLER"
+   },
+   "state_topic": "rachio/controller/4bf8fea1-7b1a-4a35-8b45-e87f3f3edf9b/zone/5/event",
+   "value_template": "{{ value_json.event_type }}",
+   "json_attributes_topic": "rachio/controller/4bf8fea1-7b1a-4a35-8b45-e87f3f3edf9b/zone/5/event",
+   "icon": "mdi:sprinkler-variant"
+  }
+ },
+ {
+  "entity": "binary_sensor.rachio_home_rachio_front_garage_active",
+  "topic": "homeassistant/binary_sensor/rachio/rachio_4bf8fea1_7b1a_4a35_8b45_e87f3f3edf9b_zone_5_front_garage_active/config",
+  "payload": {
+   "unique_id": "rachio_4bf8fea1_7b1a_4a35_8b45_e87f3f3edf9b_zone_5_front_garage_active",
+   "name": "Rachio Front Garage Active",
+   "device": {
+    "identifiers": [
+     "rachio_4bf8fea1-7b1a-4a35-8b45-e87f3f3edf9b"
+    ],
+    "name": "Rachio Home",
+    "manufacturer": "Rachio",
+    "model": "IRRIGATION_CONTROLLER"
+   },
+   "state_topic": "rachio/controller/4bf8fea1-7b1a-4a35-8b45-e87f3f3edf9b/zone/5/state",
+   "value_template": "{{ 'ON' if value_json.active else 'OFF' }}",
+   "payload_on": "ON",
+   "payload_off": "OFF",
+   "device_class": "running",
+   "json_attributes_topic": "rachio/controller/4bf8fea1-7b1a-4a35-8b45-e87f3f3edf9b/zone/5/state"
+  }
+ },
+ {
+  "entity": "sensor.rachio_home_rachio_front_door_slope_last_event",
+  "topic": "homeassistant/sensor/rachio/rachio_4bf8fea1_7b1a_4a35_8b45_e87f3f3edf9b_zone_6_front_door_slope_last_event/config",
+  "payload": {
+   "unique_id": "rachio_4bf8fea1_7b1a_4a35_8b45_e87f3f3edf9b_zone_6_front_door_slope_last_event",
+   "name": "Rachio Front Door Slope Last Event",
+   "device": {
+    "identifiers": [
+     "rachio_4bf8fea1-7b1a-4a35-8b45-e87f3f3edf9b"
+    ],
+    "name": "Rachio Home",
+    "manufacturer": "Rachio",
+    "model": "IRRIGATION_CONTROLLER"
+   },
+   "state_topic": "rachio/controller/4bf8fea1-7b1a-4a35-8b45-e87f3f3edf9b/zone/6/event",
+   "value_template": "{{ value_json.event_type }}",
+   "json_attributes_topic": "rachio/controller/4bf8fea1-7b1a-4a35-8b45-e87f3f3edf9b/zone/6/event",
+   "icon": "mdi:sprinkler-variant"
+  }
+ },
+ {
+  "entity": "binary_sensor.rachio_home_rachio_front_door_slope_active",
+  "topic": "homeassistant/binary_sensor/rachio/rachio_4bf8fea1_7b1a_4a35_8b45_e87f3f3edf9b_zone_6_front_door_slope_active/config",
+  "payload": {
+   "unique_id": "rachio_4bf8fea1_7b1a_4a35_8b45_e87f3f3edf9b_zone_6_front_door_slope_active",
+   "name": "Rachio Front Door Slope Active",
+   "device": {
+    "identifiers": [
+     "rachio_4bf8fea1-7b1a-4a35-8b45-e87f3f3edf9b"
+    ],
+    "name": "Rachio Home",
+    "manufacturer": "Rachio",
+    "model": "IRRIGATION_CONTROLLER"
+   },
+   "state_topic": "rachio/controller/4bf8fea1-7b1a-4a35-8b45-e87f3f3edf9b/zone/6/state",
+   "value_template": "{{ 'ON' if value_json.active else 'OFF' }}",
+   "payload_on": "ON",
+   "payload_off": "OFF",
+   "device_class": "running",
+   "json_attributes_topic": "rachio/controller/4bf8fea1-7b1a-4a35-8b45-e87f3f3edf9b/zone/6/state"
+  }
+ },
+ {
+  "entity": "sensor.rachio_home_rachio_the_real_drip_line_last_event",
+  "topic": "homeassistant/sensor/rachio/rachio_4bf8fea1_7b1a_4a35_8b45_e87f3f3edf9b_zone_7_the_real_drip_line_last_event/config",
+  "payload": {
+   "unique_id": "rachio_4bf8fea1_7b1a_4a35_8b45_e87f3f3edf9b_zone_7_the_real_drip_line_last_event",
+   "name": "Rachio The Real Drip Line Last Event",
+   "device": {
+    "identifiers": [
+     "rachio_4bf8fea1-7b1a-4a35-8b45-e87f3f3edf9b"
+    ],
+    "name": "Rachio Home",
+    "manufacturer": "Rachio",
+    "model": "IRRIGATION_CONTROLLER"
+   },
+   "state_topic": "rachio/controller/4bf8fea1-7b1a-4a35-8b45-e87f3f3edf9b/zone/7/event",
+   "value_template": "{{ value_json.event_type }}",
+   "json_attributes_topic": "rachio/controller/4bf8fea1-7b1a-4a35-8b45-e87f3f3edf9b/zone/7/event",
+   "icon": "mdi:sprinkler-variant"
+  }
+ },
+ {
+  "entity": "binary_sensor.rachio_home_rachio_the_real_drip_line_active",
+  "topic": "homeassistant/binary_sensor/rachio/rachio_4bf8fea1_7b1a_4a35_8b45_e87f3f3edf9b_zone_7_the_real_drip_line_active/config",
+  "payload": {
+   "unique_id": "rachio_4bf8fea1_7b1a_4a35_8b45_e87f3f3edf9b_zone_7_the_real_drip_line_active",
+   "name": "Rachio The Real Drip Line Active",
+   "device": {
+    "identifiers": [
+     "rachio_4bf8fea1-7b1a-4a35-8b45-e87f3f3edf9b"
+    ],
+    "name": "Rachio Home",
+    "manufacturer": "Rachio",
+    "model": "IRRIGATION_CONTROLLER"
+   },
+   "state_topic": "rachio/controller/4bf8fea1-7b1a-4a35-8b45-e87f3f3edf9b/zone/7/state",
+   "value_template": "{{ 'ON' if value_json.active else 'OFF' }}",
+   "payload_on": "ON",
+   "payload_off": "OFF",
+   "device_class": "running",
+   "json_attributes_topic": "rachio/controller/4bf8fea1-7b1a-4a35-8b45-e87f3f3edf9b/zone/7/state"
+  }
+ },
+ {
+  "entity": "sensor.rachio_home_rachio_strip_last_event",
+  "topic": "homeassistant/sensor/rachio/rachio_4bf8fea1_7b1a_4a35_8b45_e87f3f3edf9b_zone_8_strip_last_event/config",
+  "payload": {
+   "unique_id": "rachio_4bf8fea1_7b1a_4a35_8b45_e87f3f3edf9b_zone_8_strip_last_event",
+   "name": "Rachio Strip Last Event",
+   "device": {
+    "identifiers": [
+     "rachio_4bf8fea1-7b1a-4a35-8b45-e87f3f3edf9b"
+    ],
+    "name": "Rachio Home",
+    "manufacturer": "Rachio",
+    "model": "IRRIGATION_CONTROLLER"
+   },
+   "state_topic": "rachio/controller/4bf8fea1-7b1a-4a35-8b45-e87f3f3edf9b/zone/8/event",
+   "value_template": "{{ value_json.event_type }}",
+   "json_attributes_topic": "rachio/controller/4bf8fea1-7b1a-4a35-8b45-e87f3f3edf9b/zone/8/event",
+   "icon": "mdi:sprinkler-variant"
+  }
+ },
+ {
+  "entity": "binary_sensor.rachio_home_rachio_strip_active",
+  "topic": "homeassistant/binary_sensor/rachio/rachio_4bf8fea1_7b1a_4a35_8b45_e87f3f3edf9b_zone_8_strip_active/config",
+  "payload": {
+   "unique_id": "rachio_4bf8fea1_7b1a_4a35_8b45_e87f3f3edf9b_zone_8_strip_active",
+   "name": "Rachio Strip Active",
+   "device": {
+    "identifiers": [
+     "rachio_4bf8fea1-7b1a-4a35-8b45-e87f3f3edf9b"
+    ],
+    "name": "Rachio Home",
+    "manufacturer": "Rachio",
+    "model": "IRRIGATION_CONTROLLER"
+   },
+   "state_topic": "rachio/controller/4bf8fea1-7b1a-4a35-8b45-e87f3f3edf9b/zone/8/state",
+   "value_template": "{{ 'ON' if value_json.active else 'OFF' }}",
+   "payload_on": "ON",
+   "payload_off": "OFF",
+   "device_class": "running",
+   "json_attributes_topic": "rachio/controller/4bf8fea1-7b1a-4a35-8b45-e87f3f3edf9b/zone/8/state"
+  }
+ },
+ {
+  "entity": "sensor.purpleair_indoor_indoor_aqi",
+  "topic": "homeassistant/sensor/purpleair/purple_air_indoor_aqi/config",
+  "payload": {
+   "unique_id": "purpleair_purple_air_indoor_aqi",
+   "device": {
+    "identifiers": [
+     "purpleair"
+    ],
+    "name": "PurpleAir Indoor"
+   },
+   "name": "Indoor AQI",
+   "state_topic": "homeassistant/sensor/purpleair/purple_air_indoor_aqi/state",
+   "unit_of_measurement": "AQI",
+   "value_template": "{{ value_json.value }}",
+   "icon": "mdi:chart-bar",
+   "json_attributes_topic": "homeassistant/sensor/purpleair/purple_air_indoor_aqi/state"
+  }
+ },
+ {
+  "entity": "switch.kitchen_voice_assistant_active",
+  "topic": "homeassistant/switch/kitchen_voice_assistant/active/config",
+  "payload": {
+   "name": "Active",
+   "unique_id": "kitchen_voice_assistant_active",
+   "object_id": "kitchen_voice_assistant_active",
+   "device": {
+    "identifiers": [
+     "kitchen_voice_assistant"
+    ],
+    "name": "Kitchen Voice Assistant",
+    "manufacturer": "homegrown",
+    "model": "satellite"
+   },
+   "command_topic": "voice/kitchen/assistant_active/set",
+   "state_topic": "voice/kitchen/assistant_active/state",
+   "availability_topic": "voice/kitchen/assistant_active/availability",
+   "payload_on": "ON",
+   "payload_off": "OFF",
+   "icon": "mdi:microphone-message"
+  }
+ },
+ {
+  "entity": "sensor.iotawatt_total_power",
+  "topic": "homeassistant/sensor/iotawatt/total_power/config",
+  "payload": {
+   "unique_id": "iotawatt_total_power",
+   "device": {
+    "identifiers": [
+     "iotawatt"
+    ],
+    "name": "Iotawatt"
+   },
+   "name": "Total Power",
+   "state_topic": "homeassistant/sensor/iotawatt/total_power/state",
+   "unit_of_measurement": "W",
+   "value_template": "{{ value_json.col2 }}",
+   "icon": "mdi:flash",
+   "json_attributes_topic": "homeassistant/sensor/iotawatt/total_power/state"
+  }
+ },
+ {
+  "entity": "sensor.iotawatt_water_heater_power",
+  "topic": "homeassistant/sensor/iotawatt/water_heater_power/config",
+  "payload": {
+   "unique_id": "iotawatt_water_heater_power",
+   "device": {
+    "identifiers": [
+     "iotawatt"
+    ],
+    "name": "Iotawatt"
+   },
+   "name": "Water Heater Power",
+   "state_topic": "homeassistant/sensor/iotawatt/water_heater_power/state",
+   "unit_of_measurement": "W",
+   "value_template": "{{ value_json.col3 }}",
+   "icon": "mdi:water-boiler",
+   "json_attributes_topic": "homeassistant/sensor/iotawatt/water_heater_power/state"
+  }
+ },
+ {
+  "entity": "sensor.iotawatt_furnace_power",
+  "topic": "homeassistant/sensor/iotawatt/furnace_power/config",
+  "payload": {
+   "unique_id": "iotawatt_furnace_power",
+   "device": {
+    "identifiers": [
+     "iotawatt"
+    ],
+    "name": "Iotawatt"
+   },
+   "name": "Furnace Power",
+   "state_topic": "homeassistant/sensor/iotawatt/furnace_power/state",
+   "unit_of_measurement": "W",
+   "value_template": "{{ value_json.col4 }}",
+   "icon": "mdi:radiator",
+   "json_attributes_topic": "homeassistant/sensor/iotawatt/furnace_power/state"
+  }
+ },
+ {
+  "entity": "sensor.iotawatt_fridge_power",
+  "topic": "homeassistant/sensor/iotawatt/fridge_power/config",
+  "payload": {
+   "unique_id": "iotawatt_fridge_power",
+   "device": {
+    "identifiers": [
+     "iotawatt"
+    ],
+    "name": "Iotawatt"
+   },
+   "name": "Fridge Power",
+   "state_topic": "homeassistant/sensor/iotawatt/fridge_power/state",
+   "unit_of_measurement": "W",
+   "value_template": "{{ value_json.col5 }}",
+   "icon": "mdi:fridge-outline",
+   "json_attributes_topic": "homeassistant/sensor/iotawatt/fridge_power/state"
+  }
+ },
+ {
+  "entity": "sensor.iotawatt_kitchen_power",
+  "topic": "homeassistant/sensor/iotawatt/kitchen_power/config",
+  "payload": {
+   "unique_id": "iotawatt_kitchen_power",
+   "device": {
+    "identifiers": [
+     "iotawatt"
+    ],
+    "name": "Iotawatt"
+   },
+   "name": "Kitchen Power",
+   "state_topic": "homeassistant/sensor/iotawatt/kitchen_power/state",
+   "unit_of_measurement": "W",
+   "value_template": "{{ value_json.col6 }}",
+   "icon": "mdi:food-fork-drink",
+   "json_attributes_topic": "homeassistant/sensor/iotawatt/kitchen_power/state"
+  }
+ },
+ {
+  "entity": "sensor.iotawatt_ac_total_power",
+  "topic": "homeassistant/sensor/iotawatt/ac_total_power/config",
+  "payload": {
+   "unique_id": "iotawatt_ac_total_power",
+   "device": {
+    "identifiers": [
+     "iotawatt"
+    ],
+    "name": "Iotawatt"
+   },
+   "name": "AC Total Power",
+   "state_topic": "homeassistant/sensor/iotawatt/ac_total_power/state",
+   "unit_of_measurement": "W",
+   "value_template": "{{ value_json.col7 }}",
+   "icon": "mdi:air-conditioner",
+   "json_attributes_topic": "homeassistant/sensor/iotawatt/ac_total_power/state"
+  }
+ },
+ {
+  "entity": "sensor.iotawatt_dryer_power",
+  "topic": "homeassistant/sensor/iotawatt/dryer_power/config",
+  "payload": {
+   "unique_id": "iotawatt_dryer_power",
+   "device": {
+    "identifiers": [
+     "iotawatt"
+    ],
+    "name": "Iotawatt"
+   },
+   "name": "Dryer Power",
+   "state_topic": "homeassistant/sensor/iotawatt/dryer_power/state",
+   "unit_of_measurement": "W",
+   "value_template": "{{ value_json.col8 }}",
+   "icon": "mdi:tumble-dryer",
+   "json_attributes_topic": "homeassistant/sensor/iotawatt/dryer_power/state"
+  }
+ },
+ {
+  "entity": "sensor.iotawatt_ev_charging_power",
+  "topic": "homeassistant/sensor/iotawatt/ev_power/config",
+  "payload": {
+   "unique_id": "iotawatt_ev_power",
+   "device": {
+    "identifiers": [
+     "iotawatt"
+    ],
+    "name": "Iotawatt"
+   },
+   "name": "EV Charging Power",
+   "state_topic": "homeassistant/sensor/iotawatt/ev_power/state",
+   "unit_of_measurement": "W",
+   "value_template": "{{ value_json.col9 }}",
+   "icon": "mdi:car-electric",
+   "json_attributes_topic": "homeassistant/sensor/iotawatt/ev_power/state"
+  }
+ },
+ {
+  "entity": "sensor.iotawatt_range_power",
+  "topic": "homeassistant/sensor/iotawatt/range_power/config",
+  "payload": {
+   "unique_id": "iotawatt_range_power",
+   "device": {
+    "identifiers": [
+     "iotawatt"
+    ],
+    "name": "Iotawatt"
+   },
+   "name": "Range Power",
+   "state_topic": "homeassistant/sensor/iotawatt/range_power/state",
+   "unit_of_measurement": "W",
+   "value_template": "{{ value_json.col10 }}",
+   "icon": "mdi:stove",
+   "json_attributes_topic": "homeassistant/sensor/iotawatt/range_power/state"
+  }
+ },
+ {
+  "entity": "sensor.iotawatt_all_other_power",
+  "topic": "homeassistant/sensor/iotawatt/other_power/config",
+  "payload": {
+   "unique_id": "iotawatt_other_power",
+   "device": {
+    "identifiers": [
+     "iotawatt"
+    ],
+    "name": "Iotawatt"
+   },
+   "name": "All Other Power",
+   "state_topic": "homeassistant/sensor/iotawatt/other_power/state",
+   "unit_of_measurement": "W",
+   "value_template": "{{ value_json.col11 }}",
+   "icon": "mdi:power-socket",
+   "json_attributes_topic": "homeassistant/sensor/iotawatt/other_power/state"
+  }
+ },
+ {
+  "entity": "sensor.iotawatt_voltage",
+  "topic": "homeassistant/sensor/iotawatt/voltage/config",
+  "payload": {
+   "unique_id": "iotawatt_voltage",
+   "device": {
+    "identifiers": [
+     "iotawatt"
+    ],
+    "name": "Iotawatt"
+   },
+   "name": "Voltage",
+   "state_topic": "homeassistant/sensor/iotawatt/voltage/state",
+   "unit_of_measurement": "V",
+   "value_template": "{{ value_json.col12 }}",
+   "icon": "mdi:sine-wave",
+   "json_attributes_topic": "homeassistant/sensor/iotawatt/voltage/state"
+  }
+ },
+ {
+  "entity": "sensor.iotawatt_frequency",
+  "topic": "homeassistant/sensor/iotawatt/frequency/config",
+  "payload": {
+   "unique_id": "iotawatt_frequency",
+   "device": {
+    "identifiers": [
+     "iotawatt"
+    ],
+    "name": "Iotawatt"
+   },
+   "name": "Frequency",
+   "state_topic": "homeassistant/sensor/iotawatt/frequency/state",
+   "unit_of_measurement": "Hz",
+   "value_template": "{{ value_json.col13 }}",
+   "icon": "mdi:current-ac",
+   "json_attributes_topic": "homeassistant/sensor/iotawatt/frequency/state"
+  }
+ },
+ {
+  "entity": "sensor.iotawatt_upstairs_beds_power",
+  "topic": "homeassistant/sensor/iotawatt/upstairs_beds_power/config",
+  "payload": {
+   "unique_id": "iotawatt_upstairs_beds_power",
+   "device": {
+    "identifiers": [
+     "iotawatt"
+    ],
+    "name": "Iotawatt"
+   },
+   "name": "Upstairs Beds Power",
+   "state_topic": "homeassistant/sensor/iotawatt/upstairs_beds_power/state",
+   "unit_of_measurement": "W",
+   "value_template": "{{ value_json.col14 }}",
+   "icon": "mdi:bed-outline",
+   "json_attributes_topic": "homeassistant/sensor/iotawatt/upstairs_beds_power/state"
+  }
+ },
+ {
+  "entity": "sensor.iotawatt_office_power",
+  "topic": "homeassistant/sensor/iotawatt/office_power/config",
+  "payload": {
+   "unique_id": "iotawatt_office_power",
+   "device": {
+    "identifiers": [
+     "iotawatt"
+    ],
+    "name": "Iotawatt"
+   },
+   "name": "Office Power",
+   "state_topic": "homeassistant/sensor/iotawatt/office_power/state",
+   "unit_of_measurement": "W",
+   "value_template": "{{ value_json.col15 }}",
+   "icon": "mdi:desktop-classic",
+   "json_attributes_topic": "homeassistant/sensor/iotawatt/office_power/state"
+  }
+ },
+ {
+  "entity": "sensor.iotawatt_utility_closet_power",
+  "topic": "homeassistant/sensor/iotawatt/utility_closet_power/config",
+  "payload": {
+   "unique_id": "iotawatt_utility_closet_power",
+   "device": {
+    "identifiers": [
+     "iotawatt"
+    ],
+    "name": "Iotawatt"
+   },
+   "name": "Utility Closet Power",
+   "state_topic": "homeassistant/sensor/iotawatt/utility_closet_power/state",
+   "unit_of_measurement": "W",
+   "value_template": "{{ value_json.col16 }}",
+   "icon": "mdi:door-closed-lock",
+   "json_attributes_topic": "homeassistant/sensor/iotawatt/utility_closet_power/state"
+  }
+ },
+ {
+  "entity": "sensor.iotawatt_claire_mini_split_power",
+  "topic": "homeassistant/sensor/iotawatt/claire_mini_power/config",
+  "payload": {
+   "unique_id": "iotawatt_claire_mini_power",
+   "device": {
+    "identifiers": [
+     "iotawatt"
+    ],
+    "name": "Iotawatt"
+   },
+   "name": "Claire Mini Split Power",
+   "state_topic": "homeassistant/sensor/iotawatt/claire_mini_power/state",
+   "unit_of_measurement": "W",
+   "value_template": "{{ value_json.col17 }}",
+   "icon": "mdi:air-conditioner",
+   "json_attributes_topic": "homeassistant/sensor/iotawatt/claire_mini_power/state"
+  }
+ },
+ {
+  "entity": "sensor.iotawattsolar_total_grid_power",
+  "topic": "homeassistant/sensor/iotawattsolar/total_grid/config",
+  "payload": {
+   "unique_id": "iotawattsolar_total_grid",
+   "device": {
+    "identifiers": [
+     "iotawattsolar"
+    ],
+    "name": "IotawattSolar"
+   },
+   "name": "Total Grid Power",
+   "state_topic": "homeassistant/sensor/iotawattsolar/total_grid/state",
+   "unit_of_measurement": "W",
+   "value_template": "{{ value_json.TotalGrid }}",
+   "icon": "mdi:transmission-tower",
+   "json_attributes_topic": "homeassistant/sensor/iotawattsolar/total_grid/state"
+  }
+ },
+ {
+  "entity": "sensor.iotawattsolar_total_solar_power",
+  "topic": "homeassistant/sensor/iotawattsolar/total_solar/config",
+  "payload": {
+   "unique_id": "iotawattsolar_total_solar",
+   "device": {
+    "identifiers": [
+     "iotawattsolar"
+    ],
+    "name": "IotawattSolar"
+   },
+   "name": "Total Solar Power",
+   "state_topic": "homeassistant/sensor/iotawattsolar/total_solar/state",
+   "unit_of_measurement": "W",
+   "value_template": "{{ value_json.TotalSolar }}",
+   "icon": "mdi:solar-power",
+   "json_attributes_topic": "homeassistant/sensor/iotawattsolar/total_solar/state"
+  }
+ },
+ {
+  "entity": "sensor.iotawattsolar_total_heat_pump_power",
+  "topic": "homeassistant/sensor/iotawattsolar/total_heat_pump/config",
+  "payload": {
+   "unique_id": "iotawattsolar_total_heat_pump",
+   "device": {
+    "identifiers": [
+     "iotawattsolar"
+    ],
+    "name": "IotawattSolar"
+   },
+   "name": "Total Heat Pump Power",
+   "state_topic": "homeassistant/sensor/iotawattsolar/total_heat_pump/state",
+   "unit_of_measurement": "W",
+   "value_template": "{{ value_json.TotalHeatPump }}",
+   "icon": "mdi:heat-pump",
+   "json_attributes_topic": "homeassistant/sensor/iotawattsolar/total_heat_pump/state"
+  }
+ },
+ {
+  "entity": "sensor.iotawattsolar_total_net_usage",
+  "topic": "homeassistant/sensor/iotawattsolar/total_energy_usage/config",
+  "payload": {
+   "unique_id": "iotawattsolar_total_energy_usage",
+   "device": {
+    "identifiers": [
+     "iotawattsolar"
+    ],
+    "name": "IotawattSolar"
+   },
+   "name": "Total Net Usage",
+   "state_topic": "homeassistant/sensor/iotawattsolar/total_energy_usage/state",
+   "unit_of_measurement": "W",
+   "value_template": "{{ value_json.energyUsage }}",
+   "icon": "mdi:transmission-tower",
+   "json_attributes_topic": "homeassistant/sensor/iotawattsolar/total_energy_usage/state"
+  }
+ },
+ {
+  "entity": "binary_sensor.ecobee_sensor_forced_cooling",
+  "topic": "homeassistant/binary_sensor/ecobee_sensor_cooling/forced_cooling/config",
+  "payload": {
+   "unique_id": "ecobee_sensor_cooling_forced_cooling",
+   "object_id": "ecobee_sensor_forced_cooling",
+   "name": "Forced Cooling",
+   "device_class": "running",
+   "state_topic": "nodered/ecobee_sensor_cooling/state",
+   "value_template": "{{ value_json.forced_cooling }}",
+   "payload_on": "ON",
+   "payload_off": "OFF",
+   "json_attributes_topic": "nodered/ecobee_sensor_cooling/state",
+   "device": {
+    "identifiers": [
+     "nodered_ecobee_sensor_cooling"
+    ],
+    "name": "Ecobee Sensor Cooling",
+    "manufacturer": "Node-RED"
+   }
+  }
+ },
+ {
+  "entity": "sensor.ecobee_sensor_cooling_target",
+  "topic": "homeassistant/sensor/ecobee_sensor_cooling/target_setpoint/config",
+  "payload": {
+   "unique_id": "ecobee_sensor_cooling_target_setpoint",
+   "object_id": "ecobee_sensor_cooling_target",
+   "name": "Cooling Target",
+   "device_class": "temperature",
+   "state_class": "measurement",
+   "unit_of_measurement": "°F",
+   "state_topic": "nodered/ecobee_sensor_cooling/state",
+   "value_template": "{{ value_json.target_setpoint }}",
+   "json_attributes_topic": "nodered/ecobee_sensor_cooling/state",
+   "device": {
+    "identifiers": [
+     "nodered_ecobee_sensor_cooling"
+    ],
+    "name": "Ecobee Sensor Cooling",
+    "manufacturer": "Node-RED"
+   }
+  }
+ },
+ {
+  "entity": "sensor.ecobee_sensor_cooling_reason",
+  "topic": "homeassistant/sensor/ecobee_sensor_cooling/reason/config",
+  "payload": {
+   "unique_id": "ecobee_sensor_cooling_reason",
+   "object_id": "ecobee_sensor_cooling_reason",
+   "name": "Cooling Reason",
+   "icon": "mdi:thermostat-cog",
+   "state_topic": "nodered/ecobee_sensor_cooling/state",
+   "value_template": "{{ value_json.reason }}",
+   "json_attributes_topic": "nodered/ecobee_sensor_cooling/state",
+   "device": {
+    "identifiers": [
+     "nodered_ecobee_sensor_cooling"
+    ],
+    "name": "Ecobee Sensor Cooling",
+    "manufacturer": "Node-RED"
+   }
+  }
+ },
+ {
+  "entity": "button.voice_main_comfort_hot",
+  "topic": "homeassistant/button/voice_buttons/voice_main_comfort_hot/config",
+  "payload": {
+   "unique_id": "voice_main_comfort_hot",
+   "object_id": "voice_main_comfort_hot",
+   "name": "Main house too hot",
+   "command_topic": "voice/button/main_comfort_hot",
+   "payload_press": "PRESS",
+   "icon": "mdi:thermometer-chevron-down",
+   "device": {
+    "identifiers": [
+     "voice_buttons"
+    ],
+    "name": "Voice Buttons",
+    "manufacturer": "Node-RED",
+    "model": "voice assistant curated commands"
+   }
+  }
+ },
+ {
+  "entity": "button.voice_main_comfort_cold",
+  "topic": "homeassistant/button/voice_buttons/voice_main_comfort_cold/config",
+  "payload": {
+   "unique_id": "voice_main_comfort_cold",
+   "object_id": "voice_main_comfort_cold",
+   "name": "Main house too cold",
+   "command_topic": "voice/button/main_comfort_cold",
+   "payload_press": "PRESS",
+   "icon": "mdi:thermometer-chevron-up",
+   "device": {
+    "identifiers": [
+     "voice_buttons"
+    ],
+    "name": "Voice Buttons",
+    "manufacturer": "Node-RED",
+    "model": "voice assistant curated commands"
+   }
+  }
+ },
+ {
+  "entity": "sensor.weather_records_highest_high_temperature",
+  "topic": "homeassistant/sensor/weatherrecords/highest_high/config",
+  "payload": {
+   "unique_id": "weather_records_highest_high",
+   "device": {
+    "identifiers": [
+     "weather_records"
+    ],
+    "name": "Weather Records"
+   },
+   "name": "Highest High Temperature",
+   "state_topic": "homeassistant/sensor/weatherrecords/highest_high/state",
+   "unit_of_measurement": "°F",
+   "value_template": "{{ value_json.HighestHigh }}",
+   "icon": "mdi:temperature-high",
+   "json_attributes_topic": "homeassistant/sensor/weatherrecords/highest_high/state"
+  }
+ },
+ {
+  "entity": "sensor.weather_records_lowest_low_temperature",
+  "topic": "homeassistant/sensor/weatherrecords/lowest_low/config",
+  "payload": {
+   "unique_id": "weather_records_lowest_low",
+   "device": {
+    "identifiers": [
+     "weather_records"
+    ],
+    "name": "Weather Records"
+   },
+   "name": "Lowest Low Temperature",
+   "state_topic": "homeassistant/sensor/weatherrecords/lowest_low/state",
+   "unit_of_measurement": "°F",
+   "value_template": "{{ value_json.LowestLow }}",
+   "icon": "mdi:temperature-low",
+   "json_attributes_topic": "homeassistant/sensor/weatherrecords/lowest_low/state"
+  }
+ },
+ {
+  "entity": "sensor.weather_records_average_high_temperature",
+  "topic": "homeassistant/sensor/weatherrecords/average_high/config",
+  "payload": {
+   "unique_id": "weather_records_average_high",
+   "device": {
+    "identifiers": [
+     "weather_records"
+    ],
+    "name": "Weather Records"
+   },
+   "name": "Average High Temperature",
+   "state_topic": "homeassistant/sensor/weatherrecords/average_high/state",
+   "unit_of_measurement": "°F",
+   "value_template": "{{ value_json.AverageHigh }}",
+   "icon": "mdi:thermometer-high",
+   "json_attributes_topic": "homeassistant/sensor/weatherrecords/average_high/state"
+  }
+ },
+ {
+  "entity": "sensor.weather_records_average_low_temperature",
+  "topic": "homeassistant/sensor/weatherrecords/average_low/config",
+  "payload": {
+   "unique_id": "weather_records_average_low",
+   "device": {
+    "identifiers": [
+     "weather_records"
+    ],
+    "name": "Weather Records"
+   },
+   "name": "Average Low Temperature",
+   "state_topic": "homeassistant/sensor/weatherrecords/average_low/state",
+   "unit_of_measurement": "°F",
+   "value_template": "{{ value_json.AverageLow }}",
+   "icon": "mdi:thermometer-low",
+   "json_attributes_topic": "homeassistant/sensor/weatherrecords/average_low/state"
+  }
+ },
+ {
+  "entity": "sensor.weather_records_last_year_high_temperature",
+  "topic": "homeassistant/sensor/weatherrecords/last_year_high/config",
+  "payload": {
+   "unique_id": "weather_records_last_year_high",
+   "device": {
+    "identifiers": [
+     "weather_records"
+    ],
+    "name": "Weather Records"
+   },
+   "name": "Last Year High Temperature",
+   "state_topic": "homeassistant/sensor/weatherrecords/last_year_high/state",
+   "unit_of_measurement": "°F",
+   "value_template": "{{ value_json.LastYearHigh }}",
+   "icon": "mdi:calendar-arrow-left",
+   "json_attributes_topic": "homeassistant/sensor/weatherrecords/last_year_high/state"
+  }
+ },
+ {
+  "entity": "sensor.weather_records_last_year_low_temperature",
+  "topic": "homeassistant/sensor/weatherrecords/last_year_low/config",
+  "payload": {
+   "unique_id": "weather_records_last_year_low",
+   "device": {
+    "identifiers": [
+     "weather_records"
+    ],
+    "name": "Weather Records"
+   },
+   "name": "Last Year Low Temperature",
+   "state_topic": "homeassistant/sensor/weatherrecords/last_year_low/state",
+   "unit_of_measurement": "°F",
+   "value_template": "{{ value_json.LastYearLow }}",
+   "icon": "mdi:calendar-arrow-left",
+   "json_attributes_topic": "homeassistant/sensor/weatherrecords/last_year_low/state"
+  }
+ },
+ {
+  "entity": "sensor.weather_records_yearly_highest_temperature_record",
+  "topic": "homeassistant/sensor/weatherrecords/high_year_number/config",
+  "payload": {
+   "unique_id": "weather_records_high_year_number",
+   "device": {
+    "identifiers": [
+     "weather_records"
+    ],
+    "name": "Weather Records"
+   },
+   "name": "Yearly Highest Temperature Record",
+   "state_topic": "homeassistant/sensor/weatherrecords/high_year_number/state",
+   "unit_of_measurement": "",
+   "value_template": "{{ value_json.HighYearNBR }}",
+   "icon": "mdi:chart-line",
+   "json_attributes_topic": "homeassistant/sensor/weatherrecords/high_year_number/state"
+  }
+ },
+ {
+  "entity": "sensor.weather_records_yearly_lowest_temperature_record",
+  "topic": "homeassistant/sensor/weatherrecords/low_year_number/config",
+  "payload": {
+   "unique_id": "weather_records_low_year_number",
+   "device": {
+    "identifiers": [
+     "weather_records"
+    ],
+    "name": "Weather Records"
+   },
+   "name": "Yearly Lowest Temperature Record",
+   "state_topic": "homeassistant/sensor/weatherrecords/low_year_number/state",
+   "unit_of_measurement": "",
+   "value_template": "{{ value_json.LowYearNBR }}",
+   "icon": "mdi:chart-line",
+   "json_attributes_topic": "homeassistant/sensor/weatherrecords/low_year_number/state"
+  }
+ },
+ {
+  "entity": "switch.disable_bedroom_blinds_close",
+  "topic": "homeassistant/switch/bedroom_blinds_close_hold/config",
+  "payload": {
+   "name": null,
+   "unique_id": "nodered_disable_bedroom_blinds_close",
+   "object_id": "disable_bedroom_blinds_close",
+   "device": {
+    "identifiers": [
+     "nodered_blinds_close_hold"
+    ],
+    "name": "Disable Bedroom Blinds Close",
+    "manufacturer": "homegrown",
+    "model": "Node-RED"
+   },
+   "command_topic": "nodered/blinds_close_hold/set",
+   "state_topic": "nodered/blinds_close_hold/state",
+   "payload_on": "ON",
+   "payload_off": "OFF",
+   "icon": "mdi:blinds-open"
+  }
+ },
+ {
+  "entity": "button.voice_chaos_off",
+  "topic": "homeassistant/button/voice_buttons/voice_chaos_off/config",
+  "payload": {
+   "unique_id": "voice_chaos_off",
+   "object_id": "voice_chaos_off",
+   "name": "Chaos off / restore white",
+   "command_topic": "voice/button/chaos_off",
+   "payload_press": "PRESS",
+   "icon": "mdi:restore",
+   "device": {
+    "identifiers": [
+     "voice_buttons"
+    ],
+    "name": "Voice Buttons",
+    "manufacturer": "Node-RED",
+    "model": "voice assistant curated commands"
+   }
+  }
+ },
+ {
+  "entity": "button.voice_chaos_color_changer",
+  "topic": "homeassistant/button/voice_buttons/voice_chaos_color_changer/config",
+  "payload": {
+   "unique_id": "voice_chaos_color_changer",
+   "object_id": "voice_chaos_color_changer",
+   "name": "Chaos color changer",
+   "command_topic": "voice/button/chaos_color_changer",
+   "payload_press": "PRESS",
+   "icon": "mdi:palette",
+   "device": {
+    "identifiers": [
+     "voice_buttons"
+    ],
+    "name": "Voice Buttons",
+    "manufacturer": "Node-RED",
+    "model": "voice assistant curated commands"
+   }
+  }
+ },
+ {
+  "entity": "button.voice_blind_left_close",
+  "topic": "homeassistant/button/voice_buttons/voice_blind_left_close/config",
+  "payload": {
+   "unique_id": "voice_blind_left_close",
+   "object_id": "voice_blind_left_close",
+   "name": "Close left blind",
+   "command_topic": "voice/button/blind_left_close",
+   "payload_press": "PRESS",
+   "icon": "mdi:blinds",
+   "device": {
+    "identifiers": [
+     "voice_buttons"
+    ],
+    "name": "Voice Buttons",
+    "manufacturer": "Node-RED",
+    "model": "voice assistant curated commands"
+   }
+  }
+ },
+ {
+  "entity": "button.voice_blind_left_open",
+  "topic": "homeassistant/button/voice_buttons/voice_blind_left_open/config",
+  "payload": {
+   "unique_id": "voice_blind_left_open",
+   "object_id": "voice_blind_left_open",
+   "name": "Open left blind",
+   "command_topic": "voice/button/blind_left_open",
+   "payload_press": "PRESS",
+   "icon": "mdi:blinds-open",
+   "device": {
+    "identifiers": [
+     "voice_buttons"
+    ],
+    "name": "Voice Buttons",
+    "manufacturer": "Node-RED",
+    "model": "voice assistant curated commands"
+   }
+  }
+ },
+ {
+  "entity": "button.voice_blind_right_close",
+  "topic": "homeassistant/button/voice_buttons/voice_blind_right_close/config",
+  "payload": {
+   "unique_id": "voice_blind_right_close",
+   "object_id": "voice_blind_right_close",
+   "name": "Close right blind",
+   "command_topic": "voice/button/blind_right_close",
+   "payload_press": "PRESS",
+   "icon": "mdi:blinds",
+   "device": {
+    "identifiers": [
+     "voice_buttons"
+    ],
+    "name": "Voice Buttons",
+    "manufacturer": "Node-RED",
+    "model": "voice assistant curated commands"
+   }
+  }
+ },
+ {
+  "entity": "button.voice_blind_right_open",
+  "topic": "homeassistant/button/voice_buttons/voice_blind_right_open/config",
+  "payload": {
+   "unique_id": "voice_blind_right_open",
+   "object_id": "voice_blind_right_open",
+   "name": "Open right blind",
+   "command_topic": "voice/button/blind_right_open",
+   "payload_press": "PRESS",
+   "icon": "mdi:blinds-open",
+   "device": {
+    "identifiers": [
+     "voice_buttons"
+    ],
+    "name": "Voice Buttons",
+    "manufacturer": "Node-RED",
+    "model": "voice assistant curated commands"
+   }
+  }
+ },
+ {
+  "entity": "button.voice_blind_sink_close",
+  "topic": "homeassistant/button/voice_buttons/voice_blind_sink_close/config",
+  "payload": {
+   "unique_id": "voice_blind_sink_close",
+   "object_id": "voice_blind_sink_close",
+   "name": "Close sink blind",
+   "command_topic": "voice/button/blind_sink_close",
+   "payload_press": "PRESS",
+   "icon": "mdi:blinds",
+   "device": {
+    "identifiers": [
+     "voice_buttons"
+    ],
+    "name": "Voice Buttons",
+    "manufacturer": "Node-RED",
+    "model": "voice assistant curated commands"
+   }
+  }
+ },
+ {
+  "entity": "button.voice_blind_sink_open",
+  "topic": "homeassistant/button/voice_buttons/voice_blind_sink_open/config",
+  "payload": {
+   "unique_id": "voice_blind_sink_open",
+   "object_id": "voice_blind_sink_open",
+   "name": "Open sink blind",
+   "command_topic": "voice/button/blind_sink_open",
+   "payload_press": "PRESS",
+   "icon": "mdi:blinds-open",
+   "device": {
+    "identifiers": [
+     "voice_buttons"
+    ],
+    "name": "Voice Buttons",
+    "manufacturer": "Node-RED",
+    "model": "voice assistant curated commands"
+   }
+  }
+ },
+ {
+  "entity": "button.voice_blind_slider_close",
+  "topic": "homeassistant/button/voice_buttons/voice_blind_slider_close/config",
+  "payload": {
+   "unique_id": "voice_blind_slider_close",
+   "object_id": "voice_blind_slider_close",
+   "name": "Close sliding door blind",
+   "command_topic": "voice/button/blind_slider_close",
+   "payload_press": "PRESS",
+   "icon": "mdi:blinds",
+   "device": {
+    "identifiers": [
+     "voice_buttons"
+    ],
+    "name": "Voice Buttons",
+    "manufacturer": "Node-RED",
+    "model": "voice assistant curated commands"
+   }
+  }
+ },
+ {
+  "entity": "button.voice_blind_slider_open",
+  "topic": "homeassistant/button/voice_buttons/voice_blind_slider_open/config",
+  "payload": {
+   "unique_id": "voice_blind_slider_open",
+   "object_id": "voice_blind_slider_open",
+   "name": "Open sliding door blind",
+   "command_topic": "voice/button/blind_slider_open",
+   "payload_press": "PRESS",
+   "icon": "mdi:blinds-open",
+   "device": {
+    "identifiers": [
+     "voice_buttons"
+    ],
+    "name": "Voice Buttons",
+    "manufacturer": "Node-RED",
+    "model": "voice assistant curated commands"
+   }
+  }
+ },
+ {
+  "entity": "button.voice_blind_small_close",
+  "topic": "homeassistant/button/voice_buttons/voice_blind_small_close/config",
+  "payload": {
+   "unique_id": "voice_blind_small_close",
+   "object_id": "voice_blind_small_close",
+   "name": "Close small blinds",
+   "command_topic": "voice/button/blind_small_close",
+   "payload_press": "PRESS",
+   "icon": "mdi:blinds",
+   "device": {
+    "identifiers": [
+     "voice_buttons"
+    ],
+    "name": "Voice Buttons",
+    "manufacturer": "Node-RED",
+    "model": "voice assistant curated commands"
+   }
+  }
+ },
+ {
+  "entity": "button.voice_blind_small_open",
+  "topic": "homeassistant/button/voice_buttons/voice_blind_small_open/config",
+  "payload": {
+   "unique_id": "voice_blind_small_open",
+   "object_id": "voice_blind_small_open",
+   "name": "Open small blinds",
+   "command_topic": "voice/button/blind_small_open",
+   "payload_press": "PRESS",
+   "icon": "mdi:blinds-open",
+   "device": {
+    "identifiers": [
+     "voice_buttons"
+    ],
+    "name": "Voice Buttons",
+    "manufacturer": "Node-RED",
+    "model": "voice assistant curated commands"
+   }
+  }
+ },
+ {
+  "entity": "button.voice_blind_glare_close",
+  "topic": "homeassistant/button/voice_buttons/voice_blind_glare_close/config",
+  "payload": {
+   "unique_id": "voice_blind_glare_close",
+   "object_id": "voice_blind_glare_close",
+   "name": "Fix the glare",
+   "command_topic": "voice/button/blind_glare_close",
+   "payload_press": "PRESS",
+   "icon": "mdi:weather-sunny-alert",
+   "device": {
+    "identifiers": [
+     "voice_buttons"
+    ],
+    "name": "Voice Buttons",
+    "manufacturer": "Node-RED",
+    "model": "voice assistant curated commands"
+   }
+  }
+ },
+ {
+  "entity": "button.voice_blinds_kitchen_close",
+  "topic": "homeassistant/button/voice_buttons/voice_blinds_kitchen_close/config",
+  "payload": {
+   "unique_id": "voice_blinds_kitchen_close",
+   "object_id": "voice_blinds_kitchen_close",
+   "name": "Close kitchen blinds",
+   "command_topic": "voice/button/blinds_kitchen_close",
+   "payload_press": "PRESS",
+   "icon": "mdi:blinds",
+   "device": {
+    "identifiers": [
+     "voice_buttons"
+    ],
+    "name": "Voice Buttons",
+    "manufacturer": "Node-RED",
+    "model": "voice assistant curated commands"
+   }
+  }
+ },
+ {
+  "entity": "button.voice_blinds_kitchen_open",
+  "topic": "homeassistant/button/voice_buttons/voice_blinds_kitchen_open/config",
+  "payload": {
+   "unique_id": "voice_blinds_kitchen_open",
+   "object_id": "voice_blinds_kitchen_open",
+   "name": "Open kitchen blinds",
+   "command_topic": "voice/button/blinds_kitchen_open",
+   "payload_press": "PRESS",
+   "icon": "mdi:blinds-open",
+   "device": {
+    "identifiers": [
+     "voice_buttons"
+    ],
+    "name": "Voice Buttons",
+    "manufacturer": "Node-RED",
+    "model": "voice assistant curated commands"
+   }
+  }
+ },
+ {
+  "entity": "button.voice_blinds_family_close",
+  "topic": "homeassistant/button/voice_buttons/voice_blinds_family_close/config",
+  "payload": {
+   "unique_id": "voice_blinds_family_close",
+   "object_id": "voice_blinds_family_close",
+   "name": "Close family room blinds",
+   "command_topic": "voice/button/blinds_family_close",
+   "payload_press": "PRESS",
+   "icon": "mdi:blinds",
+   "device": {
+    "identifiers": [
+     "voice_buttons"
+    ],
+    "name": "Voice Buttons",
+    "manufacturer": "Node-RED",
+    "model": "voice assistant curated commands"
+   }
+  }
+ },
+ {
+  "entity": "button.voice_blinds_family_open",
+  "topic": "homeassistant/button/voice_buttons/voice_blinds_family_open/config",
+  "payload": {
+   "unique_id": "voice_blinds_family_open",
+   "object_id": "voice_blinds_family_open",
+   "name": "Open family room blinds",
+   "command_topic": "voice/button/blinds_family_open",
+   "payload_press": "PRESS",
+   "icon": "mdi:blinds-open",
+   "device": {
+    "identifiers": [
+     "voice_buttons"
+    ],
+    "name": "Voice Buttons",
+    "manufacturer": "Node-RED",
+    "model": "voice assistant curated commands"
+   }
+  }
+ },
+ {
+  "entity": "button.voice_blinds_all_close",
+  "topic": "homeassistant/button/voice_buttons/voice_blinds_all_close/config",
+  "payload": {
+   "unique_id": "voice_blinds_all_close",
+   "object_id": "voice_blinds_all_close",
+   "name": "Close all blinds (kitchen + family room)",
+   "command_topic": "voice/button/blinds_all_close",
+   "payload_press": "PRESS",
+   "icon": "mdi:blinds",
+   "device": {
+    "identifiers": [
+     "voice_buttons"
+    ],
+    "name": "Voice Buttons",
+    "manufacturer": "Node-RED",
+    "model": "voice assistant curated commands"
+   }
+  }
+ },
+ {
+  "entity": "button.voice_blinds_all_open",
+  "topic": "homeassistant/button/voice_buttons/voice_blinds_all_open/config",
+  "payload": {
+   "unique_id": "voice_blinds_all_open",
+   "object_id": "voice_blinds_all_open",
+   "name": "Open all blinds (kitchen + family room)",
+   "command_topic": "voice/button/blinds_all_open",
+   "payload_press": "PRESS",
+   "icon": "mdi:blinds-open",
+   "device": {
+    "identifiers": [
+     "voice_buttons"
+    ],
+    "name": "Voice Buttons",
+    "manufacturer": "Node-RED",
+    "model": "voice assistant curated commands"
+   }
+  }
+ },
+ {
+  "entity": "button.voice_kitchen_brighten",
+  "topic": "homeassistant/button/voice_buttons/voice_kitchen_brighten/config",
+  "payload": {
+   "unique_id": "voice_kitchen_brighten",
+   "object_id": "voice_kitchen_brighten",
+   "name": "Brighten kitchen",
+   "command_topic": "voice/button/kitchen_brighten",
+   "payload_press": "PRESS",
+   "icon": "mdi:brightness-7",
+   "device": {
+    "identifiers": [
+     "voice_buttons"
+    ],
+    "name": "Voice Buttons",
+    "manufacturer": "Node-RED",
+    "model": "voice assistant curated commands"
+   }
+  }
+ },
+ {
+  "entity": "button.voice_dinner_mood",
+  "topic": "homeassistant/button/voice_buttons/voice_dinner_mood/config",
+  "payload": {
+   "unique_id": "voice_dinner_mood",
+   "object_id": "voice_dinner_mood",
+   "name": "Dinner mood",
+   "command_topic": "voice/button/dinner_mood",
+   "payload_press": "PRESS",
+   "icon": "mdi:silverware-fork-knife",
+   "device": {
+    "identifiers": [
+     "voice_buttons"
+    ],
+    "name": "Voice Buttons",
+    "manufacturer": "Node-RED",
+    "model": "voice assistant curated commands"
+   }
+  }
+ },
+ {
+  "entity": "button.voice_lights_normal",
+  "topic": "homeassistant/button/voice_buttons/voice_lights_normal/config",
+  "payload": {
+   "unique_id": "voice_lights_normal",
+   "object_id": "voice_lights_normal",
+   "name": "Lights back to normal",
+   "command_topic": "voice/button/lights_normal",
+   "payload_press": "PRESS",
+   "icon": "mdi:restore",
+   "device": {
+    "identifiers": [
+     "voice_buttons"
+    ],
+    "name": "Voice Buttons",
+    "manufacturer": "Node-RED",
+    "model": "voice assistant curated commands"
+   }
+  }
+ },
+ {
+  "entity": "button.voice_blind_bath_close",
+  "topic": "homeassistant/button/voice_buttons/voice_blind_bath_close/config",
+  "payload": {
+   "unique_id": "voice_blind_bath_close",
+   "object_id": "voice_blind_bath_close",
+   "name": "Close bath blind",
+   "command_topic": "voice/button/blind_bath_close",
+   "payload_press": "PRESS",
+   "icon": "mdi:blinds",
+   "device": {
+    "identifiers": [
+     "voice_buttons"
+    ],
+    "name": "Voice Buttons",
+    "manufacturer": "Node-RED",
+    "model": "voice assistant curated commands"
+   }
+  }
+ },
+ {
+  "entity": "button.voice_blind_bath_open",
+  "topic": "homeassistant/button/voice_buttons/voice_blind_bath_open/config",
+  "payload": {
+   "unique_id": "voice_blind_bath_open",
+   "object_id": "voice_blind_bath_open",
+   "name": "Open bath blind",
+   "command_topic": "voice/button/blind_bath_open",
+   "payload_press": "PRESS",
+   "icon": "mdi:blinds-open",
+   "device": {
+    "identifiers": [
+     "voice_buttons"
+    ],
+    "name": "Voice Buttons",
+    "manufacturer": "Node-RED",
+    "model": "voice assistant curated commands"
+   }
+  }
+ },
+ {
+  "entity": "button.voice_master_lights_hold",
+  "topic": "homeassistant/button/voice_buttons/voice_master_lights_hold/config",
+  "payload": {
+   "unique_id": "voice_master_lights_hold",
+   "object_id": "voice_master_lights_hold",
+   "name": "Hold master bath lights",
+   "command_topic": "voice/button/master_lights_hold",
+   "payload_press": "PRESS",
+   "icon": "mdi:lightbulb-on-outline",
+   "device": {
+    "identifiers": [
+     "voice_buttons"
+    ],
+    "name": "Voice Buttons",
+    "manufacturer": "Node-RED",
+    "model": "voice assistant curated commands"
+   }
+  }
+ },
+ {
+  "entity": "button.voice_simon_blind_close",
+  "topic": "homeassistant/button/voice_buttons/voice_simon_blind_close/config",
+  "payload": {
+   "unique_id": "voice_simon_blind_close",
+   "object_id": "voice_simon_blind_close",
+   "name": "Close Simon blind",
+   "command_topic": "voice/button/simon_blind_close",
+   "payload_press": "PRESS",
+   "icon": "mdi:blinds",
+   "device": {
+    "identifiers": [
+     "voice_buttons"
+    ],
+    "name": "Voice Buttons",
+    "manufacturer": "Node-RED",
+    "model": "voice assistant curated commands"
+   }
+  }
+ },
+ {
+  "entity": "button.voice_simon_blind_open",
+  "topic": "homeassistant/button/voice_buttons/voice_simon_blind_open/config",
+  "payload": {
+   "unique_id": "voice_simon_blind_open",
+   "object_id": "voice_simon_blind_open",
+   "name": "Open Simon blind",
+   "command_topic": "voice/button/simon_blind_open",
+   "payload_press": "PRESS",
+   "icon": "mdi:blinds-open",
+   "device": {
+    "identifiers": [
+     "voice_buttons"
+    ],
+    "name": "Voice Buttons",
+    "manufacturer": "Node-RED",
+    "model": "voice assistant curated commands"
+   }
+  }
+ },
+ {
+  "entity": "button.voice_simon_lights_on",
+  "topic": "homeassistant/button/voice_buttons/voice_simon_lights_on/config",
+  "payload": {
+   "unique_id": "voice_simon_lights_on",
+   "object_id": "voice_simon_lights_on",
+   "name": "Simon lights on",
+   "command_topic": "voice/button/simon_lights_on",
+   "payload_press": "PRESS",
+   "icon": "mdi:lightbulb-on",
+   "device": {
+    "identifiers": [
+     "voice_buttons"
+    ],
+    "name": "Voice Buttons",
+    "manufacturer": "Node-RED",
+    "model": "voice assistant curated commands"
+   }
+  }
+ },
+ {
+  "entity": "button.voice_simon_lights_off",
+  "topic": "homeassistant/button/voice_buttons/voice_simon_lights_off/config",
+  "payload": {
+   "unique_id": "voice_simon_lights_off",
+   "object_id": "voice_simon_lights_off",
+   "name": "Simon lights off",
+   "command_topic": "voice/button/simon_lights_off",
+   "payload_press": "PRESS",
+   "icon": "mdi:lightbulb-off",
+   "device": {
+    "identifiers": [
+     "voice_buttons"
+    ],
+    "name": "Voice Buttons",
+    "manufacturer": "Node-RED",
+    "model": "voice assistant curated commands"
+   }
+  }
+ },
+ {
+  "entity": "button.voice_simon_fun_color",
+  "topic": "homeassistant/button/voice_buttons/voice_simon_fun_color/config",
+  "payload": {
+   "unique_id": "voice_simon_fun_color",
+   "object_id": "voice_simon_fun_color",
+   "name": "Simon fun color",
+   "command_topic": "voice/button/simon_fun_color",
+   "payload_press": "PRESS",
+   "icon": "mdi:palette",
+   "device": {
+    "identifiers": [
+     "voice_buttons"
+    ],
+    "name": "Voice Buttons",
+    "manufacturer": "Node-RED",
+    "model": "voice assistant curated commands"
+   }
+  }
+ },
+ {
+  "entity": "button.voice_simon_fan_on",
+  "topic": "homeassistant/button/voice_buttons/voice_simon_fan_on/config",
+  "payload": {
+   "unique_id": "voice_simon_fan_on",
+   "object_id": "voice_simon_fan_on",
+   "name": "Simon fan on",
+   "command_topic": "voice/button/simon_fan_on",
+   "payload_press": "PRESS",
+   "icon": "mdi:fan",
+   "device": {
+    "identifiers": [
+     "voice_buttons"
+    ],
+    "name": "Voice Buttons",
+    "manufacturer": "Node-RED",
+    "model": "voice assistant curated commands"
+   }
+  }
+ },
+ {
+  "entity": "button.voice_simon_fan_off",
+  "topic": "homeassistant/button/voice_buttons/voice_simon_fan_off/config",
+  "payload": {
+   "unique_id": "voice_simon_fan_off",
+   "object_id": "voice_simon_fan_off",
+   "name": "Simon fan off",
+   "command_topic": "voice/button/simon_fan_off",
+   "payload_press": "PRESS",
+   "icon": "mdi:fan-off",
+   "device": {
+    "identifiers": [
+     "voice_buttons"
+    ],
+    "name": "Voice Buttons",
+    "manufacturer": "Node-RED",
+    "model": "voice assistant curated commands"
+   }
+  }
+ },
+ {
+  "entity": "button.voice_simon_fan_low",
+  "topic": "homeassistant/button/voice_buttons/voice_simon_fan_low/config",
+  "payload": {
+   "unique_id": "voice_simon_fan_low",
+   "object_id": "voice_simon_fan_low",
+   "name": "Simon fan low",
+   "command_topic": "voice/button/simon_fan_low",
+   "payload_press": "PRESS",
+   "icon": "mdi:fan-speed-1",
+   "device": {
+    "identifiers": [
+     "voice_buttons"
+    ],
+    "name": "Voice Buttons",
+    "manufacturer": "Node-RED",
+    "model": "voice assistant curated commands"
+   }
+  }
+ },
+ {
+  "entity": "button.voice_simon_fan_medium",
+  "topic": "homeassistant/button/voice_buttons/voice_simon_fan_medium/config",
+  "payload": {
+   "unique_id": "voice_simon_fan_medium",
+   "object_id": "voice_simon_fan_medium",
+   "name": "Simon fan medium",
+   "command_topic": "voice/button/simon_fan_medium",
+   "payload_press": "PRESS",
+   "icon": "mdi:fan-speed-2",
+   "device": {
+    "identifiers": [
+     "voice_buttons"
+    ],
+    "name": "Voice Buttons",
+    "manufacturer": "Node-RED",
+    "model": "voice assistant curated commands"
+   }
+  }
+ },
+ {
+  "entity": "button.voice_simon_fan_high",
+  "topic": "homeassistant/button/voice_buttons/voice_simon_fan_high/config",
+  "payload": {
+   "unique_id": "voice_simon_fan_high",
+   "object_id": "voice_simon_fan_high",
+   "name": "Simon fan high",
+   "command_topic": "voice/button/simon_fan_high",
+   "payload_press": "PRESS",
+   "icon": "mdi:fan-speed-3",
+   "device": {
+    "identifiers": [
+     "voice_buttons"
+    ],
+    "name": "Voice Buttons",
+    "manufacturer": "Node-RED",
+    "model": "voice assistant curated commands"
+   }
+  }
+ },
+ {
+  "entity": "button.voice_simon_fx_rainbow",
+  "topic": "homeassistant/button/voice_buttons/voice_simon_fx_rainbow/config",
+  "payload": {
+   "unique_id": "voice_simon_fx_rainbow",
+   "object_id": "voice_simon_fx_rainbow",
+   "name": "Simon effect: Rainbow Flow",
+   "command_topic": "voice/button/simon_fx_rainbow",
+   "payload_press": "PRESS",
+   "icon": "mdi:palette",
+   "device": {
+    "identifiers": [
+     "voice_buttons"
+    ],
+    "name": "Voice Buttons",
+    "manufacturer": "Node-RED",
+    "model": "voice assistant curated commands"
+   }
+  }
+ },
+ {
+  "entity": "button.voice_simon_fx_rainbow_slow",
+  "topic": "homeassistant/button/voice_buttons/voice_simon_fx_rainbow_slow/config",
+  "payload": {
+   "unique_id": "voice_simon_fx_rainbow_slow",
+   "object_id": "voice_simon_fx_rainbow_slow",
+   "name": "Simon effect: Rainbow Flow Slow",
+   "command_topic": "voice/button/simon_fx_rainbow_slow",
+   "payload_press": "PRESS",
+   "icon": "mdi:palette",
+   "device": {
+    "identifiers": [
+     "voice_buttons"
+    ],
+    "name": "Voice Buttons",
+    "manufacturer": "Node-RED",
+    "model": "voice assistant curated commands"
+   }
+  }
+ },
+ {
+  "entity": "button.voice_simon_fx_fine_rainbow",
+  "topic": "homeassistant/button/voice_buttons/voice_simon_fx_fine_rainbow/config",
+  "payload": {
+   "unique_id": "voice_simon_fx_fine_rainbow",
+   "object_id": "voice_simon_fx_fine_rainbow",
+   "name": "Simon effect: Static Fine Rainbow",
+   "command_topic": "voice/button/simon_fx_fine_rainbow",
+   "payload_press": "PRESS",
+   "icon": "mdi:palette",
+   "device": {
+    "identifiers": [
+     "voice_buttons"
+    ],
+    "name": "Voice Buttons",
+    "manufacturer": "Node-RED",
+    "model": "voice assistant curated commands"
+   }
+  }
+ },
+ {
+  "entity": "button.voice_simon_fx_race_cars",
+  "topic": "homeassistant/button/voice_buttons/voice_simon_fx_race_cars/config",
+  "payload": {
+   "unique_id": "voice_simon_fx_race_cars",
+   "object_id": "voice_simon_fx_race_cars",
+   "name": "Simon effect: Race Cars",
+   "command_topic": "voice/button/simon_fx_race_cars",
+   "payload_press": "PRESS",
+   "icon": "mdi:palette",
+   "device": {
+    "identifiers": [
+     "voice_buttons"
+    ],
+    "name": "Voice Buttons",
+    "manufacturer": "Node-RED",
+    "model": "voice assistant curated commands"
+   }
+  }
+ },
+ {
+  "entity": "button.voice_simon_fx_fireflies",
+  "topic": "homeassistant/button/voice_buttons/voice_simon_fx_fireflies/config",
+  "payload": {
+   "unique_id": "voice_simon_fx_fireflies",
+   "object_id": "voice_simon_fx_fireflies",
+   "name": "Simon effect: Fireflies",
+   "command_topic": "voice/button/simon_fx_fireflies",
+   "payload_press": "PRESS",
+   "icon": "mdi:palette",
+   "device": {
+    "identifiers": [
+     "voice_buttons"
+    ],
+    "name": "Voice Buttons",
+    "manufacturer": "Node-RED",
+    "model": "voice assistant curated commands"
+   }
+  }
+ },
+ {
+  "entity": "button.voice_simon_fx_lava_lamp",
+  "topic": "homeassistant/button/voice_buttons/voice_simon_fx_lava_lamp/config",
+  "payload": {
+   "unique_id": "voice_simon_fx_lava_lamp",
+   "object_id": "voice_simon_fx_lava_lamp",
+   "name": "Simon effect: Lava Lamp",
+   "command_topic": "voice/button/simon_fx_lava_lamp",
+   "payload_press": "PRESS",
+   "icon": "mdi:palette",
+   "device": {
+    "identifiers": [
+     "voice_buttons"
+    ],
+    "name": "Voice Buttons",
+    "manufacturer": "Node-RED",
+    "model": "voice assistant curated commands"
+   }
+  }
+ },
+ {
+  "entity": "button.voice_simon_fx_candy_parade",
+  "topic": "homeassistant/button/voice_buttons/voice_simon_fx_candy_parade/config",
+  "payload": {
+   "unique_id": "voice_simon_fx_candy_parade",
+   "object_id": "voice_simon_fx_candy_parade",
+   "name": "Simon effect: Candy Parade",
+   "command_topic": "voice/button/simon_fx_candy_parade",
+   "payload_press": "PRESS",
+   "icon": "mdi:palette",
+   "device": {
+    "identifiers": [
+     "voice_buttons"
+    ],
+    "name": "Voice Buttons",
+    "manufacturer": "Node-RED",
+    "model": "voice assistant curated commands"
+   }
+  }
+ },
+ {
+  "entity": "button.voice_simon_fx_starry_night",
+  "topic": "homeassistant/button/voice_buttons/voice_simon_fx_starry_night/config",
+  "payload": {
+   "unique_id": "voice_simon_fx_starry_night",
+   "object_id": "voice_simon_fx_starry_night",
+   "name": "Simon effect: Starry Night",
+   "command_topic": "voice/button/simon_fx_starry_night",
+   "payload_press": "PRESS",
+   "icon": "mdi:palette",
+   "device": {
+    "identifiers": [
+     "voice_buttons"
+    ],
+    "name": "Voice Buttons",
+    "manufacturer": "Node-RED",
+    "model": "voice assistant curated commands"
+   }
+  }
+ },
+ {
+  "entity": "button.voice_simon_fx_dino_stomp",
+  "topic": "homeassistant/button/voice_buttons/voice_simon_fx_dino_stomp/config",
+  "payload": {
+   "unique_id": "voice_simon_fx_dino_stomp",
+   "object_id": "voice_simon_fx_dino_stomp",
+   "name": "Simon effect: Dino Stomp",
+   "command_topic": "voice/button/simon_fx_dino_stomp",
+   "payload_press": "PRESS",
+   "icon": "mdi:palette",
+   "device": {
+    "identifiers": [
+     "voice_buttons"
+    ],
+    "name": "Voice Buttons",
+    "manufacturer": "Node-RED",
+    "model": "voice assistant curated commands"
+   }
+  }
+ },
+ {
+  "entity": "button.voice_simon_fx_zoom_comet",
+  "topic": "homeassistant/button/voice_buttons/voice_simon_fx_zoom_comet/config",
+  "payload": {
+   "unique_id": "voice_simon_fx_zoom_comet",
+   "object_id": "voice_simon_fx_zoom_comet",
+   "name": "Simon effect: Zoom Comet",
+   "command_topic": "voice/button/simon_fx_zoom_comet",
+   "payload_press": "PRESS",
+   "icon": "mdi:palette",
+   "device": {
+    "identifiers": [
+     "voice_buttons"
+    ],
+    "name": "Voice Buttons",
+    "manufacturer": "Node-RED",
+    "model": "voice assistant curated commands"
+   }
+  }
+ },
+ {
+  "entity": "button.voice_simon_fx_red_blue",
+  "topic": "homeassistant/button/voice_buttons/voice_simon_fx_red_blue/config",
+  "payload": {
+   "unique_id": "voice_simon_fx_red_blue",
+   "object_id": "voice_simon_fx_red_blue",
+   "name": "Simon effect: Dual Zoom Red Blue",
+   "command_topic": "voice/button/simon_fx_red_blue",
+   "payload_press": "PRESS",
+   "icon": "mdi:palette",
+   "device": {
+    "identifiers": [
+     "voice_buttons"
+    ],
+    "name": "Voice Buttons",
+    "manufacturer": "Node-RED",
+    "model": "voice assistant curated commands"
+   }
+  }
+ },
+ {
+  "entity": "button.voice_simon_fx_ocean_waves",
+  "topic": "homeassistant/button/voice_buttons/voice_simon_fx_ocean_waves/config",
+  "payload": {
+   "unique_id": "voice_simon_fx_ocean_waves",
+   "object_id": "voice_simon_fx_ocean_waves",
+   "name": "Simon effect: Ocean Waves",
+   "command_topic": "voice/button/simon_fx_ocean_waves",
+   "payload_press": "PRESS",
+   "icon": "mdi:palette",
+   "device": {
+    "identifiers": [
+     "voice_buttons"
+    ],
+    "name": "Voice Buttons",
+    "manufacturer": "Node-RED",
+    "model": "voice assistant curated commands"
+   }
+  }
+ },
+ {
+  "entity": "button.voice_simon_fx_pac_man",
+  "topic": "homeassistant/button/voice_buttons/voice_simon_fx_pac_man/config",
+  "payload": {
+   "unique_id": "voice_simon_fx_pac_man",
+   "object_id": "voice_simon_fx_pac_man",
+   "name": "Simon effect: Pac-Man",
+   "command_topic": "voice/button/simon_fx_pac_man",
+   "payload_press": "PRESS",
+   "icon": "mdi:palette",
+   "device": {
+    "identifiers": [
+     "voice_buttons"
+    ],
+    "name": "Voice Buttons",
+    "manufacturer": "Node-RED",
+    "model": "voice assistant curated commands"
+   }
+  }
+ },
+ {
+  "entity": "button.voice_simon_fx_thunderstorm",
+  "topic": "homeassistant/button/voice_buttons/voice_simon_fx_thunderstorm/config",
+  "payload": {
+   "unique_id": "voice_simon_fx_thunderstorm",
+   "object_id": "voice_simon_fx_thunderstorm",
+   "name": "Simon effect: Thunderstorm",
+   "command_topic": "voice/button/simon_fx_thunderstorm",
+   "payload_press": "PRESS",
+   "icon": "mdi:palette",
+   "device": {
+    "identifiers": [
+     "voice_buttons"
+    ],
+    "name": "Voice Buttons",
+    "manufacturer": "Node-RED",
+    "model": "voice assistant curated commands"
+   }
+  }
+ },
+ {
+  "entity": "button.voice_simon_fx_campfire",
+  "topic": "homeassistant/button/voice_buttons/voice_simon_fx_campfire/config",
+  "payload": {
+   "unique_id": "voice_simon_fx_campfire",
+   "object_id": "voice_simon_fx_campfire",
+   "name": "Simon effect: Campfire",
+   "command_topic": "voice/button/simon_fx_campfire",
+   "payload_press": "PRESS",
+   "icon": "mdi:palette",
+   "device": {
+    "identifiers": [
+     "voice_buttons"
+    ],
+    "name": "Voice Buttons",
+    "manufacturer": "Node-RED",
+    "model": "voice assistant curated commands"
+   }
+  }
+ },
+ {
+  "entity": "button.voice_simon_fx_construction_site",
+  "topic": "homeassistant/button/voice_buttons/voice_simon_fx_construction_site/config",
+  "payload": {
+   "unique_id": "voice_simon_fx_construction_site",
+   "object_id": "voice_simon_fx_construction_site",
+   "name": "Simon effect: Construction Site",
+   "command_topic": "voice/button/simon_fx_construction_site",
+   "payload_press": "PRESS",
+   "icon": "mdi:excavator",
+   "device": {
+    "identifiers": [
+     "voice_buttons"
+    ],
+    "name": "Voice Buttons",
+    "manufacturer": "Node-RED",
+    "model": "voice assistant curated commands"
+   }
+  }
+ },
+ {
+  "entity": "button.voice_claire_story_time",
+  "topic": "homeassistant/button/voice_buttons/voice_claire_story_time/config",
+  "payload": {
+   "unique_id": "voice_claire_story_time",
+   "object_id": "voice_claire_story_time",
+   "name": "Claire story time",
+   "command_topic": "voice/button/claire_story_time",
+   "payload_press": "PRESS",
+   "icon": "mdi:book-open-page-variant",
+   "device": {
+    "identifiers": [
+     "voice_buttons"
+    ],
+    "name": "Voice Buttons",
+    "manufacturer": "Node-RED",
+    "model": "voice assistant curated commands"
+   }
+  }
+ },
+ {
+  "entity": "button.voice_claire_bedtime",
+  "topic": "homeassistant/button/voice_buttons/voice_claire_bedtime/config",
+  "payload": {
+   "unique_id": "voice_claire_bedtime",
+   "object_id": "voice_claire_bedtime",
+   "name": "Claire bedtime",
+   "command_topic": "voice/button/claire_bedtime",
+   "payload_press": "PRESS",
+   "icon": "mdi:weather-night",
+   "device": {
+    "identifiers": [
+     "voice_buttons"
+    ],
+    "name": "Voice Buttons",
+    "manufacturer": "Node-RED",
+    "model": "voice assistant curated commands"
+   }
+  }
+ },
+ {
+  "entity": "button.voice_claire_blind_close",
+  "topic": "homeassistant/button/voice_buttons/voice_claire_blind_close/config",
+  "payload": {
+   "unique_id": "voice_claire_blind_close",
+   "object_id": "voice_claire_blind_close",
+   "name": "Close Claire blind",
+   "command_topic": "voice/button/claire_blind_close",
+   "payload_press": "PRESS",
+   "icon": "mdi:blinds",
+   "device": {
+    "identifiers": [
+     "voice_buttons"
+    ],
+    "name": "Voice Buttons",
+    "manufacturer": "Node-RED",
+    "model": "voice assistant curated commands"
+   }
+  }
+ },
+ {
+  "entity": "button.voice_claire_blind_open",
+  "topic": "homeassistant/button/voice_buttons/voice_claire_blind_open/config",
+  "payload": {
+   "unique_id": "voice_claire_blind_open",
+   "object_id": "voice_claire_blind_open",
+   "name": "Open Claire blind",
+   "command_topic": "voice/button/claire_blind_open",
+   "payload_press": "PRESS",
+   "icon": "mdi:blinds-open",
+   "device": {
+    "identifiers": [
+     "voice_buttons"
+    ],
+    "name": "Voice Buttons",
+    "manufacturer": "Node-RED",
+    "model": "voice assistant curated commands"
+   }
+  }
+ },
+ {
+  "entity": "button.voice_claire_lights_on",
+  "topic": "homeassistant/button/voice_buttons/voice_claire_lights_on/config",
+  "payload": {
+   "unique_id": "voice_claire_lights_on",
+   "object_id": "voice_claire_lights_on",
+   "name": "Claire lights on",
+   "command_topic": "voice/button/claire_lights_on",
+   "payload_press": "PRESS",
+   "icon": "mdi:lightbulb-on",
+   "device": {
+    "identifiers": [
+     "voice_buttons"
+    ],
+    "name": "Voice Buttons",
+    "manufacturer": "Node-RED",
+    "model": "voice assistant curated commands"
+   }
+  }
+ },
+ {
+  "entity": "button.voice_claire_lights_off",
+  "topic": "homeassistant/button/voice_buttons/voice_claire_lights_off/config",
+  "payload": {
+   "unique_id": "voice_claire_lights_off",
+   "object_id": "voice_claire_lights_off",
+   "name": "Claire lights off",
+   "command_topic": "voice/button/claire_lights_off",
+   "payload_press": "PRESS",
+   "icon": "mdi:lightbulb-off",
+   "device": {
+    "identifiers": [
+     "voice_buttons"
+    ],
+    "name": "Voice Buttons",
+    "manufacturer": "Node-RED",
+    "model": "voice assistant curated commands"
+   }
+  }
+ },
+ {
+  "entity": "button.voice_claire_fan_on",
+  "topic": "homeassistant/button/voice_buttons/voice_claire_fan_on/config",
+  "payload": {
+   "unique_id": "voice_claire_fan_on",
+   "object_id": "voice_claire_fan_on",
+   "name": "Claire fan on",
+   "command_topic": "voice/button/claire_fan_on",
+   "payload_press": "PRESS",
+   "icon": "mdi:fan",
+   "device": {
+    "identifiers": [
+     "voice_buttons"
+    ],
+    "name": "Voice Buttons",
+    "manufacturer": "Node-RED",
+    "model": "voice assistant curated commands"
+   }
+  }
+ },
+ {
+  "entity": "button.voice_claire_fan_off",
+  "topic": "homeassistant/button/voice_buttons/voice_claire_fan_off/config",
+  "payload": {
+   "unique_id": "voice_claire_fan_off",
+   "object_id": "voice_claire_fan_off",
+   "name": "Claire fan off",
+   "command_topic": "voice/button/claire_fan_off",
+   "payload_press": "PRESS",
+   "icon": "mdi:fan-off",
+   "device": {
+    "identifiers": [
+     "voice_buttons"
+    ],
+    "name": "Voice Buttons",
+    "manufacturer": "Node-RED",
+    "model": "voice assistant curated commands"
+   }
+  }
+ },
+ {
+  "entity": "button.voice_claire_fan_low",
+  "topic": "homeassistant/button/voice_buttons/voice_claire_fan_low/config",
+  "payload": {
+   "unique_id": "voice_claire_fan_low",
+   "object_id": "voice_claire_fan_low",
+   "name": "Claire fan low",
+   "command_topic": "voice/button/claire_fan_low",
+   "payload_press": "PRESS",
+   "icon": "mdi:fan-speed-1",
+   "device": {
+    "identifiers": [
+     "voice_buttons"
+    ],
+    "name": "Voice Buttons",
+    "manufacturer": "Node-RED",
+    "model": "voice assistant curated commands"
+   }
+  }
+ },
+ {
+  "entity": "button.voice_claire_fan_medium",
+  "topic": "homeassistant/button/voice_buttons/voice_claire_fan_medium/config",
+  "payload": {
+   "unique_id": "voice_claire_fan_medium",
+   "object_id": "voice_claire_fan_medium",
+   "name": "Claire fan medium",
+   "command_topic": "voice/button/claire_fan_medium",
+   "payload_press": "PRESS",
+   "icon": "mdi:fan-speed-2",
+   "device": {
+    "identifiers": [
+     "voice_buttons"
+    ],
+    "name": "Voice Buttons",
+    "manufacturer": "Node-RED",
+    "model": "voice assistant curated commands"
+   }
+  }
+ },
+ {
+  "entity": "button.voice_claire_fan_high",
+  "topic": "homeassistant/button/voice_buttons/voice_claire_fan_high/config",
+  "payload": {
+   "unique_id": "voice_claire_fan_high",
+   "object_id": "voice_claire_fan_high",
+   "name": "Claire fan high",
+   "command_topic": "voice/button/claire_fan_high",
+   "payload_press": "PRESS",
+   "icon": "mdi:fan-speed-3",
+   "device": {
+    "identifiers": [
+     "voice_buttons"
+    ],
+    "name": "Voice Buttons",
+    "manufacturer": "Node-RED",
+    "model": "voice assistant curated commands"
+   }
+  }
+ },
+ {
+  "entity": "button.voice_claire_too_hot",
+  "topic": "homeassistant/button/voice_buttons/voice_claire_too_hot/config",
+  "payload": {
+   "unique_id": "voice_claire_too_hot",
+   "object_id": "voice_claire_too_hot",
+   "name": "Claire too hot",
+   "command_topic": "voice/button/claire_too_hot",
+   "payload_press": "PRESS",
+   "icon": "mdi:thermometer-chevron-down",
+   "device": {
+    "identifiers": [
+     "voice_buttons"
+    ],
+    "name": "Voice Buttons",
+    "manufacturer": "Node-RED",
+    "model": "voice assistant curated commands"
+   }
+  }
+ },
+ {
+  "entity": "button.voice_claire_too_cold",
+  "topic": "homeassistant/button/voice_buttons/voice_claire_too_cold/config",
+  "payload": {
+   "unique_id": "voice_claire_too_cold",
+   "object_id": "voice_claire_too_cold",
+   "name": "Claire too cold",
+   "command_topic": "voice/button/claire_too_cold",
+   "payload_press": "PRESS",
+   "icon": "mdi:thermometer-chevron-up",
+   "device": {
+    "identifiers": [
+     "voice_buttons"
+    ],
+    "name": "Voice Buttons",
+    "manufacturer": "Node-RED",
+    "model": "voice assistant curated commands"
+   }
+  }
+ },
+ {
+  "entity": "button.voice_claire_hvac_cool",
+  "topic": "homeassistant/button/voice_buttons/voice_claire_hvac_cool/config",
+  "payload": {
+   "unique_id": "voice_claire_hvac_cool",
+   "object_id": "voice_claire_hvac_cool",
+   "name": "Claire AC on",
+   "command_topic": "voice/button/claire_hvac_cool",
+   "payload_press": "PRESS",
+   "icon": "mdi:snowflake",
+   "device": {
+    "identifiers": [
+     "voice_buttons"
+    ],
+    "name": "Voice Buttons",
+    "manufacturer": "Node-RED",
+    "model": "voice assistant curated commands"
+   }
+  }
+ },
+ {
+  "entity": "button.voice_claire_hvac_heat",
+  "topic": "homeassistant/button/voice_buttons/voice_claire_hvac_heat/config",
+  "payload": {
+   "unique_id": "voice_claire_hvac_heat",
+   "object_id": "voice_claire_hvac_heat",
+   "name": "Claire heat on",
+   "command_topic": "voice/button/claire_hvac_heat",
+   "payload_press": "PRESS",
+   "icon": "mdi:fire",
+   "device": {
+    "identifiers": [
+     "voice_buttons"
+    ],
+    "name": "Voice Buttons",
+    "manufacturer": "Node-RED",
+    "model": "voice assistant curated commands"
+   }
+  }
+ },
+ {
+  "entity": "button.voice_claire_hvac_off",
+  "topic": "homeassistant/button/voice_buttons/voice_claire_hvac_off/config",
+  "payload": {
+   "unique_id": "voice_claire_hvac_off",
+   "object_id": "voice_claire_hvac_off",
+   "name": "Claire mini split off",
+   "command_topic": "voice/button/claire_hvac_off",
+   "payload_press": "PRESS",
+   "icon": "mdi:hvac-off",
+   "device": {
+    "identifiers": [
+     "voice_buttons"
+    ],
+    "name": "Voice Buttons",
+    "manufacturer": "Node-RED",
+    "model": "voice assistant curated commands"
+   }
+  }
+ },
+ {
+  "entity": "button.voice_claire_brighter",
+  "topic": "homeassistant/button/voice_buttons/voice_claire_brighter/config",
+  "payload": {
+   "unique_id": "voice_claire_brighter",
+   "object_id": "voice_claire_brighter",
+   "name": "Claire lights brighter",
+   "command_topic": "voice/button/claire_brighter",
+   "payload_press": "PRESS",
+   "icon": "mdi:brightness-7",
+   "device": {
+    "identifiers": [
+     "voice_buttons"
+    ],
+    "name": "Voice Buttons",
+    "manufacturer": "Node-RED",
+    "model": "voice assistant curated commands"
+   }
+  }
+ },
+ {
+  "entity": "button.voice_simon_brighter",
+  "topic": "homeassistant/button/voice_buttons/voice_simon_brighter/config",
+  "payload": {
+   "unique_id": "voice_simon_brighter",
+   "object_id": "voice_simon_brighter",
+   "name": "Simon lights brighter",
+   "command_topic": "voice/button/simon_brighter",
+   "payload_press": "PRESS",
+   "icon": "mdi:brightness-7",
+   "device": {
+    "identifiers": [
+     "voice_buttons"
+    ],
+    "name": "Voice Buttons",
+    "manufacturer": "Node-RED",
+    "model": "voice assistant curated commands"
+   }
+  }
+ },
+ {
+  "entity": "button.voice_simon_too_hot",
+  "topic": "homeassistant/button/voice_buttons/voice_simon_too_hot/config",
+  "payload": {
+   "unique_id": "voice_simon_too_hot",
+   "object_id": "voice_simon_too_hot",
+   "name": "Simon too hot",
+   "command_topic": "voice/button/simon_too_hot",
+   "payload_press": "PRESS",
+   "icon": "mdi:thermometer-chevron-down",
+   "device": {
+    "identifiers": [
+     "voice_buttons"
+    ],
+    "name": "Voice Buttons",
+    "manufacturer": "Node-RED",
+    "model": "voice assistant curated commands"
+   }
+  }
+ },
+ {
+  "entity": "button.voice_simon_too_cold",
+  "topic": "homeassistant/button/voice_buttons/voice_simon_too_cold/config",
+  "payload": {
+   "unique_id": "voice_simon_too_cold",
+   "object_id": "voice_simon_too_cold",
+   "name": "Simon too cold",
+   "command_topic": "voice/button/simon_too_cold",
+   "payload_press": "PRESS",
+   "icon": "mdi:thermometer-chevron-up",
+   "device": {
+    "identifiers": [
+     "voice_buttons"
+    ],
+    "name": "Voice Buttons",
+    "manufacturer": "Node-RED",
+    "model": "voice assistant curated commands"
+   }
+  }
+ },
+ {
+  "entity": "button.voice_simon_hvac_cool",
+  "topic": "homeassistant/button/voice_buttons/voice_simon_hvac_cool/config",
+  "payload": {
+   "unique_id": "voice_simon_hvac_cool",
+   "object_id": "voice_simon_hvac_cool",
+   "name": "Simon AC on",
+   "command_topic": "voice/button/simon_hvac_cool",
+   "payload_press": "PRESS",
+   "icon": "mdi:snowflake",
+   "device": {
+    "identifiers": [
+     "voice_buttons"
+    ],
+    "name": "Voice Buttons",
+    "manufacturer": "Node-RED",
+    "model": "voice assistant curated commands"
+   }
+  }
+ },
+ {
+  "entity": "button.voice_simon_hvac_heat",
+  "topic": "homeassistant/button/voice_buttons/voice_simon_hvac_heat/config",
+  "payload": {
+   "unique_id": "voice_simon_hvac_heat",
+   "object_id": "voice_simon_hvac_heat",
+   "name": "Simon heat on",
+   "command_topic": "voice/button/simon_hvac_heat",
+   "payload_press": "PRESS",
+   "icon": "mdi:fire",
+   "device": {
+    "identifiers": [
+     "voice_buttons"
+    ],
+    "name": "Voice Buttons",
+    "manufacturer": "Node-RED",
+    "model": "voice assistant curated commands"
+   }
+  }
+ },
+ {
+  "entity": "button.voice_simon_hvac_off",
+  "topic": "homeassistant/button/voice_buttons/voice_simon_hvac_off/config",
+  "payload": {
+   "unique_id": "voice_simon_hvac_off",
+   "object_id": "voice_simon_hvac_off",
+   "name": "Simon mini split off",
+   "command_topic": "voice/button/simon_hvac_off",
+   "payload_press": "PRESS",
+   "icon": "mdi:hvac-off",
+   "device": {
+    "identifiers": [
+     "voice_buttons"
+    ],
+    "name": "Voice Buttons",
+    "manufacturer": "Node-RED",
+    "model": "voice assistant curated commands"
+   }
+  }
+ },
+ {
+  "entity": "button.voice_fr_fan_on",
+  "topic": "homeassistant/button/voice_buttons/voice_fr_fan_on/config",
+  "payload": {
+   "unique_id": "voice_fr_fan_on",
+   "object_id": "voice_fr_fan_on",
+   "name": "Family room fan on",
+   "command_topic": "voice/button/fr_fan_on",
+   "payload_press": "PRESS",
+   "icon": "mdi:fan",
+   "device": {
+    "identifiers": [
+     "voice_buttons"
+    ],
+    "name": "Voice Buttons",
+    "manufacturer": "Node-RED",
+    "model": "voice assistant curated commands"
+   }
+  }
+ },
+ {
+  "entity": "button.voice_fr_fan_off",
+  "topic": "homeassistant/button/voice_buttons/voice_fr_fan_off/config",
+  "payload": {
+   "unique_id": "voice_fr_fan_off",
+   "object_id": "voice_fr_fan_off",
+   "name": "Family room fan off",
+   "command_topic": "voice/button/fr_fan_off",
+   "payload_press": "PRESS",
+   "icon": "mdi:fan-off",
+   "device": {
+    "identifiers": [
+     "voice_buttons"
+    ],
+    "name": "Voice Buttons",
+    "manufacturer": "Node-RED",
+    "model": "voice assistant curated commands"
+   }
+  }
+ },
+ {
+  "entity": "button.voice_fr_fan_low",
+  "topic": "homeassistant/button/voice_buttons/voice_fr_fan_low/config",
+  "payload": {
+   "unique_id": "voice_fr_fan_low",
+   "object_id": "voice_fr_fan_low",
+   "name": "Family room fan low",
+   "command_topic": "voice/button/fr_fan_low",
+   "payload_press": "PRESS",
+   "icon": "mdi:fan-speed-1",
+   "device": {
+    "identifiers": [
+     "voice_buttons"
+    ],
+    "name": "Voice Buttons",
+    "manufacturer": "Node-RED",
+    "model": "voice assistant curated commands"
+   }
+  }
+ },
+ {
+  "entity": "button.voice_fr_fan_medium",
+  "topic": "homeassistant/button/voice_buttons/voice_fr_fan_medium/config",
+  "payload": {
+   "unique_id": "voice_fr_fan_medium",
+   "object_id": "voice_fr_fan_medium",
+   "name": "Family room fan medium",
+   "command_topic": "voice/button/fr_fan_medium",
+   "payload_press": "PRESS",
+   "icon": "mdi:fan-speed-2",
+   "device": {
+    "identifiers": [
+     "voice_buttons"
+    ],
+    "name": "Voice Buttons",
+    "manufacturer": "Node-RED",
+    "model": "voice assistant curated commands"
+   }
+  }
+ },
+ {
+  "entity": "button.voice_fr_fan_high",
+  "topic": "homeassistant/button/voice_buttons/voice_fr_fan_high/config",
+  "payload": {
+   "unique_id": "voice_fr_fan_high",
+   "object_id": "voice_fr_fan_high",
+   "name": "Family room fan high",
+   "command_topic": "voice/button/fr_fan_high",
+   "payload_press": "PRESS",
+   "icon": "mdi:fan-speed-3",
+   "device": {
+    "identifiers": [
+     "voice_buttons"
+    ],
+    "name": "Voice Buttons",
+    "manufacturer": "Node-RED",
+    "model": "voice assistant curated commands"
+   }
+  }
+ },
+ {
+  "entity": "button.voice_fr_cans_on",
+  "topic": "homeassistant/button/voice_buttons/voice_fr_cans_on/config",
+  "payload": {
+   "unique_id": "voice_fr_cans_on",
+   "object_id": "voice_fr_cans_on",
+   "name": "Family room cans on",
+   "command_topic": "voice/button/fr_cans_on",
+   "payload_press": "PRESS",
+   "icon": "mdi:lightbulb-group",
+   "device": {
+    "identifiers": [
+     "voice_buttons"
+    ],
+    "name": "Voice Buttons",
+    "manufacturer": "Node-RED",
+    "model": "voice assistant curated commands"
+   }
+  }
+ },
+ {
+  "entity": "button.voice_fr_cans_off",
+  "topic": "homeassistant/button/voice_buttons/voice_fr_cans_off/config",
+  "payload": {
+   "unique_id": "voice_fr_cans_off",
+   "object_id": "voice_fr_cans_off",
+   "name": "Family room cans off",
+   "command_topic": "voice/button/fr_cans_off",
+   "payload_press": "PRESS",
+   "icon": "mdi:lightbulb-group-off",
+   "device": {
+    "identifiers": [
+     "voice_buttons"
+    ],
+    "name": "Voice Buttons",
+    "manufacturer": "Node-RED",
+    "model": "voice assistant curated commands"
+   }
+  }
+ },
+ {
+  "entity": "button.voice_fr_cans_brighter",
+  "topic": "homeassistant/button/voice_buttons/voice_fr_cans_brighter/config",
+  "payload": {
+   "unique_id": "voice_fr_cans_brighter",
+   "object_id": "voice_fr_cans_brighter",
+   "name": "Family room cans brighter",
+   "command_topic": "voice/button/fr_cans_brighter",
+   "payload_press": "PRESS",
+   "icon": "mdi:brightness-7",
+   "device": {
+    "identifiers": [
+     "voice_buttons"
+    ],
+    "name": "Voice Buttons",
+    "manufacturer": "Node-RED",
+    "model": "voice assistant curated commands"
+   }
+  }
+ },
+ {
+  "entity": "sensor.powerwall_dynamic_reserve_decision",
+  "topic": "homeassistant/sensor/powerwall_dynamic_reserve/decision/config",
+  "payload": {
+   "unique_id": "powerwall_dynamic_reserve_decision",
+   "default_entity_id": "sensor.powerwall_dynamic_reserve_decision",
+   "name": "Powerwall Dynamic Reserve Decision",
+   "state_topic": "homeassistant/sensor/powerwall_dynamic_reserve/decision/state",
+   "value_template": "{{ value_json.decision }}",
+   "json_attributes_topic": "homeassistant/sensor/powerwall_dynamic_reserve/decision/state",
+   "icon": "mdi:home-battery-outline",
+   "device": {
+    "identifiers": [
+     "powerwall_dynamic_reserve"
+    ],
+    "name": "Powerwall Dynamic Reserve",
+    "manufacturer": "Node-RED"
+   }
+  }
+ },
+ {
+  "entity": "sensor.weather_station_extra_temperature_sensor_1",
+  "topic": "homeassistant/sensor/weatherstation/temp1f/config",
+  "payload": {
+   "unique_id": "weather_station_temp1f",
+   "device": {
+    "identifiers": [
+     "weather_station_ambient"
+    ],
+    "name": "Weather Station"
+   },
+   "name": "Extra Temperature Sensor 1",
+   "state_topic": "homeassistant/sensor/weatherstation/temp1f/state",
+   "unit_of_measurement": "°F",
+   "value_template": "{{ value_json.temp1f }}",
+   "icon": "mdi:thermometer",
+   "json_attributes_topic": "homeassistant/sensor/weatherstation/temp1f/state",
+   "device_class": "temperature",
+   "state_class": "measurement"
+  }
+ },
+ {
+  "entity": "sensor.weather_station_extra_humidity_sensor_1",
+  "topic": "homeassistant/sensor/weatherstation/humidity1/config",
+  "payload": {
+   "unique_id": "weather_station_humidity1",
+   "device": {
+    "identifiers": [
+     "weather_station_ambient"
+    ],
+    "name": "Weather Station"
+   },
+   "name": "Extra Humidity Sensor 1",
+   "state_topic": "homeassistant/sensor/weatherstation/humidity1/state",
+   "unit_of_measurement": "%",
+   "value_template": "{{ value_json.humidity1 }}",
+   "icon": "mdi:water-percent",
+   "json_attributes_topic": "homeassistant/sensor/weatherstation/humidity1/state",
+   "device_class": "humidity",
+   "state_class": "measurement"
+  }
+ },
+ {
+  "entity": "sensor.weather_station_extra_temperature_sensor_3",
+  "topic": "homeassistant/sensor/weatherstation/temp3f/config",
+  "payload": {
+   "unique_id": "weather_station_temp3f",
+   "device": {
+    "identifiers": [
+     "weather_station_ambient"
+    ],
+    "name": "Weather Station"
+   },
+   "name": "Extra Temperature Sensor 3",
+   "state_topic": "homeassistant/sensor/weatherstation/temp3f/state",
+   "unit_of_measurement": "°F",
+   "value_template": "{{ value_json.temp3f }}",
+   "icon": "mdi:thermometer",
+   "json_attributes_topic": "homeassistant/sensor/weatherstation/temp3f/state",
+   "device_class": "temperature",
+   "state_class": "measurement"
+  }
+ },
+ {
+  "entity": "sensor.weather_station_extra_temperature_sensor_4",
+  "topic": "homeassistant/sensor/weatherstation/temp4f/config",
+  "payload": {
+   "unique_id": "weather_station_temp4f",
+   "device": {
+    "identifiers": [
+     "weather_station_ambient"
+    ],
+    "name": "Weather Station"
+   },
+   "name": "Extra Temperature Sensor 4",
+   "state_topic": "homeassistant/sensor/weatherstation/temp4f/state",
+   "unit_of_measurement": "°F",
+   "value_template": "{{ value_json.temp4f }}",
+   "icon": "mdi:thermometer",
+   "json_attributes_topic": "homeassistant/sensor/weatherstation/temp4f/state",
+   "device_class": "temperature",
+   "state_class": "measurement"
+  }
+ },
+ {
+  "entity": "sensor.weather_station_extra_humidity_sensor_4",
+  "topic": "homeassistant/sensor/weatherstation/humidity4/config",
+  "payload": {
+   "unique_id": "weather_station_humidity4",
+   "device": {
+    "identifiers": [
+     "weather_station_ambient"
+    ],
+    "name": "Weather Station"
+   },
+   "name": "Extra Humidity Sensor 4",
+   "state_topic": "homeassistant/sensor/weatherstation/humidity4/state",
+   "unit_of_measurement": "%",
+   "value_template": "{{ value_json.humidity4 }}",
+   "icon": "mdi:water-percent",
+   "json_attributes_topic": "homeassistant/sensor/weatherstation/humidity4/state",
+   "device_class": "humidity",
+   "state_class": "measurement"
+  }
+ },
+ {
+  "entity": "sensor.weather_station_extra_temperature_sensor_5",
+  "topic": "homeassistant/sensor/weatherstation/temp5f/config",
+  "payload": {
+   "unique_id": "weather_station_temp5f",
+   "device": {
+    "identifiers": [
+     "weather_station_ambient"
+    ],
+    "name": "Weather Station"
+   },
+   "name": "Extra Temperature Sensor 5",
+   "state_topic": "homeassistant/sensor/weatherstation/temp5f/state",
+   "unit_of_measurement": "°F",
+   "value_template": "{{ value_json.temp5f }}",
+   "icon": "mdi:thermometer",
+   "json_attributes_topic": "homeassistant/sensor/weatherstation/temp5f/state",
+   "device_class": "temperature",
+   "state_class": "measurement"
+  }
+ },
+ {
+  "entity": "sensor.weather_station_extra_temperature_sensor_7",
+  "topic": "homeassistant/sensor/weatherstation/temp7f/config",
+  "payload": {
+   "unique_id": "weather_station_temp7f",
+   "device": {
+    "identifiers": [
+     "weather_station_ambient"
+    ],
+    "name": "Weather Station"
+   },
+   "name": "Extra Temperature Sensor 7",
+   "state_topic": "homeassistant/sensor/weatherstation/temp7f/state",
+   "unit_of_measurement": "°F",
+   "value_template": "{{ value_json.temp7f }}",
+   "icon": "mdi:thermometer",
+   "json_attributes_topic": "homeassistant/sensor/weatherstation/temp7f/state",
+   "device_class": "temperature",
+   "state_class": "measurement"
+  }
+ },
+ {
+  "entity": "sensor.weather_station_extra_humidity_sensor_7",
+  "topic": "homeassistant/sensor/weatherstation/humidity7/config",
+  "payload": {
+   "unique_id": "weather_station_humidity7",
+   "device": {
+    "identifiers": [
+     "weather_station_ambient"
+    ],
+    "name": "Weather Station"
+   },
+   "name": "Extra Humidity Sensor 7",
+   "state_topic": "homeassistant/sensor/weatherstation/humidity7/state",
+   "unit_of_measurement": "%",
+   "value_template": "{{ value_json.humidity7 }}",
+   "icon": "mdi:water-percent",
+   "json_attributes_topic": "homeassistant/sensor/weatherstation/humidity7/state",
+   "device_class": "humidity",
+   "state_class": "measurement"
+  }
+ },
+ {
+  "entity": "sensor.weather_station_co2_humidity",
+  "topic": "homeassistant/sensor/weatherstation/humi_co2/config",
+  "payload": {
+   "unique_id": "weather_station_humi_co2",
+   "device": {
+    "identifiers": [
+     "weather_station_ambient"
+    ],
+    "name": "Weather Station"
+   },
+   "name": "CO2 Humidity",
+   "state_topic": "homeassistant/sensor/weatherstation/humi_co2/state",
+   "unit_of_measurement": "%",
+   "value_template": "{{ value_json.humi_co2 }}",
+   "icon": "mdi:water-percent",
+   "json_attributes_topic": "homeassistant/sensor/weatherstation/humi_co2/state",
+   "device_class": "humidity",
+   "state_class": "measurement"
+  }
+ },
+ {
+  "entity": "sensor.weather_station_pm2_5_co2_area",
+  "topic": "homeassistant/sensor/weatherstation/pm25_co2/config",
+  "payload": {
+   "unique_id": "weather_station_pm25_co2",
+   "device": {
+    "identifiers": [
+     "weather_station_ambient"
+    ],
+    "name": "Weather Station"
+   },
+   "name": "PM2.5 CO2 Area",
+   "state_topic": "homeassistant/sensor/weatherstation/pm25_co2/state",
+   "unit_of_measurement": "µg/m³",
+   "value_template": "{{ value_json.pm25_co2 }}",
+   "icon": "mdi:air-filter",
+   "json_attributes_topic": "homeassistant/sensor/weatherstation/pm25_co2/state",
+   "device_class": "pm25",
+   "state_class": "measurement"
+  }
+ },
+ {
+  "entity": "sensor.weather_station_pm10_co2_area",
+  "topic": "homeassistant/sensor/weatherstation/pm10_co2/config",
+  "payload": {
+   "unique_id": "weather_station_pm10_co2",
+   "device": {
+    "identifiers": [
+     "weather_station_ambient"
+    ],
+    "name": "Weather Station"
+   },
+   "name": "PM10 CO2 Area",
+   "state_topic": "homeassistant/sensor/weatherstation/pm10_co2/state",
+   "unit_of_measurement": "µg/m³",
+   "value_template": "{{ value_json.pm10_co2 }}",
+   "icon": "mdi:air-filter",
+   "json_attributes_topic": "homeassistant/sensor/weatherstation/pm10_co2/state",
+   "device_class": "pm10",
+   "state_class": "measurement"
+  }
+ },
+ {
+  "entity": "sensor.weather_station_co2_levels",
+  "topic": "homeassistant/sensor/weatherstation/co2/config",
+  "payload": {
+   "unique_id": "weather_station_co2",
+   "device": {
+    "identifiers": [
+     "weather_station_ambient"
+    ],
+    "name": "Weather Station"
+   },
+   "name": "CO2 Levels",
+   "state_topic": "homeassistant/sensor/weatherstation/co2/state",
+   "unit_of_measurement": "ppm",
+   "value_template": "{{ value_json.co2 }}",
+   "icon": "mdi:molecule-co2",
+   "json_attributes_topic": "homeassistant/sensor/weatherstation/co2/state",
+   "device_class": "carbon_dioxide",
+   "state_class": "measurement"
+  }
+ },
+ {
+  "entity": "sensor.weather_station_temperature_from_co2",
+  "topic": "homeassistant/sensor/weatherstation/temperature_co2/config",
+  "payload": {
+   "unique_id": "weather_station_temperature_co2",
+   "device": {
+    "identifiers": [
+     "weather_station_ambient"
+    ],
+    "name": "Weather Station"
+   },
+   "name": "Temperature from CO2",
+   "state_topic": "homeassistant/sensor/weatherstation/temperature_co2/state",
+   "unit_of_measurement": "°F",
+   "value_template": "{{ value_json.tf_co2 }}",
+   "icon": "mdi:thermometer",
+   "json_attributes_topic": "homeassistant/sensor/weatherstation/temperature_co2/state",
+   "device_class": "temperature",
+   "state_class": "measurement"
+  }
+ },
+ {
+  "entity": "sensor.weather_station_humidity_from_co2",
+  "topic": "homeassistant/sensor/weatherstation/humidity_co2/config",
+  "payload": {
+   "unique_id": "weather_station_humidity_co2",
+   "device": {
+    "identifiers": [
+     "weather_station_ambient"
+    ],
+    "name": "Weather Station"
+   },
+   "name": "Humidity from CO2",
+   "state_topic": "homeassistant/sensor/weatherstation/humidity_co2/state",
+   "unit_of_measurement": "%",
+   "value_template": "{{ value_json.humi_co2 }}",
+   "icon": "mdi:water-percent",
+   "json_attributes_topic": "homeassistant/sensor/weatherstation/humidity_co2/state",
+   "device_class": "humidity",
+   "state_class": "measurement"
+  }
+ },
+ {
+  "entity": "sensor.weather_station_pm2_5_2",
+  "topic": "homeassistant/sensor/weatherstation/pm25_ch1/config",
+  "payload": {
+   "unique_id": "weather_station_ambient_pm25_ch1",
+   "device": {
+    "identifiers": [
+     "weather_station_ambient"
+    ],
+    "name": "Weather Station"
+   },
+   "name": "PM2.5",
+   "state_topic": "homeassistant/sensor/weatherstation/pm25_ch1/state",
+   "unit_of_measurement": "AQI",
+   "value_template": "{{ value_json.value }}",
+   "icon": "mdi:air-filter",
+   "json_attributes_topic": "homeassistant/sensor/weatherstation/pm25_ch1/state"
+  }
+ },
+ {
+  "entity": "sensor.weather_station_indoor_temperature",
+  "topic": "homeassistant/sensor/weatherstation/tempinf/config",
+  "payload": {
+   "unique_id": "weather_station_tempinf",
+   "device": {
+    "identifiers": [
+     "weather_station_ambient"
+    ],
+    "name": "Weather Station"
+   },
+   "name": "Indoor Temperature",
+   "state_topic": "homeassistant/sensor/weatherstation/tempinf/state",
+   "unit_of_measurement": "°F",
+   "value_template": "{{ value_json.tempinf }}",
+   "icon": "mdi:thermometer",
+   "json_attributes_topic": "homeassistant/sensor/weatherstation/tempinf/state",
+   "device_class": "temperature",
+   "state_class": "measurement"
+  }
+ },
+ {
+  "entity": "sensor.weather_station_indoor_humidity",
+  "topic": "homeassistant/sensor/weatherstation/humidityin/config",
+  "payload": {
+   "unique_id": "weather_station_humidityin",
+   "device": {
+    "identifiers": [
+     "weather_station_ambient"
+    ],
+    "name": "Weather Station"
+   },
+   "name": "Indoor Humidity",
+   "state_topic": "homeassistant/sensor/weatherstation/humidityin/state",
+   "unit_of_measurement": "%",
+   "value_template": "{{ value_json.humidityin }}",
+   "icon": "mdi:water-percent",
+   "json_attributes_topic": "homeassistant/sensor/weatherstation/humidityin/state",
+   "device_class": "humidity",
+   "state_class": "measurement"
+  }
+ },
+ {
+  "entity": "sensor.weather_station_relative_barometric_pressure",
+  "topic": "homeassistant/sensor/weatherstation/baromrelin/config",
+  "payload": {
+   "unique_id": "weather_station_baromrelin",
+   "device": {
+    "identifiers": [
+     "weather_station_ambient"
+    ],
+    "name": "Weather Station"
+   },
+   "name": "Relative Barometric Pressure",
+   "state_topic": "homeassistant/sensor/weatherstation/baromrelin/state",
+   "unit_of_measurement": "inHg",
+   "value_template": "{{ value_json.baromrelin }}",
+   "icon": "mdi:gauge",
+   "json_attributes_topic": "homeassistant/sensor/weatherstation/baromrelin/state",
+   "device_class": "pressure",
+   "state_class": "measurement"
+  }
+ },
+ {
+  "entity": "sensor.weather_station_outdoor_temperature",
+  "topic": "homeassistant/sensor/weatherstation/tempf/config",
+  "payload": {
+   "unique_id": "weather_station_tempf",
+   "device": {
+    "identifiers": [
+     "weather_station_ambient"
+    ],
+    "name": "Weather Station"
+   },
+   "name": "Outdoor Temperature",
+   "state_topic": "homeassistant/sensor/weatherstation/tempf/state",
+   "unit_of_measurement": "°F",
+   "value_template": "{{ value_json.tempf }}",
+   "icon": "mdi:thermometer",
+   "json_attributes_topic": "homeassistant/sensor/weatherstation/tempf/state",
+   "device_class": "temperature",
+   "state_class": "measurement"
+  }
+ },
+ {
+  "entity": "sensor.weather_station_outdoor_humidity",
+  "topic": "homeassistant/sensor/weatherstation/humidity/config",
+  "payload": {
+   "unique_id": "weather_station_humidity",
+   "device": {
+    "identifiers": [
+     "weather_station_ambient"
+    ],
+    "name": "Weather Station"
+   },
+   "name": "Outdoor Humidity",
+   "state_topic": "homeassistant/sensor/weatherstation/humidity/state",
+   "unit_of_measurement": "%",
+   "value_template": "{{ value_json.humidity }}",
+   "icon": "mdi:water-percent",
+   "json_attributes_topic": "homeassistant/sensor/weatherstation/humidity/state",
+   "device_class": "humidity",
+   "state_class": "measurement"
+  }
+ },
+ {
+  "entity": "sensor.weather_station_wind_direction",
+  "topic": "homeassistant/sensor/weatherstation/winddir/config",
+  "payload": {
+   "unique_id": "weather_station_winddir",
+   "device": {
+    "identifiers": [
+     "weather_station_ambient"
+    ],
+    "name": "Weather Station"
+   },
+   "name": "Wind Direction",
+   "state_topic": "homeassistant/sensor/weatherstation/winddir/state",
+   "unit_of_measurement": "degrees",
+   "value_template": "{{ value_json.winddir }}",
+   "icon": "mdi:compass-outline",
+   "json_attributes_topic": "homeassistant/sensor/weatherstation/winddir/state",
+   "state_class": "measurement"
+  }
+ },
+ {
+  "entity": "sensor.weather_station_wind_speed",
+  "topic": "homeassistant/sensor/weatherstation/windspeedmph/config",
+  "payload": {
+   "unique_id": "weather_station_windspeedmph",
+   "device": {
+    "identifiers": [
+     "weather_station_ambient"
+    ],
+    "name": "Weather Station"
+   },
+   "name": "Wind Speed",
+   "state_topic": "homeassistant/sensor/weatherstation/windspeedmph/state",
+   "unit_of_measurement": "mph",
+   "value_template": "{{ value_json.windspeedmph }}",
+   "icon": "mdi:weather-windy",
+   "json_attributes_topic": "homeassistant/sensor/weatherstation/windspeedmph/state",
+   "device_class": "wind_speed",
+   "state_class": "measurement"
+  }
+ },
+ {
+  "entity": "sensor.weather_station_wind_gust",
+  "topic": "homeassistant/sensor/weatherstation/windgustmph/config",
+  "payload": {
+   "unique_id": "weather_station_windgustmph",
+   "device": {
+    "identifiers": [
+     "weather_station_ambient"
+    ],
+    "name": "Weather Station"
+   },
+   "name": "Wind Gust",
+   "state_topic": "homeassistant/sensor/weatherstation/windgustmph/state",
+   "unit_of_measurement": "mph",
+   "value_template": "{{ value_json.windgustmph }}",
+   "icon": "mdi:weather-windy-variant",
+   "json_attributes_topic": "homeassistant/sensor/weatherstation/windgustmph/state",
+   "device_class": "wind_speed",
+   "state_class": "measurement"
+  }
+ },
+ {
+  "entity": "sensor.weather_station_solar_radiation",
+  "topic": "homeassistant/sensor/weatherstation/solarradiation/config",
+  "payload": {
+   "unique_id": "weather_station_solarradiation",
+   "device": {
+    "identifiers": [
+     "weather_station_ambient"
+    ],
+    "name": "Weather Station"
+   },
+   "name": "Solar Radiation",
+   "state_topic": "homeassistant/sensor/weatherstation/solarradiation/state",
+   "unit_of_measurement": "W/m²",
+   "value_template": "{{ value_json.solarradiation }}",
+   "icon": "mdi:solar-power",
+   "json_attributes_topic": "homeassistant/sensor/weatherstation/solarradiation/state",
+   "device_class": "irradiance",
+   "state_class": "measurement"
+  }
+ },
+ {
+  "entity": "sensor.weather_station_uv_index",
+  "topic": "homeassistant/sensor/weatherstation/uv/config",
+  "payload": {
+   "unique_id": "weather_station_uv",
+   "device": {
+    "identifiers": [
+     "weather_station_ambient"
+    ],
+    "name": "Weather Station"
+   },
+   "name": "UV Index",
+   "state_topic": "homeassistant/sensor/weatherstation/uv/state",
+   "unit_of_measurement": "index",
+   "value_template": "{{ value_json.uv }}",
+   "icon": "mdi:weather-sunny-alert",
+   "json_attributes_topic": "homeassistant/sensor/weatherstation/uv/state",
+   "state_class": "measurement"
+  }
+ },
+ {
+  "entity": "sensor.weather_station_event_rain",
+  "topic": "homeassistant/sensor/weatherstation/eventrainin/config",
+  "payload": {
+   "unique_id": "weather_station_eventrainin",
+   "device": {
+    "identifiers": [
+     "weather_station_ambient"
+    ],
+    "name": "Weather Station"
+   },
+   "name": "Event Rain",
+   "state_topic": "homeassistant/sensor/weatherstation/eventrainin/state",
+   "unit_of_measurement": "in",
+   "value_template": "{{ value_json.eventrainin }}",
+   "icon": "mdi:weather-rainy",
+   "json_attributes_topic": "homeassistant/sensor/weatherstation/eventrainin/state"
+  }
+ },
+ {
+  "entity": "sensor.weather_station_hourly_rainfall",
+  "topic": "homeassistant/sensor/weatherstation/hourlyrainin/config",
+  "payload": {
+   "unique_id": "weather_station_hourlyrainin",
+   "device": {
+    "identifiers": [
+     "weather_station_ambient"
+    ],
+    "name": "Weather Station"
+   },
+   "name": "Hourly Rainfall",
+   "state_topic": "homeassistant/sensor/weatherstation/hourlyrainin/state",
+   "unit_of_measurement": "in",
+   "value_template": "{{ value_json.hourlyrainin }}",
+   "icon": "mdi:weather-rainy",
+   "json_attributes_topic": "homeassistant/sensor/weatherstation/hourlyrainin/state"
+  }
+ },
+ {
+  "entity": "sensor.weather_station_daily_rainfall",
+  "topic": "homeassistant/sensor/weatherstation/dailyrainin/config",
+  "payload": {
+   "unique_id": "weather_station_dailyrainin",
+   "device": {
+    "identifiers": [
+     "weather_station_ambient"
+    ],
+    "name": "Weather Station"
+   },
+   "name": "Daily Rainfall",
+   "state_topic": "homeassistant/sensor/weatherstation/dailyrainin/state",
+   "unit_of_measurement": "in",
+   "value_template": "{{ value_json.dailyrainin }}",
+   "icon": "mdi:weather-rainy",
+   "json_attributes_topic": "homeassistant/sensor/weatherstation/dailyrainin/state"
+  }
+ },
+ {
+  "entity": "sensor.modely_modely_max_charge_current_request",
+  "topic": "homeassistant/sensor/modely/modely_charge_current_max/config",
+  "payload": {
+   "unique_id": "modely_charge_current_max",
+   "device": {
+    "identifiers": [
+     "modely"
+    ],
+    "name": "Modely"
+   },
+   "name": "Modely Max Charge Current Request",
+   "state_topic": "homeassistant/sensor/modely/modely_charge_current_max/state",
+   "unit_of_measurement": "A",
+   "value_template": "{{ value }}",
+   "icon": "mdi:battery-charging-high",
+   "json_attributes_topic": "homeassistant/sensor/modely/modely_charge_current_max/state"
+  }
+ },
+ {
+  "entity": "sensor.modely_speed",
+  "topic": "homeassistant/sensor/modely/modely_speed/config",
+  "payload": {
+   "unique_id": "modely_speed",
+   "device": {
+    "identifiers": [
+     "modely"
+    ],
+    "name": "Modely"
+   },
+   "name": "Speed",
+   "state_topic": "homeassistant/sensor/modely/modely_speed/state",
+   "unit_of_measurement": "mph",
+   "value_template": "{{ value }}",
+   "icon": "mdi:speedometer",
+   "json_attributes_topic": "homeassistant/sensor/modely/modely_speed/state"
+  }
+ },
+ {
+  "entity": "sensor.modely_modely_plugged_in",
+  "topic": "homeassistant/sensor/modely/modely_plugged_in/config",
+  "payload": {
+   "unique_id": "modely_plugged_in",
+   "device": {
+    "identifiers": [
+     "modely"
+    ],
+    "name": "Modely"
+   },
+   "name": "Modely Plugged In",
+   "state_topic": "homeassistant/sensor/modely/modely_plugged_in/state",
+   "unit_of_measurement": "",
+   "value_template": "{{ value }}",
+   "icon": "mdi:power-plug",
+   "json_attributes_topic": "homeassistant/sensor/modely/modely_plugged_in/state",
+   "device_class": "enum"
+  }
+ },
+ {
+  "entity": "sensor.modely_time_to_full_charge",
+  "topic": "homeassistant/sensor/modely/modely_time_to_full_charge/config",
+  "payload": {
+   "unique_id": "modely_time_to_full_charge",
+   "device": {
+    "identifiers": [
+     "modely"
+    ],
+    "name": "Modely"
+   },
+   "name": "Time to Full Charge",
+   "state_topic": "homeassistant/sensor/modely/modely_time_to_full_charge/state",
+   "unit_of_measurement": "hours",
+   "value_template": "{{ value }}",
+   "icon": "mdi:timer-sand",
+   "json_attributes_topic": "homeassistant/sensor/modely/modely_time_to_full_charge/state"
+  }
+ },
+ {
+  "entity": "sensor.modely_actual_charger_current",
+  "topic": "homeassistant/sensor/modely/modely_charger_actual_current/config",
+  "payload": {
+   "unique_id": "modely_charger_actual_current",
+   "device": {
+    "identifiers": [
+     "modely"
+    ],
+    "name": "Modely"
+   },
+   "name": "Actual Charger Current",
+   "state_topic": "homeassistant/sensor/modely/modely_charger_actual_current/state",
+   "unit_of_measurement": "A",
+   "value_template": "{{ value }}",
+   "icon": "mdi:current-ac",
+   "json_attributes_topic": "homeassistant/sensor/modely/modely_charger_actual_current/state"
+  }
+ },
+ {
+  "entity": "sensor.modely_modely_tire_pressure_fr",
+  "topic": "homeassistant/sensor/modely/modely_tpms_pressure_fr/config",
+  "payload": {
+   "unique_id": "modely_tpms_pressure_fr",
+   "device": {
+    "identifiers": [
+     "modely"
+    ],
+    "name": "Modely"
+   },
+   "name": "Modely Tire Pressure FR",
+   "state_topic": "homeassistant/sensor/modely/modely_tpms_pressure_fr/state",
+   "unit_of_measurement": "psi",
+   "value_template": "{{ value }}",
+   "icon": "mdi:car-tire-alert",
+   "json_attributes_topic": "homeassistant/sensor/modely/modely_tpms_pressure_fr/state"
+  }
+ },
+ {
+  "entity": "sensor.modely_modely_tire_pressure_fl",
+  "topic": "homeassistant/sensor/modely/modely_tpms_pressure_fl/config",
+  "payload": {
+   "unique_id": "modely_tpms_pressure_fl",
+   "device": {
+    "identifiers": [
+     "modely"
+    ],
+    "name": "Modely"
+   },
+   "name": "Modely Tire Pressure FL",
+   "state_topic": "homeassistant/sensor/modely/modely_tpms_pressure_fl/state",
+   "unit_of_measurement": "psi",
+   "value_template": "{{ value }}",
+   "icon": "mdi:car-tire-alert",
+   "json_attributes_topic": "homeassistant/sensor/modely/modely_tpms_pressure_fl/state"
+  }
+ },
+ {
+  "entity": "sensor.modely_modely_tire_pressure_rl",
+  "topic": "homeassistant/sensor/modely/modely_tpms_pressure_rl/config",
+  "payload": {
+   "unique_id": "modely_tpms_pressure_rl",
+   "device": {
+    "identifiers": [
+     "modely"
+    ],
+    "name": "Modely"
+   },
+   "name": "Modely Tire Pressure RL",
+   "state_topic": "homeassistant/sensor/modely/modely_tpms_pressure_rl/state",
+   "unit_of_measurement": "psi",
+   "value_template": "{{ value }}",
+   "icon": "mdi:car-tire-alert",
+   "json_attributes_topic": "homeassistant/sensor/modely/modely_tpms_pressure_rl/state"
+  }
+ },
+ {
+  "entity": "sensor.modely_modely_tire_pressure_rr",
+  "topic": "homeassistant/sensor/modely/modely_tpms_pressure_rr/config",
+  "payload": {
+   "unique_id": "modely_tpms_pressure_rr",
+   "device": {
+    "identifiers": [
+     "modely"
+    ],
+    "name": "Modely"
+   },
+   "name": "Modely Tire Pressure RR",
+   "state_topic": "homeassistant/sensor/modely/modely_tpms_pressure_rr/state",
+   "unit_of_measurement": "psi",
+   "value_template": "{{ value }}",
+   "icon": "mdi:car-tire-alert",
+   "json_attributes_topic": "homeassistant/sensor/modely/modely_tpms_pressure_rr/state"
+  }
+ },
+ {
+  "entity": "sensor.model3_model3_max_charge_current_request",
+  "topic": "homeassistant/sensor/model3/model3_charge_current_max/config",
+  "payload": {
+   "unique_id": "model3_charge_current_max",
+   "device": {
+    "identifiers": [
+     "model3"
+    ],
+    "name": "Model3"
+   },
+   "name": "Model3 Max Charge Current Request",
+   "state_topic": "homeassistant/sensor/model3/model3_charge_current_max/state",
+   "unit_of_measurement": "A",
+   "value_template": "{{ value }}",
+   "icon": "mdi:battery-charging-high",
+   "json_attributes_topic": "homeassistant/sensor/model3/model3_charge_current_max/state"
+  }
+ },
+ {
+  "entity": "sensor.model3_speed",
+  "topic": "homeassistant/sensor/model3/model3_speed/config",
+  "payload": {
+   "unique_id": "model3_speed",
+   "device": {
+    "identifiers": [
+     "model3"
+    ],
+    "name": "Model3"
+   },
+   "name": "Speed",
+   "state_topic": "homeassistant/sensor/model3/model3_speed/state",
+   "unit_of_measurement": "mph",
+   "value_template": "{{ value }}",
+   "icon": "mdi:speedometer",
+   "json_attributes_topic": "homeassistant/sensor/model3/model3_speed/state"
+  }
+ },
+ {
+  "entity": "sensor.model3_model3_plugged_in",
+  "topic": "homeassistant/sensor/model3/model3_plugged_in/config",
+  "payload": {
+   "unique_id": "model3_plugged_in",
+   "device": {
+    "identifiers": [
+     "model3"
+    ],
+    "name": "Model3"
+   },
+   "name": "Model3 Plugged In",
+   "state_topic": "homeassistant/sensor/model3/model3_plugged_in/state",
+   "unit_of_measurement": "",
+   "value_template": "{{ value }}",
+   "icon": "mdi:power-plug",
+   "json_attributes_topic": "homeassistant/sensor/model3/model3_plugged_in/state",
+   "device_class": "enum"
+  }
+ },
+ {
+  "entity": "sensor.model3_time_to_full_charge",
+  "topic": "homeassistant/sensor/model3/model3_time_to_full_charge/config",
+  "payload": {
+   "unique_id": "model3_time_to_full_charge",
+   "device": {
+    "identifiers": [
+     "model3"
+    ],
+    "name": "Model3"
+   },
+   "name": "Time to Full Charge",
+   "state_topic": "homeassistant/sensor/model3/model3_time_to_full_charge/state",
+   "unit_of_measurement": "hours",
+   "value_template": "{{ value }}",
+   "icon": "mdi:timer-sand",
+   "json_attributes_topic": "homeassistant/sensor/model3/model3_time_to_full_charge/state"
+  }
+ },
+ {
+  "entity": "sensor.model3_actual_charger_current",
+  "topic": "homeassistant/sensor/model3/model3_charger_actual_current/config",
+  "payload": {
+   "unique_id": "model3_charger_actual_current",
+   "device": {
+    "identifiers": [
+     "model3"
+    ],
+    "name": "Model3"
+   },
+   "name": "Actual Charger Current",
+   "state_topic": "homeassistant/sensor/model3/model3_charger_actual_current/state",
+   "unit_of_measurement": "A",
+   "value_template": "{{ value }}",
+   "icon": "mdi:current-ac",
+   "json_attributes_topic": "homeassistant/sensor/model3/model3_charger_actual_current/state"
+  }
+ },
+ {
+  "entity": "sensor.model3_model3_tire_pressure_fr",
+  "topic": "homeassistant/sensor/model3/model3_tpms_pressure_fr/config",
+  "payload": {
+   "unique_id": "model3_tpms_pressure_fr",
+   "device": {
+    "identifiers": [
+     "model3"
+    ],
+    "name": "Model3"
+   },
+   "name": "Model3 Tire Pressure FR",
+   "state_topic": "homeassistant/sensor/model3/model3_tpms_pressure_fr/state",
+   "unit_of_measurement": "psi",
+   "value_template": "{{ value }}",
+   "icon": "mdi:car-tire-alert",
+   "json_attributes_topic": "homeassistant/sensor/model3/model3_tpms_pressure_fr/state"
+  }
+ },
+ {
+  "entity": "sensor.model3_model3_tire_pressure_fl",
+  "topic": "homeassistant/sensor/model3/model3_tpms_pressure_fl/config",
+  "payload": {
+   "unique_id": "model3_tpms_pressure_fl",
+   "device": {
+    "identifiers": [
+     "model3"
+    ],
+    "name": "Model3"
+   },
+   "name": "Model3 Tire Pressure FL",
+   "state_topic": "homeassistant/sensor/model3/model3_tpms_pressure_fl/state",
+   "unit_of_measurement": "psi",
+   "value_template": "{{ value }}",
+   "icon": "mdi:car-tire-alert",
+   "json_attributes_topic": "homeassistant/sensor/model3/model3_tpms_pressure_fl/state"
+  }
+ },
+ {
+  "entity": "sensor.model3_model3_tire_pressure_rl",
+  "topic": "homeassistant/sensor/model3/model3_tpms_pressure_rl/config",
+  "payload": {
+   "unique_id": "model3_tpms_pressure_rl",
+   "device": {
+    "identifiers": [
+     "model3"
+    ],
+    "name": "Model3"
+   },
+   "name": "Model3 Tire Pressure RL",
+   "state_topic": "homeassistant/sensor/model3/model3_tpms_pressure_rl/state",
+   "unit_of_measurement": "psi",
+   "value_template": "{{ value }}",
+   "icon": "mdi:car-tire-alert",
+   "json_attributes_topic": "homeassistant/sensor/model3/model3_tpms_pressure_rl/state"
+  }
+ },
+ {
+  "entity": "sensor.model3_model3_tire_pressure_rr",
+  "topic": "homeassistant/sensor/model3/model3_tpms_pressure_rr/config",
+  "payload": {
+   "unique_id": "model3_tpms_pressure_rr",
+   "device": {
+    "identifiers": [
+     "model3"
+    ],
+    "name": "Model3"
+   },
+   "name": "Model3 Tire Pressure RR",
+   "state_topic": "homeassistant/sensor/model3/model3_tpms_pressure_rr/state",
+   "unit_of_measurement": "psi",
+   "value_template": "{{ value }}",
+   "icon": "mdi:car-tire-alert",
+   "json_attributes_topic": "homeassistant/sensor/model3/model3_tpms_pressure_rr/state"
+  }
+ },
+ {
+  "entity": "sensor.dashboard_energy_calculations_effective_home_usage",
+  "topic": "homeassistant/sensor/dashboard_energy/effective_home_usage/config",
+  "payload": {
+   "name": "Effective Home Usage",
+   "unique_id": "dashboard_energy_effective_home_usage",
+   "state_topic": "homeassistant/sensor/dashboard_energy/effective_home_usage/state",
+   "value_template": "{{ value_json.effective_home_usage_w }}",
+   "json_attributes_topic": "homeassistant/sensor/dashboard_energy/effective_home_usage/state",
+   "unit_of_measurement": "W",
+   "device_class": "power",
+   "state_class": "measurement",
+   "icon": "mdi:home-lightning-bolt",
+   "expire_after": 120,
+   "device": {
+    "identifiers": [
+     "dashboard_energy"
+    ],
+    "name": "Dashboard Energy Calculations",
+    "manufacturer": "Node-RED"
+   }
+  }
+ },
+ {
+  "entity": "sensor.emporia_vue3_home_power_live",
+  "topic": "homeassistant/sensor/vue3_phase2/home_power_live/config",
+  "payload": {
+   "name": "Home Power Live",
+   "unique_id": "vue3_phase2_home_power_live",
+   "default_entity_id": "sensor.emporia_vue3_home_power_live",
+   "state_topic": "homeassistant/sensor/vue3_phase2/home_power_live/state",
+   "unit_of_measurement": "W",
+   "device_class": "power",
+   "state_class": "measurement",
+   "expire_after": 45,
+   "device": {
+    "identifiers": [
+     "vue3_phase2"
+    ],
+    "name": "Emporia Vue3"
+   }
+  }
+ },
+ {
+  "entity": "sensor.utah_daq_ozone_nearby_ppb",
+  "topic": "homeassistant/sensor/utah_daq_ozone/nearby_ppb/config",
+  "payload": {
+   "unique_id": "utah_daq_ozone_nearby_ppb",
+   "default_entity_id": "sensor.utah_daq_ozone_nearby_ppb",
+   "device": {
+    "identifiers": [
+     "utah_daq_ozone"
+    ],
+    "name": "Utah DAQ Ozone",
+    "manufacturer": "Utah Division of Air Quality",
+    "model": "Hourly public CSV feed"
+   },
+   "name": "Nearby Ozone",
+   "state_topic": "nodered/utah_daq_ozone/state",
+   "value_template": "{{ value_json.ozone_ppb }}",
+   "icon": "mdi:molecule",
+   "expire_after": 10800,
+   "json_attributes_topic": "nodered/utah_daq_ozone/state",
+   "unit_of_measurement": "ppb",
+   "state_class": "measurement"
+  }
+ },
+ {
+  "entity": "sensor.utah_daq_ozone_nearby_ppm",
+  "topic": "homeassistant/sensor/utah_daq_ozone/nearby_ppm/config",
+  "payload": {
+   "unique_id": "utah_daq_ozone_nearby_ppm",
+   "default_entity_id": "sensor.utah_daq_ozone_nearby_ppm",
+   "device": {
+    "identifiers": [
+     "utah_daq_ozone"
+    ],
+    "name": "Utah DAQ Ozone",
+    "manufacturer": "Utah Division of Air Quality",
+    "model": "Hourly public CSV feed"
+   },
+   "name": "Nearby Ozone PPM",
+   "state_topic": "nodered/utah_daq_ozone/state",
+   "value_template": "{{ value_json.ozone_ppm }}",
+   "icon": "mdi:molecule",
+   "expire_after": 10800,
+   "json_attributes_topic": "nodered/utah_daq_ozone/state",
+   "unit_of_measurement": "ppm",
+   "state_class": "measurement"
+  }
+ },
+ {
+  "entity": "sensor.utah_daq_ozone_age_minutes",
+  "topic": "homeassistant/sensor/utah_daq_ozone/age_minutes/config",
+  "payload": {
+   "unique_id": "utah_daq_ozone_age_minutes",
+   "default_entity_id": "sensor.utah_daq_ozone_age_minutes",
+   "device": {
+    "identifiers": [
+     "utah_daq_ozone"
+    ],
+    "name": "Utah DAQ Ozone",
+    "manufacturer": "Utah Division of Air Quality",
+    "model": "Hourly public CSV feed"
+   },
+   "name": "Nearby Ozone Age",
+   "state_topic": "nodered/utah_daq_ozone/state",
+   "value_template": "{{ value_json.age_minutes }}",
+   "icon": "mdi:clock-outline",
+   "expire_after": 10800,
+   "json_attributes_topic": "nodered/utah_daq_ozone/state",
+   "unit_of_measurement": "min",
+   "state_class": "measurement"
+  }
+ },
+ {
+  "entity": "sensor.utah_daq_ozone_level",
+  "topic": "homeassistant/sensor/utah_daq_ozone/level/config",
+  "payload": {
+   "unique_id": "utah_daq_ozone_level",
+   "default_entity_id": "sensor.utah_daq_ozone_level",
+   "device": {
+    "identifiers": [
+     "utah_daq_ozone"
+    ],
+    "name": "Utah DAQ Ozone",
+    "manufacturer": "Utah Division of Air Quality",
+    "model": "Hourly public CSV feed"
+   },
+   "name": "Nearby Ozone Level",
+   "state_topic": "nodered/utah_daq_ozone/state",
+   "value_template": "{{ value_json.level }}",
+   "icon": "mdi:palette",
+   "expire_after": 10800,
+   "json_attributes_topic": "nodered/utah_daq_ozone/state"
+  }
+ },
+ {
+  "entity": "sensor.utah_daq_ozone_category",
+  "topic": "homeassistant/sensor/utah_daq_ozone/category/config",
+  "payload": {
+   "unique_id": "utah_daq_ozone_category",
+   "default_entity_id": "sensor.utah_daq_ozone_category",
+   "device": {
+    "identifiers": [
+     "utah_daq_ozone"
+    ],
+    "name": "Utah DAQ Ozone",
+    "manufacturer": "Utah Division of Air Quality",
+    "model": "Hourly public CSV feed"
+   },
+   "name": "Nearby Ozone Category",
+   "state_topic": "nodered/utah_daq_ozone/state",
+   "value_template": "{{ value_json.category }}",
+   "icon": "mdi:air-filter",
+   "expire_after": 10800,
+   "json_attributes_topic": "nodered/utah_daq_ozone/state"
+  }
+ },
+ {
+  "entity": "sensor.utah_daq_ozone_action",
+  "topic": "homeassistant/sensor/utah_daq_ozone/action/config",
+  "payload": {
+   "unique_id": "utah_daq_ozone_action",
+   "default_entity_id": "sensor.utah_daq_ozone_action",
+   "device": {
+    "identifiers": [
+     "utah_daq_ozone"
+    ],
+    "name": "Utah DAQ Ozone",
+    "manufacturer": "Utah Division of Air Quality",
+    "model": "Hourly public CSV feed"
+   },
+   "name": "Nearby Ozone Action",
+   "state_topic": "nodered/utah_daq_ozone/state",
+   "value_template": "{{ value_json.suggested_action }}",
+   "icon": "mdi:window-closed-variant",
+   "expire_after": 10800,
+   "json_attributes_topic": "nodered/utah_daq_ozone/state"
+  }
+ },
+ {
+  "entity": "sensor.dishwasher_sensor_last_reported",
+  "topic": "homeassistant/sensor/dishwasher_door_last_reported/config",
+  "payload": {
+   "name": "Last reported",
+   "unique_id": "dishwasher_door_sensor_last_reported",
+   "object_id": "dishwasher_sensor_last_reported",
+   "default_entity_id": "sensor.dishwasher_sensor_last_reported",
+   "state_topic": "zigbee2mqtt/Dishwasher Sensor ",
+   "value_template": "{{ now().isoformat() }}",
+   "device_class": "timestamp",
+   "icon": "mdi:clock-check-outline",
+   "device": {
+    "identifiers": [
+     "zigbee2mqtt_0x000d6f000e260b46"
+    ]
+   }
+  }
+ }
+]
