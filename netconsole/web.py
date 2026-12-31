@@ -104,14 +104,16 @@ def lookups(ip):
         if len(CACHE) > 200: CACHE.clear()
         CACHE[ip] = (time.time(), out)
     return out
-def one(c, mac):
+RANGE = {'1': 1, '24': 23, '168': 167}
+def one(c, mac, h=23):
     r = c.execute('select * from dev where mac=?', (mac,)).fetchone()
     if not r: return None
-    N, ip, s = Names(c), r['ip'], since(24); d = device(r) | dict(first=r['first'])
+    N, ip, s = Names(c), r['ip'], since(h); d = device(r) | dict(first=r['first'])
     who = N.ip
     b = [dict(to=who(x['dst']), ip=x['dst'], port=port(x['port'], x['proto']), n=x['n'], last=ep(x['last']), why=N.rule(x['rule'], x['iface'])) for x in c.execute('select dst,port,proto,rule,iface,sum(n) n,max(last) last from blk where src=? and hour>=? and ' + REAL + ' group by 1,2,3,4,5 order by n desc limit 12', (ip, s))]
     hrs = {x[0]: x[1] for x in c.execute('select hour,sum(n) from blk where src=? and hour>=? and ' + REAL + ' group by 1', (ip, s))}
-    d['hours'] = [[ep(h + ':00'), hrs.get(h, 0)] for h in (since(i) for i in range(23, -1, -1))]; d['blockedN'] = sum(hrs.values()); d['blocked'] = b
+    w = 6 if h > 23 else 1 # a week is drawn in 6-hour steps
+    d['hours'] = [[ep(since(i + w - 1) + ':00'), sum(hrs.get(since(j), 0) for j in range(i, i + w))] for i in range(h - w + 1, -1, -w)] if h > 1 else []; d['blockedN'] = sum(hrs.values()); d['blocked'] = b
     d['live'] = [dict(to=who(x['dst']), ip=x['dst'], port=port(x['port'], x['proto']), n=x['n']) for x in c.execute('select * from conn where src=? order by n desc limit 50', (ip,))]
     d['wg'] = next((w for w in kv(c, 'wg', []) if w[0] == ip), None) if d['vpn'] else None
     d['events'] = [dict(x) for x in c.execute('select t,kind,text from ev where mac=? order by t desc limit 12', (mac,))]
@@ -163,9 +165,9 @@ class H(BaseHTTPRequestHandler):
             elif u.path == '/api/devices': 
                 n = {x[0]: x[1] for x in c.execute('select src,sum(n) from blk where hour>=? and ' + REAL + ' group by 1', (since(23),))}
                 r = [device(x) | dict(blocked=n.get(x['ip'], 0)) for x in c.execute('select * from dev where mac not like "vpn:%" order by online desc, seen desc')]
-            elif u.path == '/api/device': r = one(c, q.get('mac', ''))
+            elif u.path == '/api/device': r = one(c, q.get('mac', ''), RANGE.get(q.get('hours'), 23))
             elif u.path == '/api/dns': r = dns(c, q.get('mac', ''))
-            elif u.path == '/api/blocked': r = blocked(c, {'1': 1, '24': 23, '168': 167}.get(q.get('hours'), 23))
+            elif u.path == '/api/blocked': r = blocked(c, RANGE.get(q.get('hours'), 23))
             elif u.path == '/api/events': r = [dict(x) for x in c.execute('select t,kind,mac,text,major from ev where major>=? order by t desc limit 200', (0 if q.get('all') else 1,))]
             else: r = None
             s.send(200 if r is not None else 404, r if r is not None else {'error': 'not found'})

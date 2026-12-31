@@ -7,7 +7,10 @@ const time = t => new Date(t * 1000).toLocaleTimeString('en-US', { hour: 'numeri
 const day = t => { const d = new Date(t * 1000), n = new Date(); if (d.toDateString() === n.toDateString()) return 'Today'; n.setDate(n.getDate() - 1); return d.toDateString() === n.toDateString() ? 'Yesterday' : d.toLocaleDateString('en-US', { weekday: 'short', month: 'short', day: 'numeric' }); };
 const ago = t => { if (!t) return 'not seen yet'; const s = Date.now() / 1000 - t; if (s < 100) return 'just now'; if (s < 5400) return Math.round(s / 60) + ' min ago'; if (s < 129600) return Math.round(s / 3600) + ' h ago'; return Math.round(s / 86400) + ' days ago'; };
 const dur = s => s < 5400 ? Math.round(s / 60) + ' min' : s < 172800 ? Math.round(s / 3600) + ' h' : Math.round(s / 86400) + ' days';
-const dev = m => '#device/' + encodeURIComponent(m);
+// A device opens on top of the page you are on: #blocked/device/<id>. Plain #device/<id> means the Devices page.
+const route = h => { h = h || location.hash.slice(1) || 'home'; const m = /^(?:(.+)\/)?device\/(.+)$/.exec(h), base = m ? m[1] || 'devices' : h, i = base.indexOf('/'); return { h, base, p: i < 0 ? base : base.slice(0, i), a: i < 0 ? '' : decodeURIComponent(base.slice(i + 1)), mac: m ? decodeURIComponent(m[2]) : '' }; };
+const dev = m => { const b = route().base; return `#${b === 'devices' ? '' : b + '/'}device/${encodeURIComponent(m)}`; };
+const spans = { 1: 'last hour', 24: 'last 24 hours', 168: 'last 7 days' };
 const row = (t, sub, v, href) => `<${href ? `a href="${esc(href)}"` : 'div'} class="row"><span class="t"><b>${t}</b>${sub ? `<span class="dim">${sub}</span>` : ''}</span><span class="v">${v ?? ''}</span></${href ? 'a' : 'div'}>`;
 const card = rows => `<div class="card">${rows.join('') || '<p class="empty">Nothing here.</p>'}</div>`;
 const ok = (g, a = '✓ OK', b = '✕ Problem') => `<span class="st ${g ? 'good' : 'bad'}">${g ? a : b}</span>`;
@@ -28,9 +31,9 @@ function lines(el, data) {
 }
 function bars(el, data) {
   const W = Math.max(300, el.clientWidth - 28), H = 120, B = 20, T = 6, peak = Math.max(1, ...data.map(d => d[1])), w = W / data.length;
-  el.innerHTML = `<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="Blocked attempts per hour over the last day, highest ${num(peak)}">${data.map((d, i) => { const h = d[1] ? Math.max(2, d[1] / peak * (H - B - T)) : 0, r = Math.min(4, h, w / 3); return `<path d="M${i * w + 1} ${H - B}v${-(h - r)}q0 ${-r} ${r} ${-r}h${w - 2 - 2 * r}q${r} 0 ${r} ${r}v${h - r}z" fill="var(--s1)"/><rect data-i="${i}" x="${i * w}" y="0" width="${w}" height="${H}" fill="transparent"/>`; }).join('')}<line class="grid" x1="0" x2="${W}" y1="${H - B}" y2="${H - B}"/><text x="0" y="${H - 4}">${time(data[0][0])}</text><text x="${W}" y="${H - 4}" text-anchor="end">now</text></svg><div class="tip" hidden></div>`;
+  el.innerHTML = `<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="Blocked attempts per hour over time, highest ${num(peak)}">${data.map((d, i) => { const h = d[1] ? Math.max(2, d[1] / peak * (H - B - T)) : 0, r = Math.min(4, h, w / 3); return `<path d="M${i * w + 1} ${H - B}v${-(h - r)}q0 ${-r} ${r} ${-r}h${w - 2 - 2 * r}q${r} 0 ${r} ${r}v${h - r}z" fill="var(--s1)"/><rect data-i="${i}" x="${i * w}" y="0" width="${w}" height="${H}" fill="transparent"/>`; }).join('')}<line class="grid" x1="0" x2="${W}" y1="${H - B}" y2="${H - B}"/><text x="0" y="${H - 4}">${data[1][0] - data[0][0] > 3600 ? day(data[0][0]) : time(data[0][0])}</text><text x="${W}" y="${H - 4}" text-anchor="end">now</text></svg><div class="tip" hidden></div>`;
   const svg = el.querySelector('svg'), tip = el.querySelector('.tip');
-  svg.onpointermove = svg.onpointerdown = e => { const i = e.target.dataset?.i; if (i == null) return; tip.hidden = false; tip.textContent = `${time(data[i][0])}: ${num(data[i][1])} blocked`; tip.style.left = Math.max(4, Math.min((+i + .5) / data.length * el.clientWidth - tip.offsetWidth / 2, el.clientWidth - tip.offsetWidth - 4)) + 'px'; tip.style.top = '4px'; };
+  svg.onpointermove = svg.onpointerdown = e => { const i = e.target.dataset?.i; if (i == null) return; tip.hidden = false; tip.textContent = `${data[1][0] - data[0][0] > 3600 ? day(data[i][0]) + ' ' : ''}${time(data[i][0])}: ${num(data[i][1])} blocked`; tip.style.left = Math.max(4, Math.min((+i + .5) / data.length * el.clientWidth - tip.offsetWidth / 2, el.clientWidth - tip.offsetWidth - 4)) + 'px'; tip.style.top = '4px'; };
   svg.onpointerleave = () => { tip.hidden = true; };
 }
 const alerts = a => a.length ? `<div class="alerts">${a.map(x => `<${x.mac ? `a href="${esc(dev(x.mac))}"` : 'div'} class="alert ${x.level === 'bad' ? 'bad' : ''}"><b>${esc(x.title)}</b> ${esc(x.text || 'Last seen ' + ago(x.seen))}</${x.mac ? 'a' : 'div'}>`).join('')}</div>` : '';
@@ -64,18 +67,19 @@ const pages = {
     draw();
   },
   async device(mac, el = main) {
-    const d = await get('device?mac=' + encodeURIComponent(mac)), now = Date.now() / 1000;
+    const r = route(), first = r.p === 'blocked', hrs = first ? state.hours : 24, d = await get(`device?mac=${encodeURIComponent(mac)}&hours=${hrs}`), now = Date.now() / 1000;
     const dest = (x, names) => esc(names?.[x.ip] || x.to), join = (l, names) => { const m = new Map(); for (const x of l) { const n = names?.[x.ip] || x.to, k = n + '|' + x.port, o = m.get(k); if (o) { o.n += x.n; o.last = Math.max(o.last || 0, x.last || 0) || undefined; o.more++; } else m.set(k, { ...x, more: 0 }); } return [...m.values()].sort((a, b) => b.n - a.n); }, list = (l, names) => card(join(l, names).map(x => row(dest(x, names), `${esc(x.port)} · ${x.more ? x.more + 1 + ' addresses' : esc(x.ip)}${x.why ? '<br>' + esc(x.why) : ''}`, x.last ? `${num(x.n)}<span class="dim">${ago(x.last)}</span>` : `${x.n}`)));
-    if (el !== main && el.dataset.mac !== mac) return;
-    el.innerHTML = `<a class="back" href="#devices">${el === main ? '‹ Devices' : '✕ Close'}</a><h3>${esc(d.name)}</h3><p>${d.vpn ? `<span class="st ${now - d.seen < 200 ? 'good' : 'dim'}">${now - d.seen < 200 ? '● Connected' : '○ Idle'}</span>` : d.online ? '<span class="st good">● Online</span>' : `<span class="st warn">○ Offline</span>`} <span class="dim">Last seen ${ago(d.seen)}</span></p>
-    <div class="card pad" style="margin-top:12px"><dl><dt>Network</dt><dd>${esc(d.net)}</dd><dt>Address</dt><dd>${esc(d.ip)}</dd>${d.vpn ? '' : `<dt>Hardware ID</dt><dd>${esc(d.mac)}</dd><dt>Maker</dt><dd>${esc(d.vendor || 'Unknown')}</dd>`}${d.host && d.host !== d.name ? `<dt>Calls itself</dt><dd>${esc(d.host)}</dd>` : ''}${d.wg ? `<dt>Connecting from</dt><dd>${esc(d.wg[1])}</dd><dt>Sent to it</dt><dd>${(d.wg[4] / 1e6).toFixed(0)} MB</dd><dt>Received from it</dt><dd>${(d.wg[3] / 1e6).toFixed(0)} MB</dd>` : `<dt>Open connections</dt><dd>${d.conns}</dd>`}</dl></div>
-    <h2>Blocked, last 24 hours: ${num(d.blockedN)}</h2>${d.blockedN ? '<div class="card"><div class="chart" id="b"></div></div>' : '<div class="card"><p class="empty">Nothing blocked.</p></div>'}
-    ${d.blocked.length ? '<h2>Where it tried to go</h2><div id="bl"></div>' : ''}
+    if (route().mac !== mac) return;
+    const facts = `<div class="card pad" style="margin-top:12px"><dl><dt>Network</dt><dd>${esc(d.net)}</dd><dt>Address</dt><dd>${esc(d.ip)}</dd>${d.vpn ? '' : `<dt>Hardware ID</dt><dd>${esc(d.mac)}</dd><dt>Maker</dt><dd>${esc(d.vendor || 'Unknown')}</dd>`}${d.host && d.host !== d.name ? `<dt>Calls itself</dt><dd>${esc(d.host)}</dd>` : ''}${d.wg ? `<dt>Connecting from</dt><dd>${esc(d.wg[1])}</dd><dt>Sent to it</dt><dd>${(d.wg[4] / 1e6).toFixed(0)} MB</dd><dt>Received from it</dt><dd>${(d.wg[3] / 1e6).toFixed(0)} MB</dd>` : `<dt>Open connections</dt><dd>${d.conns}</dd>`}</dl></div>`;
+    const refused = `<h2>Blocked, ${spans[hrs]}: ${num(d.blockedN)}</h2>${!d.blockedN ? '<div class="card"><p class="empty">Nothing blocked.</p></div>' : d.hours.length ? '<div class="card"><div class="chart" id="b"></div></div>' : ''}${d.blocked.length ? '<h2>Where it tried to go</h2><div id="bl"></div>' : ''}`;
+    el.innerHTML = `<a class="back" href="#${esc(r.base)}">${el === main ? '‹ ' + ({ home: 'Home', blocked: 'Blocked', timeline: 'Timeline' }[r.p] || 'Devices') : '✕ Close'}</a><h3>${esc(d.name)}</h3><p>${d.vpn ? `<span class="st ${now - d.seen < 200 ? 'good' : 'dim'}">${now - d.seen < 200 ? '● Connected' : '○ Idle'}</span>` : d.online ? '<span class="st good">● Online</span>' : `<span class="st warn">○ Offline</span>`} <span class="dim">Last seen ${ago(d.seen)}</span></p>
+    ${first ? refused + '<h2>About this device</h2>' + facts : facts + refused}
     <h2>Connected to right now</h2><div id="lv"></div><h2>Recent lookups</h2><div id="dns"><div class="card"><p class="empty">Reading the lookup history…</p></div></div>
     ${d.events.length ? `<h2>History</h2>${card(d.events.map(e => row(esc(e.text), '', `<span class="dim">${day(e.t)} ${time(e.t)}</span>`)))}` : ''}`;
     if ($('#b')) bars($('#b'), d.hours);
+    const dns = $('#dns'); // gone once another device is opened
     const fill = n => { if ($('#bl')) $('#bl').innerHTML = list(d.blocked, n); if ($('#lv')) $('#lv').innerHTML = d.live.length ? list(d.live, n) : '<div class="card"><p class="empty">No open connections through the gateway.</p></div>'; }; fill();
-    get('dns?mac=' + encodeURIComponent(mac)).then(x => { if (!$('#dns')) return; fill(x.ipn); $('#dns').innerHTML = x.sites.length ? card(x.sites.map(s => row(esc(s[0]), 'Last ' + ago(Date.parse(s[2]) / 1000), `${num(s[1])}${s[3] ? '<span class="dim">blocked by AdGuard</span>' : ''}`))) + `<p class="dim" style="margin-top:6px">From its latest ${num(x.count)} lookups, since ${day(Date.parse(x.oldest) / 1000)} ${time(Date.parse(x.oldest) / 1000)}. Lookups answered by the backup server are not included.</p>` : '<div class="card"><p class="empty">No lookups recorded on the main DNS server.</p></div>'; }).catch(() => { if ($('#dns')) $('#dns').innerHTML = '<div class="card"><p class="empty">AdGuard did not answer.</p></div>'; });
+    get('dns?mac=' + encodeURIComponent(mac)).then(x => { if (!dns.isConnected) return; fill(x.ipn); dns.innerHTML = x.sites.length ? card(x.sites.map(s => row(esc(s[0]), 'Last ' + ago(Date.parse(s[2]) / 1000), `${num(s[1])}${s[3] ? '<span class="dim">blocked by AdGuard</span>' : ''}`))) + `<p class="dim" style="margin-top:6px">From its latest ${num(x.count)} lookups, since ${day(Date.parse(x.oldest) / 1000)} ${time(Date.parse(x.oldest) / 1000)}. Lookups answered by the backup server are not included.</p>` : '<div class="card"><p class="empty">No lookups recorded on the main DNS server.</p></div>'; }).catch(() => { dns.innerHTML = '<div class="card"><p class="empty">AdGuard did not answer.</p></div>'; });
   },
   async blocked(sub) {
     const d = await get('blocked?hours=' + state.hours), out = sub === 'outside';
@@ -93,16 +97,32 @@ const pages = {
   }
 };
 const wide = matchMedia('(min-width:1000px)'), desk = {}, pick = p => (wide.matches && desk[p]) || pages[p] || (wide.matches && desk.home) || pages.home;
-wide.addEventListener('change', () => { shown = ''; main.innerHTML = ''; go(); });
-let run = 0, shown = '';
-async function go(auto) {
-  const id = ++run, h = location.hash.slice(1) || 'home', i = h.indexOf('/'), p = i < 0 ? h : h.slice(0, i), a = i < 0 ? '' : decodeURIComponent(h.slice(i + 1)), f = pick(p), keep = wide.matches && (p === 'devices' || p === 'device') && $('#dt');
-  for (const l of document.querySelectorAll('nav a')) { const on = l.hash === '#' + (p === 'device' ? 'devices' : p in pages ? p : 'home'); on ? l.setAttribute('aria-current', 'page') : l.removeAttribute('aria-current'); }
-  if (shown !== h && !keep) { main.innerHTML = '<p class="empty">Loading…</p>'; }
-  try { const y = scrollY; await f(a); if (id !== run) return go(); if (shown !== h && !keep) { scrollTo(0, 0); if (shown) main.focus({ preventScroll: true }); } else scrollTo(0, y); shown = h; $('#stamp').textContent = 'Updated ' + time(Date.now() / 1000); }
-  catch (e) { if (id === run) { if (shown !== h) main.innerHTML = `<p class="empty">${esc(e.message)}</p>`; $('#stamp').textContent = 'Update failed'; } }
+const drawer = document.body.appendChild(Object.assign(document.createElement('aside'), { id: 'drawer', className: 'side-d', hidden: true })); drawer.setAttribute('aria-label', 'Device details');
+// Desktop: the device panel sits beside the current page, which stays as it is. Phone: the device is its own page and Back returns to the same spot.
+const mark = () => { const m = route().mac; for (const a of main.querySelectorAll('.grid-t td a')) a.closest('tr').classList.toggle('sel', !!m && route(a.hash.slice(1)).mac === m); };
+async function showDevice(r) {
+  const on = wide.matches && !!r.mac, key = on ? r.mac + (r.p === 'blocked' ? state.hours : '') : '';
+  drawer.hidden = !on; document.body.classList.toggle('open', on); document.body.dataset.page = r.p; mark();
+  if (drawer.dataset.key === key) return;
+  const same = on && drawer.dataset.key?.startsWith(r.mac); drawer.dataset.key = key; if (!on) { drawer.innerHTML = ''; return; }
+  if (!same) { drawer.innerHTML = '<p class="empty">Loading…</p>'; drawer.scrollTop = 0; }
+  await pages.device(r.mac, drawer).catch(() => { if (drawer.dataset.key === key) { drawer.innerHTML = `<a class="back" href="#${esc(r.base)}">✕ Close</a><p class="empty">Could not load this device.</p>`; drawer.dataset.key = ''; } });
 }
-addEventListener('hashchange', () => go());
+wide.addEventListener('change', () => { shown = ''; main.innerHTML = ''; go(); });
+let run = 0, shown = ''; const spot = {};
+async function go(auto) {
+  const id = ++run, r = route(), full = r.mac && !wide.matches, view = full ? r.h : r.base, fresh = shown !== view;
+  for (const l of document.querySelectorAll('nav a')) { const on = l.hash === '#' + (r.p in pages ? r.p : 'home'); on ? l.setAttribute('aria-current', 'page') : l.removeAttribute('aria-current'); }
+  if (auto === 'nav' && !fresh) return showDevice(r); // only the panel changed
+  if (fresh) { main.innerHTML = '<p class="empty">Loading…</p>'; }
+  showDevice(r);
+  try { const y = scrollY; await (full ? pages.device(r.mac) : pick(r.p)(r.a)); if (id !== run) return go(); mark(); if (fresh) { scrollTo(0, full ? 0 : spot[view] || 0); if (shown) main.focus({ preventScroll: true }); } else scrollTo(0, y); shown = view; $('#stamp').textContent = 'Updated ' + time(Date.now() / 1000); }
+  catch (e) { if (id === run) { if (fresh) main.innerHTML = `<p class="empty">${esc(e.message)}</p>`; $('#stamp').textContent = 'Update failed'; } }
+}
+let from = route();
+addEventListener('hashchange', () => { const r = route(); if (!r.mac && from.base !== r.base) spot[r.base] = 0; from = r; go('nav'); });
+main.addEventListener('click', e => { const a = e.target.closest('a[href*="device/"]'); if (a && !wide.matches && !route().mac) spot[route().base] = scrollY; });
+addEventListener('keydown', e => { if (e.key === 'Escape' && !drawer.hidden) location.hash = route().base; });
 $('#out').onclick = async () => { await fetch('api/logout', { method: 'POST' }).catch(() => {}); location.reload(); };
-setInterval(() => { if (!document.hidden && !document.querySelector('details[open]') && (wide.matches || !location.hash.startsWith('#device/'))) go(true); }, 30000);
+setInterval(() => { if (!document.hidden && !document.querySelector('details[open]') && (wide.matches || !route().mac)) go(true); }, 30000);
 document.addEventListener('visibilitychange', () => { if (!document.hidden) go(true); });
