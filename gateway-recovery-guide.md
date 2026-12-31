@@ -37,3 +37,7 @@ OPNsense has a WAN address and can reach its WAN gateway? If not, power-cycle th
 - Laptop kit (first choice): `tools/laptop-kit/`, on the Windows laptop at `~/home-recovery`, synced daily. Laptop on the phone hotspot plus
   Ethernet into a free USW-24 port (9-23). Works even if the beelink is down.
 - Phone hotspot failover for the beelink itself: built in `tools/hotspot-failover/`, NOT installed (Brad chose the laptop route 2026-12-30).
+
+## Updates
+`security-watch/` may install small OPNsense updates at about 03:30. Each makes a boot environment `pre-update-DATE` first; an unconfirmed update
+returns to it by itself. By hand: `bectl activate pre-update-DATE && shutdown -r now`. Stop a pending rollback: `rm /root/update-guard/pending`.

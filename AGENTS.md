@@ -66,3 +66,11 @@ gateway-recovery-guide.md
 ```
 
 Firewall and gateway changes must undo themselves unless confirmed; the guide says how.
+
+## Security check
+
+The nightly security check, its reports, and automatic gateway updates are described in:
+
+```text
+security-watch/README.md
+```
