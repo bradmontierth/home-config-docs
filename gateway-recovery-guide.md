@@ -5,7 +5,7 @@ Read this first if the house network or internet is broken, or if you were opene
 
 ## Which gateway is live?
 `ip neigh show 192.168.10.1`: MAC `38:05:25…` = the M1 Plus (OPNsense). `78:45:58…` = the UDM Pro (old, failing flash).
-Swap planned for the evening of 2026-12-30; plan and rules in `opnsense-migration-plan.md`. Two boxes must never both run as 192.168.10.1.
+**Swapped to the M1 on 2026-12-30 at 19:14; the UDM is unplugged in the basement as the spare.** Plan and rules in `opnsense-migration-plan.md`. Two boxes must never both run as 192.168.10.1.
 
 ## Reach OPNsense
 `M1_HOST=192.168.10.1 /home/pi/opnsense-migration/m1.sh 'cmd'` or `… m1sh.sh < script` (root's shell is csh, m1sh runs sh).
