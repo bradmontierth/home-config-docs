@@ -7,7 +7,7 @@
 # the replica keeps running on its last config. Source: home_config/tools/adguard-replica.
 set -euo pipefail
 D=$HOME/adguard-replica; mkdir -p "$D/work" "$D/conf"
-IMAGE=adguard/adguardhome:v0.107.55     # keep equal to the beelink's version
+IMAGE=adguard/adguardhome:v1.0.3     # keep equal to the beelink's version
 IP=192.168.10.187
 new=$(mktemp)
 trap 'rm -f "$new"' EXIT
