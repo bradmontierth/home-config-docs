@@ -120,6 +120,10 @@ import android.content.ComponentName
 import androidx.media3.common.MediaItem
 import androidx.media3.common.MediaMetadata
 import androidx.media3.session.MediaController
+import androidx.compose.foundation.text.KeyboardOptions
+import androidx.compose.ui.text.input.KeyboardType
+import androidx.compose.ui.text.input.PasswordVisualTransformation
+import androidx.compose.ui.text.input.VisualTransformation
 import androidx.media3.session.SessionToken
 
 
@@ -1485,6 +1489,7 @@ fun SettingsDialog(
 ) {
     val settingsScroll = rememberScrollState()
     val maxDialogBodyHeight = (LocalConfiguration.current.screenHeightDp.dp * 0.72f).coerceAtLeast(360.dp)
+    var showToken by remember { mutableStateOf(false) }
     AlertDialog(
         onDismissRequest = onDismiss,
         title = { Text("Settings") },
@@ -1505,8 +1510,14 @@ fun SettingsDialog(
                 OutlinedTextField(
                     value = token,
                     onValueChange = onToken,
-                    label = { Text("Token") },
+                    label = { Text("Password") },
                     singleLine = true,
+                    // Password keyboard: no suggestions, and the keyboard does not learn it.
+                    visualTransformation = if (showToken) VisualTransformation.None else PasswordVisualTransformation(),
+                    keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Password, autoCorrectEnabled = false),
+                    trailingIcon = {
+                        TextButton(onClick = { showToken = !showToken }) { Text(if (showToken) "Hide" else "Show") }
+                    },
                     modifier = Modifier.fillMaxWidth()
                 )
                 AgentSelector(

@@ -20,7 +20,7 @@ if __name__ == '__main__':
     a = sys.argv[1] if len(sys.argv) == 2 else ''
     if a == 'page':
         import page
-        page.serve('Home Agent password', 'Choose the password for Home Agent, 16 characters or more: letters, numbers, dashes, dots and underscores. Then type it in the app under Settings, Token.', choose, least=16, simple=True, user='home-agent', done='Saved. Now open the Home Agent app, go to Settings, and type the same password in Token. Then tell Claude.')
+        page.serve('Home Agent password', 'Choose the password for Home Agent, 16 characters or more: letters, numbers, dashes, dots and underscores. Then type it in the app under Settings, Password.', choose, least=16, simple=True, user='home-agent', done='Saved. Now open the Home Agent app, go to Settings, and type the same password in Password. Then tell Claude.')
     elif a == 'status':
         print('mode', (gate.data() or {}).get('mode', 'no password, open'), '| locked now:', gate.locked())
         for l in subprocess.run(['docker', 'logs', '--since', '30m', '--timestamps', 'home-agent-gateway-1'], capture_output=True, text=True).stdout.splitlines():

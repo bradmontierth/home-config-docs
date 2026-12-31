@@ -112,7 +112,7 @@ journalctl -u home-agent-gateway -f
 
 ## Security Notes
 
-This should stay LAN-only. The password is managed with `password.py` (`page`, `status`, `trial`, `confirm`, `unlock`) and checked in `gateway/gate.py`; the app sends it from Settings, Token. Still plain HTTP on the LAN.
+This should stay LAN-only. The password is managed with `password.py` (`page`, `status`, `trial`, `confirm`, `unlock`) and checked in `gateway/gate.py`; the app sends it from Settings, Password. Still plain HTTP on the LAN.
 
 The runner defaults to:
 
