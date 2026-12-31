@@ -1490,8 +1490,16 @@ fun SettingsDialog(
     val settingsScroll = rememberScrollState()
     val maxDialogBodyHeight = (LocalConfiguration.current.screenHeightDp.dp * 0.72f).coerceAtLeast(360.dp)
     var showToken by remember { mutableStateOf(false) }
+    // Applied on close, not per keystroke: every change contacts the gateway with it.
+    var urlDraft by remember { mutableStateOf(gatewayUrl) }
+    var tokenDraft by remember { mutableStateOf(token) }
+    val close = {
+        if (tokenDraft.trim() != token) onToken(tokenDraft)
+        if (urlDraft.trim() != gatewayUrl) onGatewayUrl(urlDraft)
+        onDismiss()
+    }
     AlertDialog(
-        onDismissRequest = onDismiss,
+        onDismissRequest = close,
         title = { Text("Settings") },
         text = {
             Column(
@@ -1501,15 +1509,15 @@ fun SettingsDialog(
                 verticalArrangement = Arrangement.spacedBy(10.dp)
             ) {
                 OutlinedTextField(
-                    value = gatewayUrl,
-                    onValueChange = onGatewayUrl,
+                    value = urlDraft,
+                    onValueChange = { urlDraft = it },
                     label = { Text("Gateway URL") },
                     singleLine = true,
                     modifier = Modifier.fillMaxWidth()
                 )
                 OutlinedTextField(
-                    value = token,
-                    onValueChange = onToken,
+                    value = tokenDraft,
+                    onValueChange = { tokenDraft = it },
                     label = { Text("Password") },
                     singleLine = true,
                     // Password keyboard: no suggestions, and the keyboard does not learn it.
@@ -1563,7 +1571,7 @@ fun SettingsDialog(
             }
         },
         confirmButton = {
-            Button(onClick = onDismiss, colors = ButtonDefaults.buttonColors(containerColor = Primary)) {
+            Button(onClick = close, colors = ButtonDefaults.buttonColors(containerColor = Primary)) {
                 Text("Done")
             }
         },
