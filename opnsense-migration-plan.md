@@ -201,3 +201,5 @@ Lookout only; Family Room TV fully blocked; Hubitat .78 retired; kitchen camera 
   The new box does not know old leases and the ping check is off; the other addresses showed no conflict.
 - WireGuard at home (2026-12-31): when the gateway started a conversation with an idle phone it used 192.168.10.1 instead of the public address, and WireGuard clients adopt the last address they hear from. Two LAN rules fix it and belong together:
   source NAT (`lanip` UDP 51870 to `lan` -> `wanip`, static port) and a quick outbound pass (`wanip` UDP 51870 to `lan`). Without the second, OPNsense's built-in "force gw" rule sends those packets out the WAN.
+- Tailscale (2026-12-31): OPNsense gave every destination a different outside port, so remote devices could not find us and fell back to relays (Dad's N100, Tom's MacBook to tank). Two WAN source NAT rules (`endpoint-independent`, UDP source port 41641, one each for .217 and .33) keep one outside port per machine.
+  Not a port forward: knocks on those ports from an uncontacted source port are still dropped (tested from the N100). After a change, Tailscale needs 1-2 min to find its new port.
