@@ -199,3 +199,5 @@ Lookout only; Family Room TV fully blocked; Hubitat .78 retired; kitchen camera 
 ## Found after the swap (2026-12-30)
 - The weather station (b4:e6:2d:75:56:f9) lives on Main, but its reservation was for IoT, so it was given the laptop's old address and looped on DHCP. Now 192.168.10.210.
   The new box does not know old leases and the ping check is off; the other addresses showed no conflict.
+- WireGuard at home (2026-12-31): when the gateway started a conversation with an idle phone it used 192.168.10.1 instead of the public address, and WireGuard clients adopt the last address they hear from. Two LAN rules fix it and belong together:
+  source NAT (`lanip` UDP 51870 to `lan` -> `wanip`, static port) and a quick outbound pass (`wanip` UDP 51870 to `lan`). Without the second, OPNsense's built-in "force gw" rule sends those packets out the WAN.
