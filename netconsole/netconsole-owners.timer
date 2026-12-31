@@ -1,0 +1,8 @@
+[Unit]
+Description=Weekly refresh of the network console's address owners
+[Timer]
+OnCalendar=Sun *-*-* 05:20:00
+RandomizedDelaySec=20min
+Persistent=true
+[Install]
+WantedBy=timers.target

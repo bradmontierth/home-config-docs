@@ -4,6 +4,7 @@ from datetime import datetime, timedelta
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 from common import *
 import auth
+from owners import Owners
 BIND, PORT = os.environ.get('BIND', '192.168.10.217'), int(os.environ.get('PORT', '8820'))
 ALLOWED = re.compile(r'^(192\.168\.(10|3)\.\d+|127\.0\.0\.1)$')      # main network and VPN only
 HOSTS = re.compile(r'^(192\.168\.10\.217|127\.0\.0\.1|localhost)(:\d+)?$')
@@ -23,7 +24,7 @@ class Names:
         s.dev = {}
         for r in c.execute('select ip,host,descr,vendor,mac from dev order by seen'): s.dev[r['ip']] = label(r)
         s.ptr = {r['ip']: r['name'] for r in c.execute('select ip,name from rdns')}; s.peers = kv(c, 'peers', {}); s.rules = kv(c, 'rules', {})
-        s.peers |= load(STATE / 'known_ips.json') or {}
+        s.peers |= load(STATE / 'known_ips.json') or {}; s.own = Owners()
     def ip(s, ip):
         if re.fullmatch(r'192\.168\.(10|20|30|40|3)\.1', ip): return 'the gateway'
         if ip in s.dev: return s.dev[ip]
@@ -31,11 +32,10 @@ class Names:
         a = int(ip.split('.')[0])
         if a >= 224 or ip.endswith('.255'): return 'everyone on its network'
         if ip.startswith(('192.168.', '10.')) or re.match(r'172\.(1[6-9]|2\d|3[01])\.', ip): return f'private address {ip}'
-        if re.match(r'160\.79\.10[45]\.', ip): return 'Anthropic (Claude)'   # 160.79.104.0/23, has no reverse name
         n = s.ptr.get(ip, '')
         for pat, o in OWNERS:
             if re.search(pat, n, re.I): return o
-        return n or ip
+        return n or s.own.get(ip) or ip
     def rule(s, rid, iface):
         t = s.rules.get(rid, '')
         if not t or t.startswith('Default deny'): return 'Not on the allowed list'
@@ -67,11 +67,11 @@ def home(c):
 def blocked(c, hours):
     N, s = Names(c), since(hours); dev = {}
     for r in c.execute('select src,dst,port,proto,rule,iface,sum(n) n,max(last) last from blk where hour>=? and ' + REAL + ' group by 1,2,3,4,5,6 order by n desc', (s,)):
-        d = dev.setdefault(r['src'], dict(ip=r['src'], name=N.ip(r['src']), net=net(r['src']), n=0, last='', dst={}, why=N.rule(r['rule'], r['iface'])))
-        d['n'] += r['n']; d['last'] = max(d['last'], r['last']); k = (N.ip(r['dst']), port(r['port'], r['proto'])); d['dst'][k] = d['dst'].get(k, 0) + r['n']
+        d = dev.setdefault(r['src'], dict(ip=r['src'], name=N.ip(r['src']), net=net(r['src']), n=0, last='', dst={}, ips=set(), why=N.rule(r['rule'], r['iface'])))
+        d['n'] += r['n']; d['last'] = max(d['last'], r['last']); d['ips'].add(r['dst']); k = (N.ip(r['dst']), port(r['port'], r['proto'])); d['dst'][k] = d['dst'].get(k, 0) + r['n']
     macs = {r['ip']: r['mac'] for r in c.execute('select ip,mac from dev order by seen')}
     for d in dev.values():
-        top = sorted(d.pop('dst').items(), key=lambda x: -x[1]); d['top'] = [[a, b, n] for (a, b), n in top[:1]]; d['others'] = len(top) - 1; d['last'] = ep(d['last']); d['mac'] = macs.get(d['ip'])
+        top = sorted(d.pop('dst').items(), key=lambda x: -x[1]); d['top'] = [[a, b, n] for (a, b), n in top[:1]]; d['others'] = len(top) - 1; far = len(d.pop('ips')); d['places'] = far if far > 50 and top[0][1] < d['n'] / 2 else 0; d['last'] = ep(d['last']); d['mac'] = macs.get(d['ip'])
     out = {}
     for r in c.execute('select src,port,proto,sum(n) n,max(last) last from blk where hour>=? and iface="igc1" and late=0 group by 1,2,3 order by n desc', (s,)):
         o = out.setdefault(r['src'], dict(ip=r['src'], name=N.ip(r['src']), n=0, ports=set(), last='', ours=r['src'] in N.peers, ts=False)); o['n'] += r['n']; o['last'] = max(o['last'], r['last']); o['ts'] |= r['port'] == '41641' and r['n'] > 20

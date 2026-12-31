@@ -5,11 +5,11 @@ const table = (cols, rows, o = {}) => `<table class="grid-t">${th(cols, o.sort)}
 const panel = (title, body, more = '', cls = '') => `<section class="panel ${cls}"><div class="ph"><h2>${title}</h2>${more}</div>${body}</section>`;
 const inCols = [
   { t: 'Device', v: x => esc(x.name) }, { t: 'Network', v: x => esc(x.net) },
-  { t: 'Tried to reach', c: 'nw', v: x => { const [to, p] = x.top[0]; return x.others > 50 ? `${num(x.others + 1)} different places, ${esc(p)}` : `${esc(to)}, ${esc(p)}${x.others ? ` <span class="dim">+${x.others} more</span>` : ''}`; } },
+  { t: 'Tried to reach', c: 'nw', v: x => { const [to, p] = x.top[0]; return x.places ? `${num(x.places)} different places, ${esc(p)}` : `${esc(to)}, ${esc(p)}${x.others ? ` <span class="dim">+${x.others} more</span>` : ''}`; } },
   { t: 'Attempts', r: 1, c: 'amt', v: x => `<i style="width:${Math.max(1, x.share * 90).toFixed(0)}px"></i><b>${num(x.n)}</b>` }, { t: 'Last', r: 1, v: x => ago(x.last) }];
 const share = l => { const m = Math.max(1, ...l.map(x => x.n)); l.forEach(x => x.share = x.n / m); return l; };
 const outCols = [
-  { t: 'From', c: 'wide', v: x => esc(x.name) }, { t: 'What it is', v: x => x.ours ? 'Known device' : x.ts ? 'Looks like Tailscale' : x.nports >= 40 ? 'Scanner, 40+ doors' : x.nports > 3 ? `Scanner, ${x.nports} doors` : esc(x.ports.join(', ')) },
+  { t: 'From', c: 'wide', v: x => x.name === x.ip ? esc(x.ip) : `${esc(x.name)} <span class="dim">${esc(x.ip)}</span>` }, { t: 'What it is', v: x => x.ours ? 'Known device' : x.ts ? 'Looks like Tailscale' : x.nports >= 40 ? 'Scanner, 40+ doors' : x.nports > 3 ? `Scanner, ${x.nports} doors` : esc(x.ports.join(', ')) },
   { t: 'Attempts', r: 1, v: x => num(x.n) }, { t: 'Last', r: 1, v: x => ago(x.last) }];
 const marks = { new: '<span class="st warn">+ New</span>', down: '<span class="st warn">○ Gone</span>', up: '<span class="st good">● Back</span>', bad: '<span class="st bad">✕ Problem</span>', ok: '<span class="st good">✓ Fixed</span>' };
 const evCols = [{ t: 'What happened', c: 'wide', v: x => esc(x.text) }, { t: '', v: x => marks[x.kind] || '' }, { t: 'When', r: 1, v: x => `${day(x.t)} ${time(x.t)}` }];

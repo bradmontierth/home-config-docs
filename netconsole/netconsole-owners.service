@@ -1,0 +1,5 @@
+[Unit]
+Description=Refresh the network console's list of who owns which internet addresses
+[Service]
+Type=oneshot
+ExecStart=/usr/bin/python3 /home/pi/home_config/netconsole/owners.py
