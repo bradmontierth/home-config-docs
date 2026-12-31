@@ -127,6 +127,7 @@ The backup's 158 policies are 41 distinct rules copied across zones; 33 are on. 
 1. Allow → 192.168.10.217 port 53
 2. Allow → Chromecast and Google Home groups
 3. Allow → Lookout only: 192.168.10.49 TCP 8805 (page, PIN protected) and TCP+UDP 8555 (video). Nanny phones use the same rule
+   Added 2026-12-31: allow → 192.168.10.217 TCP 8443 ("Guest: nanny W-4 form", sequence 165). Caddy serves only the payroll app's W-4 pages on that port
 4. Block → LOCAL; block port 53/5053 → anywhere; allow the rest
 
 **Main:** block Roborock .72, Snoo .124 → LOCAL;
