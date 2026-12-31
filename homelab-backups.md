@@ -1,5 +1,7 @@
 # Homelab Backups
 
+> Moved 2026-12-31: Node-RED `:1881` is retired. Its nightly jobs and garage car checks now live in `host-jobs/` (see `host-jobs/README.md`); the "Device Monitoring" tab is on `:1880` (`4483903a7973b73b`), node ids prefixed `dm_`. Mentions of `:1881` below are history.
+
 This host uses a rebuild-focused backup system. The goal is to preserve enough configuration to recreate the Docker/service stack after a machine failure, not to back up every application volume or media/data directory.
 
 ## What Runs

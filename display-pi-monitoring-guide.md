@@ -1,5 +1,7 @@
 # Display Pi Monitoring Guide
 
+> Moved 2026-12-31: Node-RED `:1881` is retired. Its nightly jobs and garage car checks now live in `host-jobs/` (see `host-jobs/README.md`); the "Device Monitoring" tab is on `:1880` (`4483903a7973b73b`), node ids prefixed `dm_`. Mentions of `:1881` below are history.
+
 This guide documents monitoring added to `display-pi`, the kitchen touchscreen
 dashboard host.
 

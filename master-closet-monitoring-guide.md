@@ -1,5 +1,7 @@
 # Master Closet Satellite — Monitoring & Self-Recovery Guide
 
+> Moved 2026-12-31: Node-RED `:1881` is retired. Its nightly jobs and garage car checks now live in `host-jobs/` (see `host-jobs/README.md`); the "Device Monitoring" tab is on `:1880` (`4483903a7973b73b`), node ids prefixed `dm_`. Mentions of `:1881` below are history.
+
 Companion to `master-closet-satellite-build.md`. Written 2026-08-27 after the
 closet Pi (`master-closet-assist`, 192.168.10.24, Wi-Fi on Mirkwood) silently
 dropped off the network on the evening of 2026-08-25 and was only noticed two

@@ -1,0 +1,8 @@
+[Unit]
+Description=Garage car checks and beelink stats (home_config/host-jobs)
+[Service]
+ExecStart=/home/pi/scripts/deepstack_env/bin/python -u /home/pi/home_config/host-jobs/watch.py
+Restart=always
+RestartSec=5
+[Install]
+WantedBy=default.target

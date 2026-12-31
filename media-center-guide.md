@@ -1,5 +1,7 @@
 # Media Center Guide (our Plex replacement)
 
+> Moved 2026-12-31: Node-RED `:1881` is retired. Its nightly jobs and garage car checks now live in `host-jobs/` (see `host-jobs/README.md`); the "Device Monitoring" tab is on `:1880` (`4483903a7973b73b`), node ids prefixed `dm_`. Mentions of `:1881` below are history.
+
 Home-built replacement for the Plex client experience: a library server on the
 media host plus an Android TV app on the Shield. Plex was REMOVED from the
 media host on 2026-10-22 (container, compose block and image gone; the Plex
