@@ -26,6 +26,7 @@ APK links are under the `APK Downloads` section.
 | Lookout | `http://192.168.10.217:3000/apk/lookout-latest.apk` | `/home/pi/apks/lookout-latest.apk` |
 | SMS Gate (Messages fork) | `http://192.168.10.217:3000/apk/sms-gate-latest.apk` | `/home/pi/apks/sms-gate-latest.apk` |
 | Dashboards (Grafana Mobile) | `http://192.168.10.217:3000/apk/grafana-mobile-latest.apk` | `/home/pi/apks/grafana-mobile-latest.apk` |
+| Nanny Payroll | `http://192.168.10.217:3000/apk/nanny-payroll-latest.apk` | `/home/pi/apks/nanny-payroll-latest.apk` |
 | Roaster | `http://192.168.10.217:3000/apk/roaster-latest.apk` | `/home/pi/apks/roaster-latest.apk` |
 | Labels (MakeID printer) | `http://192.168.10.217:3000/apk/labels-latest.apk` | `/home/pi/apks/labels-latest.apk` |
 | Windows Transcribe | `http://192.168.10.217:3000/apk/windows-transcribe-latest.exe` | `/home/pi/apks/windows-transcribe-latest.exe` |
@@ -439,6 +440,23 @@ cd /home/pi/grafana-mobile-android
 systemd-run --user --scope -p MemoryMax=3G -p MemorySwapMax=1G \
   ./gradlew --no-daemon --max-workers=1 :app:assembleDebug
 /home/pi/fdroid/publish.sh app/build/outputs/apk/debug/app-debug.apk grafana-mobile-latest.apk
+```
+
+Page changes need no rebuild: the app loads the live page from the server.
+
+## Nanny Payroll Build And Publish
+
+Nanny Payroll is a WebView shell around `https://payroll.rooflinehouse.com` (home
+Wi-Fi or WireGuard only). Source: `/home/pi/nanny-app/android` (application ID
+`com.local.nannypayroll`, JDK 17, same environment block as STT Keyboard, targets
+SDK 35). Publish the release build, never the debug one, because a debug build lets
+a computer on USB read the signed-in session.
+
+```bash
+cd /home/pi/nanny-app/android
+systemd-run --user --scope -p MemoryMax=3G -p MemorySwapMax=1G \
+  ./gradlew --no-daemon --max-workers=1 :app:assembleRelease
+/home/pi/fdroid/publish.sh app/build/outputs/apk/release/app-release.apk nanny-payroll-latest.apk
 ```
 
 Page changes need no rebuild: the app loads the live page from the server.
