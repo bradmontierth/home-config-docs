@@ -2,7 +2,7 @@
 const $ = s => document.querySelector(s), main = $('#main');
 const esc = s => String(s ?? '').replace(/[&<>"']/g, c => '&#' + c.charCodeAt(0) + ';');
 const num = n => Math.round(n).toLocaleString('en-US');
-const get = async p => { const r = await fetch('api/' + p); if (!r.ok) throw new Error(r.status === 403 ? 'Open this from the main network or the VPN.' : 'Could not load this. It retries on its own.'); return r.json(); };
+const get = async p => { const r = await fetch('api/' + p); if (r.status === 401) { location.reload(); return new Promise(() => {}); } if (!r.ok) throw new Error(r.status === 403 ? 'Open this from the main network or the VPN.' : 'Could not load this. It retries on its own.'); return r.json(); };
 const time = t => new Date(t * 1000).toLocaleTimeString('en-US', { hour: 'numeric', minute: '2-digit' });
 const day = t => { const d = new Date(t * 1000), n = new Date(); if (d.toDateString() === n.toDateString()) return 'Today'; n.setDate(n.getDate() - 1); return d.toDateString() === n.toDateString() ? 'Yesterday' : d.toLocaleDateString('en-US', { weekday: 'short', month: 'short', day: 'numeric' }); };
 const ago = t => { if (!t) return 'not seen yet'; const s = Date.now() / 1000 - t; if (s < 100) return 'just now'; if (s < 5400) return Math.round(s / 60) + ' min ago'; if (s < 129600) return Math.round(s / 3600) + ' h ago'; return Math.round(s / 86400) + ' days ago'; };
@@ -71,11 +71,11 @@ const pages = {
     <div class="card pad" style="margin-top:12px"><dl><dt>Network</dt><dd>${esc(d.net)}</dd><dt>Address</dt><dd>${esc(d.ip)}</dd>${d.vpn ? '' : `<dt>Hardware ID</dt><dd>${esc(d.mac)}</dd><dt>Maker</dt><dd>${esc(d.vendor || 'Unknown')}</dd>`}${d.host && d.host !== d.name ? `<dt>Calls itself</dt><dd>${esc(d.host)}</dd>` : ''}${d.wg ? `<dt>Connecting from</dt><dd>${esc(d.wg[1])}</dd><dt>Sent to it</dt><dd>${(d.wg[4] / 1e6).toFixed(0)} MB</dd><dt>Received from it</dt><dd>${(d.wg[3] / 1e6).toFixed(0)} MB</dd>` : `<dt>Open connections</dt><dd>${d.conns}</dd>`}</dl></div>
     <h2>Blocked, last 24 hours: ${num(d.blockedN)}</h2>${d.blockedN ? '<div class="card"><div class="chart" id="b"></div></div>' : '<div class="card"><p class="empty">Nothing blocked.</p></div>'}
     ${d.blocked.length ? '<h2>Where it tried to go</h2><div id="bl"></div>' : ''}
-    ${d.private ? '<h2>Sites</h2><div class="card"><p class="empty">Not shown for phones, tablets and laptops, to respect people’s privacy.</p></div>' : `<h2>Connected to right now</h2><div id="lv"></div><h2>Recent lookups</h2><div id="dns"><div class="card"><p class="empty">Reading the lookup history…</p></div></div>`}
+    <h2>Connected to right now</h2><div id="lv"></div><h2>Recent lookups</h2><div id="dns"><div class="card"><p class="empty">Reading the lookup history…</p></div></div>
     ${d.events.length ? `<h2>History</h2>${card(d.events.map(e => row(esc(e.text), '', `<span class="dim">${day(e.t)} ${time(e.t)}</span>`)))}` : ''}`;
     if ($('#b')) bars($('#b'), d.hours);
     const fill = n => { if ($('#bl')) $('#bl').innerHTML = list(d.blocked, n); if ($('#lv')) $('#lv').innerHTML = d.live.length ? list(d.live, n) : '<div class="card"><p class="empty">No open connections through the gateway.</p></div>'; }; fill();
-    if (!d.private) get('dns?mac=' + encodeURIComponent(mac)).then(x => { if (!$('#dns')) return; fill(x.ipn); $('#dns').innerHTML = x.sites.length ? card(x.sites.map(s => row(esc(s[0]), 'Last ' + ago(Date.parse(s[2]) / 1000), `${num(s[1])}${s[3] ? '<span class="dim">blocked by AdGuard</span>' : ''}`))) + `<p class="dim" style="margin-top:6px">From its latest ${num(x.count)} lookups, since ${day(Date.parse(x.oldest) / 1000)} ${time(Date.parse(x.oldest) / 1000)}. Lookups answered by the backup server are not included.</p>` : '<div class="card"><p class="empty">No lookups recorded on the main DNS server.</p></div>'; }).catch(() => { if ($('#dns')) $('#dns').innerHTML = '<div class="card"><p class="empty">AdGuard did not answer.</p></div>'; });
+    get('dns?mac=' + encodeURIComponent(mac)).then(x => { if (!$('#dns')) return; fill(x.ipn); $('#dns').innerHTML = x.sites.length ? card(x.sites.map(s => row(esc(s[0]), 'Last ' + ago(Date.parse(s[2]) / 1000), `${num(s[1])}${s[3] ? '<span class="dim">blocked by AdGuard</span>' : ''}`))) + `<p class="dim" style="margin-top:6px">From its latest ${num(x.count)} lookups, since ${day(Date.parse(x.oldest) / 1000)} ${time(Date.parse(x.oldest) / 1000)}. Lookups answered by the backup server are not included.</p>` : '<div class="card"><p class="empty">No lookups recorded on the main DNS server.</p></div>'; }).catch(() => { if ($('#dns')) $('#dns').innerHTML = '<div class="card"><p class="empty">AdGuard did not answer.</p></div>'; });
   },
   async blocked(sub) {
     const d = await get('blocked?hours=' + state.hours), out = sub === 'outside';
@@ -103,5 +103,6 @@ async function go(auto) {
   catch (e) { if (id === run) { if (shown !== h) main.innerHTML = `<p class="empty">${esc(e.message)}</p>`; $('#stamp').textContent = 'Update failed'; } }
 }
 addEventListener('hashchange', () => go());
+$('#out').onclick = async () => { await fetch('api/logout', { method: 'POST' }).catch(() => {}); location.reload(); };
 setInterval(() => { if (!document.hidden && !document.querySelector('details[open]') && (wide.matches || !location.hash.startsWith('#device/'))) go(true); }, 30000);
 document.addEventListener('visibilitychange', () => { if (!document.hidden) go(true); });

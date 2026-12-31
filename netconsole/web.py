@@ -3,10 +3,11 @@ import re, threading, urllib.parse, urllib.request
 from datetime import datetime, timedelta
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 from common import *
+import auth
 BIND, PORT = os.environ.get('BIND', '192.168.10.217'), int(os.environ.get('PORT', '8820'))
 ALLOWED = re.compile(r'^(192\.168\.(10|3)\.\d+|127\.0\.0\.1)$')      # main network and VPN only
 HOSTS = re.compile(r'^(192\.168\.10\.217|127\.0\.0\.1|localhost)(:\d+)?$')
-PERSONAL = re.compile(r'phone|ipad|pixel|laptop|air\b|macbook|bradilluminate|nauss', re.I)   # sites and destinations are not shown for these
+COOKIE = 'netconsole'   # browsers send cookies to every port of a host, so the name must be ours alone
 ADG = 'http://127.0.0.1:81/control/querylog'
 OWNERS = [(r'amazonaws|\.aws', 'Amazon cloud'), (r'1e100|google|gvt', 'Google'), (r'akamai', 'Akamai'), (r'cloudflare', 'Cloudflare'), (r'azure|microsoft|msedge', 'Microsoft'), (r'apple|icloud', 'Apple'), (r'aliyun|alibaba', 'Alibaba cloud'), (r'tencent|qcloud', 'Tencent cloud'), (r'digitalocean', 'DigitalOcean'), (r'linode', 'Linode'), (r'shodan|censys|shadowserver|binaryedge|internet-measurement|stretchoid|onyphe', 'an internet scanning service')]
 PORTS = {'icmp': 'ping', '22': 'remote login (SSH)', '23': 'Telnet', '25': 'email', '53': 'DNS', '80': 'web', '123': 'clock sync', '443': 'secure web', '445': 'Windows file sharing', '554': 'camera video', '1883': 'smart-home messages', '3389': 'Windows remote desktop', '5353': 'device discovery', '8080': 'web', '8443': 'secure web', '8883': 'cloud device messages', '41641': 'Tailscale'}
@@ -95,7 +96,7 @@ def lookups(ip):
         n = x['question']['name']; s = sites.setdefault(n, [n, 0, x['time'], x['reason'].startswith('Filtered')]); s[1] += 1
         for a in x.get('answer') or []:
             if a.get('type') == 'A': ipn.setdefault(a['value'], n)
-    out = dict(sites=sorted(sites.values(), key=lambda s: -s[1])[:25], oldest=rows[-1]['time'] if rows else None, count=len(rows), ipn=ipn)
+    out = dict(sites=sorted(sites.values(), key=lambda s: -s[1])[:100], oldest=rows[-1]['time'] if rows else None, count=len(rows), ipn=ipn)
     with LOCK:
         if len(CACHE) > 200: CACHE.clear()
         CACHE[ip] = (time.time(), out)
@@ -103,31 +104,56 @@ def lookups(ip):
 def one(c, mac):
     r = c.execute('select * from dev where mac=?', (mac,)).fetchone()
     if not r: return None
-    N, ip, s = Names(c), r['ip'], since(24); d = device(r) | dict(first=r['first']); private = d['private'] = d['vpn'] or bool(PERSONAL.search(' '.join((r['host'], r['descr']))))
+    N, ip, s = Names(c), r['ip'], since(24); d = device(r) | dict(first=r['first'])
     who = N.ip
     b = [dict(to=who(x['dst']), ip=x['dst'], port=port(x['port'], x['proto']), n=x['n'], last=ep(x['last']), why=N.rule(x['rule'], x['iface'])) for x in c.execute('select dst,port,proto,rule,iface,sum(n) n,max(last) last from blk where src=? and hour>=? and ' + REAL + ' group by 1,2,3,4,5 order by n desc limit 12', (ip, s))]
     hrs = {x[0]: x[1] for x in c.execute('select hour,sum(n) from blk where src=? and hour>=? and ' + REAL + ' group by 1', (ip, s))}
-    d['hours'] = [[ep(h + ':00'), hrs.get(h, 0)] for h in (since(i) for i in range(23, -1, -1))]; d['blockedN'] = sum(hrs.values()); d['blocked'] = [] if private else b
-    d['live'] = [] if private else [dict(to=who(x['dst']), ip=x['dst'], port=port(x['port'], x['proto']), n=x['n']) for x in c.execute('select * from conn where src=? order by n desc limit 15', (ip,))]
+    d['hours'] = [[ep(h + ':00'), hrs.get(h, 0)] for h in (since(i) for i in range(23, -1, -1))]; d['blockedN'] = sum(hrs.values()); d['blocked'] = b
+    d['live'] = [dict(to=who(x['dst']), ip=x['dst'], port=port(x['port'], x['proto']), n=x['n']) for x in c.execute('select * from conn where src=? order by n desc limit 50', (ip,))]
     d['wg'] = next((w for w in kv(c, 'wg', []) if w[0] == ip), None) if d['vpn'] else None
     d['events'] = [dict(x) for x in c.execute('select t,kind,text from ev where mac=? order by t desc limit 12', (mac,))]
     return d
 def dns(c, mac):
     r = c.execute('select * from dev where mac=?', (mac,)).fetchone()
-    if not r or mac.startswith('vpn:') or PERSONAL.search(' '.join((r['host'], r['descr']))): return None
+    if not r: return None
     return lookups(r['ip'])
 class H(BaseHTTPRequestHandler):
-    server_version = 'console'; sys_version = ''
+    server_version = 'console'; sys_version = ''; timeout = 20
     def log_message(s, *a): pass
-    def send(s, code, body, kind='application/json'):
+    def send(s, code, body, kind='application/json', cookie=None):
         b = body if isinstance(body, bytes) else json.dumps(body).encode()
         s.send_response(code); s.send_header('Content-Type', kind); s.send_header('Content-Length', str(len(b))); s.send_header('Cache-Control', 'no-store'); s.send_header('X-Content-Type-Options', 'nosniff'); s.send_header('X-Frame-Options', 'DENY'); s.send_header('Referrer-Policy', 'no-referrer')
+        if cookie is not None: s.send_header('Set-Cookie', f'{COOKIE}={cookie}; Path=/; HttpOnly; SameSite=Strict; Max-Age={auth.DAYS * 86400 if cookie else 0}')
         s.send_header('Content-Security-Policy', "default-src 'none'; script-src 'self'; style-src 'self' 'unsafe-inline'; connect-src 'self'; img-src 'self' data:; font-src 'self'; base-uri 'none'; form-action 'none'"); s.end_headers(); s.wfile.write(b)
+    def allowed(s): return ALLOWED.match(s.client_address[0]) and HOSTS.match(s.headers.get('Host', ''))
+    def token(s):
+        m = re.search(rf'(?:^|;\s*){COOKIE}=([\w-]+)', s.headers.get('Cookie', '')); return m[1] if m else ''
+    def do_POST(s):
+        s.close_connection = True; path = urllib.parse.urlparse(s.path).path; ip = s.client_address[0]
+        if not s.allowed() or s.headers.get('Origin') != 'http://' + s.headers['Host']: return s.send(403, {'error': 'Open the console directly from the main network or the VPN.'})
+        try:
+            n = int(s.headers.get('Content-Length', 0)); assert 0 <= n <= 4096
+            b = json.loads(s.rfile.read(n) or b'{}'); pw, code = b.get('password', ''), b.get('code', ''); assert isinstance(pw, str) and isinstance(code, str)
+        except (ValueError, AssertionError, AttributeError): return s.send(400, {'error': 'That request was not understood.'})
+        if path == '/api/logout':
+            if s.token(): auth.end(s.token())
+            return s.send(200, {}, cookie='')
+        if path == '/api/setup':
+            if len(pw) < 10: return s.send(400, {'error': 'Use at least 10 characters.'})
+            ok, bad = auth.attempt(ip, lambda: auth.setup(code, pw)), 'That setup code is wrong or has expired.'
+        elif path == '/api/login': ok, bad = auth.attempt(ip, lambda: auth.login(pw)), 'Wrong password.'
+        else: return s.send(404, {'error': 'not found'})
+        if ok is None: return s.send(429, {'error': 'Too many wrong tries. Wait 15 minutes.'})
+        if not ok: print('sign-in refused', ip, flush=True); return s.send(401, {'error': bad})
+        s.send(200, {}, cookie=auth.new_session(auth.DAYS * 86400))
     def do_GET(s):
-        if not ALLOWED.match(s.client_address[0]) or not HOSTS.match(s.headers.get('Host', '')): return s.send(403, {'error': 'Only from the main network or the VPN.'})
+        if not s.allowed(): return s.send(403, {'error': 'Only from the main network or the VPN.'})
         u = urllib.parse.urlparse(s.path); q = dict(urllib.parse.parse_qsl(u.query))
-        f = {'/': ('index.html', 'text/html; charset=utf-8'), '/desk.js': ('desk.js', 'text/javascript; charset=utf-8'), '/archivo.woff2': ('archivo.woff2', 'font/woff2'), '/app.js': ('app.js', 'text/javascript; charset=utf-8'), '/style.css': ('style.css', 'text/css; charset=utf-8')}.get(u.path)
+        f = {'/': ('index.html', 'text/html; charset=utf-8'), '/login.js': ('login.js', 'text/javascript; charset=utf-8'), '/desk.js': ('desk.js', 'text/javascript; charset=utf-8'), '/archivo.woff2': ('archivo.woff2', 'font/woff2'), '/app.js': ('app.js', 'text/javascript; charset=utf-8'), '/style.css': ('style.css', 'text/css; charset=utf-8')}.get(u.path)
+        known = auth.valid(s.token())
+        if u.path == '/' and not known: return s.send(200, (HERE / 'www' / 'login.html').read_bytes().replace(b'{{MODE}}', b'login' if auth.is_set() else b'setup'), f[1])
         if f: return s.send(200, (HERE / 'www' / f[0]).read_bytes(), f[1])
+        if not known: return s.send(401, {'error': 'Sign in first.'})
         c = db(True)
         try:
             if u.path == '/api/home': r = home(c)
