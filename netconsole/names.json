@@ -5,5 +5,16 @@
  "192.168.3.3": "Adrienne's phone",
  "192.168.3.4": "Brad's iPad",
  "192.168.3.6": "Adrienne's iPad",
- "192.168.10.1": "Gateway (OPNsense)"
+ "192.168.10.1": "Gateway (OPNsense)",
+ "192.168.10.150": "Media mini PC",
+ "192.168.10.254": "Media mini PC (Wi-Fi port, unused)",
+ "192.168.10.251": "Kitchen speaker Pi",
+ "192.168.10.24": "Roaster Pi",
+ "192.168.10.23": "Roaster Pi (wired port, unused)",
+ "192.168.10.245": "Powerwall Pi (Wi-Fi port)",
+ "192.168.40.244": "Powerwall Pi",
+ "192.168.10.140": "Speaker Pi (music server)",
+ "192.168.10.47": "Voice assistant Echo",
+ "192.168.30.14": "Loft sconce dev board (Penta Mini)",
+ "192.168.10.54": "USW-24 main switch"
 }
