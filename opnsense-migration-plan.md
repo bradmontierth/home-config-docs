@@ -195,3 +195,7 @@ Lutron keeps internet but nothing local beyond its rules; Tesla USB rule dropped
 Lookout only; Family Room TV fully blocked; Hubitat .78 retired; kitchen camera must be Wi-Fi, cheap and not cloud based.
 
 192.168.10.160 is the basement Chromecast (14:ae:85:70:62:d8); it also has a reservation at .40.160.
+
+## Found after the swap (2026-12-30)
+- The weather station (b4:e6:2d:75:56:f9) lives on Main, but its reservation was for IoT, so it was given the laptop's old address and looped on DHCP. Now 192.168.10.210.
+  The new box does not know old leases and the ping check is off; the other addresses showed no conflict.
