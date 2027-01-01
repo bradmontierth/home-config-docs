@@ -306,3 +306,11 @@ with room for exactly two rows (`ui/Cameras.kt`).
   notes) and let the next scan retry.
 - Seek overshoot or audio before picture on a file: its thumbnail/keyframe
   index isn't generated yet; the picture-first fallback is in use.
+- Stutter on a long movie: check Shield memory first (`adb shell dumpsys meminfo
+  com.local.mediacenter`, `SwapFree` in `/proc/meminfo`). Before 0.26 the player held every
+  scrub-preview sheet (13 MB each; The Odyssey 30, worst file 97) and filled the 2 GB Shield.
+  0.26 loads them while scrubbing and keeps 3. On an older app, `update file_thumbs set sheets=0`
+  for that file turns its previews off but keeps the seek index. Avoid `dumpsys
+  media.audio_flinger` during playback: audioserver restarted as it ran on 2026-12-31.
+- Testing held remote keys over adb: `sendevent` is denied; use the `hid` command with a virtual
+  keyboard (its register event needs `"bus": "usb"`).
